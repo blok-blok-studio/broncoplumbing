@@ -115,6 +115,51 @@ const MARQUEE_TAGS = [
  "1-Year Workmanship Guarantee",
 ];
 
+/* ───────────────────────────────────────────────────────────────────────
+ * TESTIMONIALS — DEMO COPY ONLY
+ * ───────────────────────────────────────────────────────────────────────
+ * These are sample testimonials. They are NOT real customer reviews.
+ * Replace this array with real, attributable quotes from Bronco Plumbing
+ * customers (with their permission) before launch. The visible amber
+ * "Demo · Replace before launch" badge in the section header is here on
+ * purpose so this section can't ship as-is without it being obvious.
+ * ───────────────────────────────────────────────────────────────────────
+ */
+const TESTIMONIALS = [
+  {
+    quote:
+      "Colton walked me through exactly what was wrong with my water heater, gave me a flat price, and had it swapped the same afternoon. No upsell, no surprise charges.",
+    name: "Sample Name",
+    city: "Fort Worth, TX",
+    service: "Water Heater Replacement",
+    rating: 5,
+  },
+  {
+    quote:
+      "Slab leak on a Sunday. Called three places — Bronco was the only one that picked up. Located the leak, repaired it, and the bill was less than I expected.",
+    name: "Sample Name",
+    city: "Keller, TX",
+    service: "Slab Leak Repair",
+    rating: 5,
+  },
+  {
+    quote:
+      "Had a sewer back-up the morning we were hosting family. Same-day camera inspection, hydro-jet, and we were back in business by lunch. Fair, fast, professional.",
+    name: "Sample Name",
+    city: "Saginaw, TX",
+    service: "Sewer Cleaning",
+    rating: 5,
+  },
+  {
+    quote:
+      "We re-piped a 1970s house. Bronco showed up on time every day, kept the place clean, pulled the permit, and finished a day ahead of schedule. Hire him.",
+    name: "Sample Name",
+    city: "Haslet, TX",
+    service: "Whole-Home Re-Pipe",
+    rating: 5,
+  },
+];
+
 const FAQS = [
  {
  q: "What areas of DFW do you serve?",
@@ -163,13 +208,13 @@ export default function Home() {
  <Header />
  <Hero />
  <TrustStrip />
- <SectionBridge variant="dark-to-blue" />
  <Marquee />
  <SectionBridge variant="blue-to-light" />
  <Services />
  <SectionBridge variant="light-to-dark" />
  <Why />
  <SectionBridge variant="dark-to-light" />
+ <Testimonials />
  <About />
  <SectionBridge variant="light-to-elevated" />
  <ServiceArea />
@@ -496,21 +541,6 @@ function Hero() {
  </motion.div>
  </motion.div>
 
- <motion.div
- aria-hidden="true"
- initial={{ opacity: 0 }}
- animate={{ opacity: 1 }}
- transition={{ delay: 1.5, duration: 1 }}
- className="absolute bottom-3 sm:bottom-6 left-1/2 -translate-x-1/2 hidden sm:flex flex-col items-center gap-2 text-white/40 z-10"
- >
- <span className="text-[10px] font-bold tracking-[0.3em] uppercase">Scroll</span>
- <motion.div
- animate={{ y: [0, 10, 0] }}
- transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
- >
- <ChevronDownIcon className="w-4 h-4" />
- </motion.div>
- </motion.div>
  </section>
  );
 }
@@ -563,7 +593,7 @@ function TrustStrip() {
  { label: "Same-Day Service", sub: "Most DFW calls" },
  ];
  return (
- <div className="bg-[color:var(--brand-black)] border-y border-white/10 py-5 sm:py-6 relative">
+ <div className="bg-[color:var(--brand-black)] py-5 sm:py-6 relative">
  <div
  aria-hidden="true"
  className="absolute inset-0 opacity-[0.04]"
@@ -596,7 +626,7 @@ function TrustStrip() {
 /* ─────────────── MARQUEE ─────────────── */
 function Marquee() {
  return (
- <div className="bg-[color:var(--brand-blue)] text-white border-y border-[color:var(--brand-blue-deep)] overflow-hidden py-3 sm:py-4 relative">
+ <div className="bg-[color:var(--brand-blue)] text-white overflow-hidden py-3 sm:py-4 relative">
  <div
  aria-hidden="true"
  className="absolute inset-0 opacity-10"
@@ -1014,6 +1044,126 @@ function About() {
  </motion.div>
  ))}
  </motion.div>
+ </motion.div>
+ </div>
+ </section>
+ );
+}
+
+/* ─────────────── TESTIMONIALS (DEMO COPY — replace before launch) ─────────────── */
+function Testimonials() {
+ return (
+ <section
+ id="testimonials"
+ className="relative py-14 sm:py-20 md:py-28 px-4 sm:px-6 bg-[var(--bg-primary)] overflow-hidden"
+ >
+ <div
+ aria-hidden="true"
+ className="absolute top-0 left-1/2 -translate-x-1/2 w-[120%] h-px bg-gradient-to-r from-transparent via-[color:var(--brand-blue)]/30 to-transparent"
+ />
+ <div
+ aria-hidden="true"
+ className="absolute -top-20 left-1/3 w-[300px] h-[300px] rounded-full bg-[color:var(--brand-blue)]/5 blur-3xl pointer-events-none"
+ />
+ <div className="relative max-w-7xl mx-auto">
+ <motion.div
+ initial="hidden"
+ whileInView="show"
+ viewport={{ once: true, amount: 0.3 }}
+ variants={staggerContainer}
+ className="max-w-3xl mb-10 sm:mb-14"
+ >
+ <motion.div variants={fadeUp} className="flex flex-wrap items-center gap-3 mb-3 sm:mb-4">
+ <p className="text-[11px] sm:text-xs font-bold tracking-[0.25em] uppercase text-[color:var(--brand-blue)] inline-flex items-center gap-2">
+ <span className="w-8 h-px bg-[color:var(--brand-blue)]" />
+ What Folks Are Saying
+ </p>
+ <span className="text-[10px] font-bold tracking-wider uppercase px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-300">
+ Demo · Replace before launch
+ </span>
+ </motion.div>
+ <motion.h2
+ variants={fadeUp}
+ className="font-display text-3xl sm:text-5xl lg:text-6xl text-[color:var(--text-primary)] mb-4 sm:mb-5"
+ >
+ Real DFW homeowners.
+ <br />
+ <span className="bg-gradient-to-r from-[color:var(--brand-blue-deep)] to-[color:var(--brand-blue-bright)] bg-clip-text text-transparent">
+ Real receipts.
+ </span>
+ </motion.h2>
+ <motion.p variants={fadeUp} className="text-base sm:text-lg text-[color:var(--text-secondary)] leading-relaxed">
+ We don&apos;t buy reviews. We don&apos;t script them. The quotes
+ below are sample placeholders for layout. Once Bronco has a
+ handful of real customer wins, they go right here with names,
+ cities, and the job we did.
+ </motion.p>
+ </motion.div>
+
+ <motion.div
+ initial="hidden"
+ whileInView="show"
+ viewport={{ once: true, amount: 0.1 }}
+ variants={staggerContainer}
+ className="grid grid-cols-1 md:grid-cols-2 gap-5"
+ >
+ {TESTIMONIALS.map((t, i) => (
+ <motion.article
+ key={i}
+ variants={fadeUp}
+ whileHover={{ y: -4 }}
+ transition={{ type: "spring", stiffness: 250, damping: 22 }}
+ className="card-service p-6 sm:p-7 relative overflow-hidden"
+ >
+ <div
+ aria-hidden="true"
+ className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-[color:var(--brand-blue)]/8 to-transparent"
+ />
+ <div className="relative">
+ <div className="flex items-center gap-1 mb-4" aria-label={`${t.rating} out of 5 stars`}>
+ {Array.from({ length: 5 }).map((_, idx) => (
+ <StarIcon
+ key={idx}
+ className={`w-4 h-4 ${idx < t.rating ? "text-[color:var(--brand-blue-bright)]" : "text-[color:var(--border-subtle)]"}`}
+ />
+ ))}
+ </div>
+ <span aria-hidden="true" className="font-display text-5xl text-[color:var(--brand-blue)]/20 leading-none block -mb-3">&ldquo;</span>
+ <p className="text-[color:var(--text-primary)] leading-relaxed text-base sm:text-[17px] italic mb-5">
+ {t.quote}
+ </p>
+ <div className="flex items-center justify-between gap-3 pt-4 border-t border-[var(--border-subtle)]">
+ <div>
+ <div className="font-display text-base text-[color:var(--text-primary)] uppercase tracking-wide leading-tight">
+ {t.name}
+ </div>
+ <div className="text-xs text-[color:var(--text-muted)] mt-0.5">
+ {t.city} · {t.service}
+ </div>
+ </div>
+ <span className="text-[10px] font-bold tracking-widest uppercase text-amber-700 bg-amber-50 border border-amber-200 px-2 py-1 rounded-full shrink-0">
+ Demo
+ </span>
+ </div>
+ </div>
+ </motion.article>
+ ))}
+ </motion.div>
+
+ <motion.div
+ initial={{ opacity: 0, y: 16 }}
+ whileInView={{ opacity: 1, y: 0 }}
+ viewport={{ once: true }}
+ transition={{ duration: 0.6 }}
+ className="mt-10 text-center"
+ >
+ <p className="text-sm text-[color:var(--text-muted)]">
+ Worked with Bronco?{" "}
+ <a href={PHONE_HREF} className="text-[color:var(--brand-blue)] font-bold hover:underline">
+ Send Colton a note
+ </a>{" "}
+ and your story might land here.
+ </p>
  </motion.div>
  </div>
  </section>
@@ -1709,10 +1859,10 @@ function ChatIcon({ className = "" }: { className?: string }) {
  );
 }
 
-function ChevronDownIcon({ className = "" }: { className?: string }) {
+function StarIcon({ className = "" }: { className?: string }) {
  return (
- <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
- <polyline points="6 9 12 15 18 9" />
+ <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+ <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
  </svg>
  );
 }
