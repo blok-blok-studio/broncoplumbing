@@ -456,14 +456,14 @@ function Hero() {
  />
  <motion.div
  style={{ y: floatY }}
- className="absolute -top-4 -right-4 sm:-top-6 sm:-right-6 z-20 w-20 h-20 sm:w-28 sm:h-28 rounded-full bg-[color:var(--brand-black)] border-2 border-[color:var(--brand-blue-bright)] shadow-[0_15px_40px_rgba(33,150,243,0.5)] flex items-center justify-center p-2 sm:p-3"
+ className="absolute -top-4 -right-4 sm:-top-6 sm:-right-6 z-20 w-20 h-20 sm:w-28 sm:h-28 rounded-full bg-white border-2 border-[color:var(--brand-blue-bright)] shadow-[0_15px_40px_rgba(33,150,243,0.55)] overflow-hidden flex items-center justify-center"
  >
  <Image
- src="/logo.png"
+ src="/logo-original.png"
  alt="Bronco Plumbing logo"
- width={96}
- height={96}
- className="object-contain"
+ width={140}
+ height={140}
+ className="object-contain w-full h-full scale-110"
  priority
  />
  </motion.div>
