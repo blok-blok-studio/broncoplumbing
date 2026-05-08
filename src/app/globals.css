@@ -1,0 +1,267 @@
+@import "tailwindcss";
+
+/* ─────────────────── BRONCO PLUMBING THEME ───────────────────
+ * Black + vivid blue + chrome silver.
+ * Pulled from the logo: jet-black bronco, electric blue water,
+ * chrome BRONCO wordmark.
+ */
+
+:root {
+  /* Brand */
+  --brand-blue: #1e88e5;
+  --brand-blue-bright: #2196f3;
+  --brand-blue-deep: #1565c0;
+  --brand-black: #0a0a0a;
+  --brand-charcoal: #161616;
+  --brand-graphite: #1f1f1f;
+  --brand-silver: #c4c8cc;
+  --brand-chrome: #e8eaed;
+
+  /* Surfaces */
+  --bg-primary: #ffffff;
+  --bg-elevated: #f5f7fa;
+  --bg-inverse: var(--brand-black);
+  --surface-card: #ffffff;
+  --surface-card-dark: #161616;
+
+  /* Text */
+  --text-primary: #0a0a0a;
+  --text-secondary: #4a4f55;
+  --text-muted: #6b7280;
+  --text-inverse: #ffffff;
+  --text-on-blue: #ffffff;
+
+  /* Borders */
+  --border-subtle: #e6e9ec;
+  --border-strong: #1f2937;
+  --border-blue: var(--brand-blue);
+
+  /* Effects */
+  --shadow-card: 0 1px 2px rgba(10, 10, 10, 0.04), 0 8px 24px rgba(10, 10, 10, 0.06);
+  --shadow-cta: 0 8px 24px rgba(30, 136, 229, 0.35);
+  --noise-opacity: 0.03;
+}
+
+@theme inline {
+  --color-background: var(--bg-primary);
+  --color-foreground: var(--text-primary);
+  --color-brand: var(--brand-blue);
+  --color-brand-deep: var(--brand-blue-deep);
+  --color-brand-bright: var(--brand-blue-bright);
+  --color-ink: var(--brand-black);
+  --color-chrome: var(--brand-chrome);
+  --color-silver: var(--brand-silver);
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+}
+
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-body), ui-sans-serif, sans-serif;
+  font-feature-settings: "ss01", "cv11";
+  text-rendering: optimizeLegibility;
+}
+
+.font-display {
+  font-family: var(--font-display), Impact, sans-serif;
+  font-weight: 400;
+  letter-spacing: -0.005em;
+  line-height: 0.95;
+}
+
+h1.font-display, h2.font-display {
+  text-transform: uppercase;
+}
+
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: var(--noise-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+.text-chrome {
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #c4c8cc 35%,
+    #828a93 55%,
+    #ffffff 75%,
+    #c4c8cc 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.bg-water-flow {
+  background: linear-gradient(
+    105deg,
+    var(--brand-blue-deep) 0%,
+    var(--brand-blue) 35%,
+    var(--brand-blue-bright) 60%,
+    var(--brand-blue) 85%,
+    var(--brand-blue-deep) 100%
+  );
+}
+
+.bg-radial-blue {
+  background:
+    radial-gradient(circle at 18% 20%, rgba(33, 150, 243, 0.25), transparent 45%),
+    radial-gradient(circle at 82% 70%, rgba(30, 136, 229, 0.2), transparent 50%),
+    var(--brand-black);
+}
+
+.btn-cta {
+  background: var(--brand-blue);
+  color: var(--text-on-blue);
+  font-family: var(--font-display), Impact, sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: all 200ms ease;
+  box-shadow: var(--shadow-cta);
+  cursor: pointer;
+}
+
+.btn-cta:hover {
+  background: var(--brand-blue-bright);
+  transform: translateY(-1px);
+  box-shadow: 0 12px 32px rgba(33, 150, 243, 0.45);
+}
+
+.btn-cta:active {
+  transform: translateY(0);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-inverse);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  font-family: var(--font-display), Impact, sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: all 200ms ease;
+  cursor: pointer;
+}
+
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.card-service {
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 4px;
+  transition: all 250ms ease;
+  cursor: default;
+}
+
+.card-service:hover {
+  border-color: var(--brand-blue);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card);
+}
+
+.card-service-dark {
+  background: var(--surface-card-dark);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
+  transition: all 250ms ease;
+}
+
+.card-service-dark:hover {
+  border-color: var(--brand-blue);
+  background: #1c1c1c;
+}
+
+.divider-pipe {
+  height: 4px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--brand-blue) 20%,
+    var(--brand-blue-bright) 50%,
+    var(--brand-blue) 80%,
+    transparent 100%
+  );
+}
+
+.input-base {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 4px;
+  padding: 14px 16px;
+  font-family: var(--font-body), sans-serif;
+  font-size: 16px;
+  color: var(--text-primary);
+  width: 100%;
+  transition: all 150ms ease;
+}
+
+.input-base:focus {
+  outline: none;
+  border-color: var(--brand-blue);
+  box-shadow: 0 0 0 3px rgba(30, 136, 229, 0.15);
+  background: #ffffff;
+}
+
+.input-dark {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 4px;
+  padding: 14px 16px;
+  font-family: var(--font-body), sans-serif;
+  font-size: 16px;
+  color: #ffffff;
+  width: 100%;
+  transition: all 150ms ease;
+}
+
+.input-dark::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.input-dark:focus {
+  outline: none;
+  border-color: var(--brand-blue-bright);
+  box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.25);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand-blue);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+::selection {
+  background: var(--brand-blue);
+  color: #ffffff;
+}
