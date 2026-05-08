@@ -276,9 +276,9 @@ function Header() {
  priority
  />
  </motion.div>
- <span className="font-display text-white text-base sm:text-xl tracking-wide whitespace-nowrap truncate">
- <span className="hidden xs:inline">BRONCO </span>
- <span className="xs:hidden">B</span>
+ <span className="font-display text-base sm:text-xl tracking-wide whitespace-nowrap truncate">
+ <span className="text-chrome hidden xs:inline">BRONCO </span>
+ <span className="text-chrome xs:hidden">B </span>
  <span className="text-[color:var(--brand-blue-bright)]">PLUMBING</span>
  </span>
  </a>
@@ -1548,7 +1548,8 @@ function Footer() {
  className="h-12 w-12 object-contain"
  />
  <span className="font-display text-xl tracking-wide">
- BRONCO <span className="text-[color:var(--brand-blue-bright)]">PLUMBING</span>
+ <span className="text-chrome">BRONCO </span>
+ <span className="text-[color:var(--brand-blue-bright)]">PLUMBING</span>
  </span>
  </div>
  <p className="text-sm text-white/60 leading-relaxed max-w-xs">
