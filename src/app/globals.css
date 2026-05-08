@@ -64,14 +64,13 @@
 
 html {
   scroll-behavior: smooth;
-  /* Bigger top padding so anchored sections land with breathing room
-   * below the fixed header instead of glued to it. */
-  scroll-padding-top: 112px;
+  scroll-padding-top: 128px;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  background: var(--brand-black);
 }
 
-section[id] { scroll-margin-top: 112px; }
+section[id] { scroll-margin-top: 128px; }
 
 body {
   background: var(--bg-primary);
@@ -79,8 +78,9 @@ body {
   font-family: var(--font-body), ui-sans-serif, sans-serif;
   font-feature-settings: "ss01", "cv11";
   text-rendering: optimizeLegibility;
-  /* Stop horizontal overflow from blur halos / decorative bracket corners */
   overflow-x: clip;
+  /* Disable rubber-band that exposes white viewport edges on iOS */
+  overscroll-behavior-y: none;
 }
 
 /* Respect notch / Dynamic Island safe-area insets on iPhone */
@@ -158,12 +158,13 @@ h1.font-display, h2.font-display {
   background: var(--brand-blue);
   color: var(--text-on-blue);
   font-family: var(--font-display), Impact, sans-serif;
-  font-weight: 400;
+  font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   transition: all 200ms ease;
   box-shadow: var(--shadow-cta);
   cursor: pointer;
+  border-radius: 999px;
 }
 
 @media (hover: hover) {
@@ -184,11 +185,12 @@ h1.font-display, h2.font-display {
   color: var(--text-inverse);
   border: 1px solid rgba(255, 255, 255, 0.25);
   font-family: var(--font-display), Impact, sans-serif;
-  font-weight: 400;
+  font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   transition: all 200ms ease;
   cursor: pointer;
+  border-radius: 999px;
 }
 
 .btn-ghost:hover {
@@ -199,7 +201,7 @@ h1.font-display, h2.font-display {
 .card-service {
   background: var(--surface-card);
   border: 1px solid var(--border-subtle);
-  border-radius: 4px;
+  border-radius: 20px;
   transition: all 250ms ease;
   cursor: default;
 }
@@ -213,7 +215,7 @@ h1.font-display, h2.font-display {
 .card-service-dark {
   background: var(--surface-card-dark);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 4px;
+  border-radius: 20px;
   transition: all 250ms ease;
 }
 
@@ -251,18 +253,37 @@ h1.font-display, h2.font-display {
   height: 80px;
   background: linear-gradient(180deg, var(--bg-elevated) 0%, var(--brand-black) 100%);
 }
+.bridge-dark-to-blue {
+  height: 40px;
+  background: linear-gradient(180deg, var(--brand-black) 0%, var(--brand-blue) 100%);
+}
+.bridge-blue-to-light {
+  height: 60px;
+  background: linear-gradient(180deg, var(--brand-blue) 0%, var(--bg-primary) 100%);
+}
+.bridge-light-to-dark-final {
+  height: 80px;
+  background: linear-gradient(180deg, var(--bg-primary) 0%, var(--brand-black) 100%);
+}
 
 /* ──────── Sticky mobile call bar (hides on >= md) ──────── */
 .sticky-mobile-call {
   position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  left: 12px;
+  right: 12px;
+  bottom: max(12px, env(safe-area-inset-bottom));
   z-index: 55;
-  padding-bottom: max(0px, env(safe-area-inset-bottom));
-  background: linear-gradient(180deg, var(--brand-blue-deep) 0%, var(--brand-blue) 100%);
-  box-shadow: 0 -8px 24px rgba(10, 10, 10, 0.35);
-  border-top: 2px solid var(--brand-blue-bright);
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--brand-blue-deep) 0%, var(--brand-blue) 50%, var(--brand-blue-bright) 100%);
+  box-shadow: 0 12px 32px rgba(10, 10, 10, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+  overflow: hidden;
+}
+.sticky-mobile-call::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 30% 0%, rgba(255,255,255,0.18), transparent 60%);
+  pointer-events: none;
 }
 
 /* ──────── FAQ accordion (no JS needed for native <details>) ──────── */
@@ -365,4 +386,27 @@ h1.font-display, h2.font-display {
 ::selection {
   background: var(--brand-blue);
   color: #ffffff;
+}
+
+/* ──────── Mobile-perf hardening ────────
+ * Backdrop-blur is enormously expensive on mobile Safari. Replace with a
+ * solid backdrop on small screens. Also pause the heaviest decorative
+ * animations off-screen to keep scroll smooth.
+ */
+@media (max-width: 768px) {
+  .header-blur {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: rgba(10, 10, 10, 0.96) !important;
+  }
+  .desktop-only-blob { display: none !important; }
+  .mobile-soft-anim { animation-duration: 24s !important; }
+}
+
+/* GPU-promote large animated layers so they composite on their own
+ * instead of forcing repaints across the page. */
+.gpu-layer {
+  will-change: transform, opacity;
+  transform: translateZ(0);
+  backface-visibility: hidden;
 }

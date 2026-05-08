@@ -163,7 +163,9 @@ export default function Home() {
  <Header />
  <Hero />
  <TrustStrip />
+ <SectionBridge variant="dark-to-blue" />
  <Marquee />
+ <SectionBridge variant="blue-to-light" />
  <Services />
  <SectionBridge variant="light-to-dark" />
  <Why />
@@ -176,6 +178,7 @@ export default function Home() {
  <SectionBridge variant="dark-to-light" />
  <FAQ />
  <Contact />
+ <SectionBridge variant="light-to-dark-final" />
  <Footer />
  <StickyMobileCallBar />
  </>
@@ -186,13 +189,23 @@ export default function Home() {
 function SectionBridge({
  variant,
 }: {
- variant: "light-to-dark" | "dark-to-light" | "light-to-elevated" | "elevated-to-dark";
+ variant:
+ | "light-to-dark"
+ | "dark-to-light"
+ | "light-to-elevated"
+ | "elevated-to-dark"
+ | "dark-to-blue"
+ | "blue-to-light"
+ | "light-to-dark-final";
 }) {
  const className = {
  "light-to-dark": "bridge-light-to-dark",
  "dark-to-light": "bridge-dark-to-light",
  "light-to-elevated": "bridge-light-to-elevated",
  "elevated-to-dark": "bridge-elevated-to-dark",
+ "dark-to-blue": "bridge-dark-to-blue",
+ "blue-to-light": "bridge-blue-to-light",
+ "light-to-dark-final": "bridge-light-to-dark-final",
  }[variant];
  return <div className={className} aria-hidden="true" />;
 }
@@ -220,7 +233,7 @@ function useSmoothScroll() {
  return useCallback((id: string) => {
  const el = document.getElementById(id);
  if (!el) return;
- const headerOffset = 96;
+ const headerOffset = 112;
  const top = el.getBoundingClientRect().top + window.scrollY - headerOffset;
  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
  window.scrollTo({ top, behavior: reduced ? "auto" : "smooth" });
@@ -251,9 +264,9 @@ function Header() {
  backdropFilter,
  WebkitBackdropFilter: backdropFilter,
  }}
- className="fixed top-0 left-0 right-0 z-50 border-b border-white/5"
+ className="header-blur fixed top-0 left-0 right-0 z-50 border-b border-white/5"
  >
- <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+ <div className="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-3">
  <a
  href="#top"
  onClick={(e) => {
@@ -270,9 +283,9 @@ function Header() {
  <Image
  src="/logo.png"
  alt="Bronco Plumbing"
- width={44}
- height={44}
- className="h-10 w-10 sm:h-11 sm:w-11 object-contain"
+ width={64}
+ height={64}
+ className="h-12 w-12 sm:h-14 sm:w-14 object-contain"
  priority
  />
  </motion.div>
@@ -334,7 +347,7 @@ function Hero() {
  <section
  id="top"
  ref={ref}
- className="relative min-h-[100svh] flex items-center bg-radial-blue overflow-hidden pt-20 pb-12 sm:pb-16"
+ className="relative min-h-[100svh] flex items-center bg-radial-blue overflow-hidden pt-24 pb-12 sm:pb-16"
  >
  <motion.div
  aria-hidden="true"
@@ -351,13 +364,13 @@ function Hero() {
 
  <motion.div
  aria-hidden="true"
- className="absolute -top-40 -left-40 w-[400px] sm:w-[500px] h-[400px] sm:h-[500px] rounded-full bg-water-flow opacity-30 blur-3xl"
+ className="desktop-only-blob absolute -top-40 -left-40 w-[400px] sm:w-[500px] h-[400px] sm:h-[500px] rounded-full bg-water-flow opacity-30 blur-3xl"
  animate={{ x: [0, 60, 0], y: [0, 40, 0], scale: [1, 1.15, 1] }}
  transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
  />
  <motion.div
  aria-hidden="true"
- className="absolute -bottom-40 -right-32 w-[450px] sm:w-[600px] h-[450px] sm:h-[600px] rounded-full bg-[color:var(--brand-blue-deep)] opacity-25 blur-3xl"
+ className="desktop-only-blob absolute -bottom-40 -right-32 w-[450px] sm:w-[600px] h-[450px] sm:h-[600px] rounded-full bg-[color:var(--brand-blue-deep)] opacity-25 blur-3xl"
  animate={{ x: [0, -50, 0], y: [0, -30, 0], scale: [1, 1.2, 1] }}
  transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
  />
@@ -374,17 +387,6 @@ function Hero() {
  animate="show"
  variants={staggerContainer}
  >
- <motion.div
- variants={fadeUp}
- className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-[10px] sm:text-xs font-bold tracking-wider uppercase text-white/80 mb-5 sm:mb-6 backdrop-blur-sm"
- >
- <span className="relative flex h-2 w-2">
- <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[color:var(--brand-blue-bright)] opacity-75" />
- <span className="relative inline-flex rounded-full h-2 w-2 bg-[color:var(--brand-blue-bright)]" />
- </span>
- Serving the DFW Metroplex
- </motion.div>
-
  <motion.h1
  variants={fadeUp}
  className="font-display text-[44px] xs:text-5xl sm:text-6xl md:text-7xl lg:text-[88px] leading-[0.92] mb-5 sm:mb-6"
@@ -456,14 +458,14 @@ function Hero() {
  />
  <motion.div
  style={{ y: floatY }}
- className="absolute -top-4 -right-4 sm:-top-6 sm:-right-6 z-20 w-20 h-20 sm:w-28 sm:h-28 rounded-full bg-white border-2 border-[color:var(--brand-blue-bright)] shadow-[0_15px_40px_rgba(33,150,243,0.55)] overflow-hidden flex items-center justify-center"
+ className="absolute -top-5 -right-5 sm:-top-8 sm:-right-8 z-20 w-28 h-28 sm:w-36 sm:h-36 md:w-40 md:h-40 rounded-full bg-[color:var(--brand-black)] border-2 border-[color:var(--brand-blue-bright)] shadow-[0_15px_40px_rgba(33,150,243,0.55)] flex items-center justify-center p-3"
  >
  <Image
- src="/logo-original.png"
+ src="/logo.png"
  alt="Bronco Plumbing logo"
- width={140}
- height={140}
- className="object-contain w-full h-full scale-110"
+ width={160}
+ height={160}
+ className="object-contain w-full h-full"
  priority
  />
  </motion.div>
@@ -683,7 +685,7 @@ function Services() {
  <motion.div
  whileHover={{ rotate: 360 }}
  transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
- className="w-10 h-10 rounded bg-[color:var(--brand-blue)]/10 border border-[color:var(--brand-blue)]/20 flex items-center justify-center text-[color:var(--brand-blue)] font-display text-base shrink-0"
+ className="rounded-2xl/10 border border-[color:var(--brand-blue)]/20 flex items-center justify-center text-[color:var(--brand-blue)] font-display text-base shrink-0"
  >
  {String(i + 1).padStart(2, "0")}
  </motion.div>
@@ -766,13 +768,13 @@ function Why() {
 
  <motion.div
  aria-hidden="true"
- className="absolute top-1/2 left-1/4 w-[300px] sm:w-[400px] h-[300px] sm:h-[400px] rounded-full bg-[color:var(--brand-blue-deep)] opacity-15 blur-3xl"
+ className="desktop-only-blob absolute top-1/2 left-1/4 w-[300px] sm:w-[400px] h-[300px] sm:h-[400px] rounded-full bg-[color:var(--brand-blue-deep)] opacity-15 blur-3xl"
  animate={{ x: [0, 50, 0], y: [-50, 50, -50], scale: [1, 1.2, 1] }}
  transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }}
  />
  <motion.div
  aria-hidden="true"
- className="absolute bottom-0 right-1/4 w-[350px] sm:w-[450px] h-[350px] sm:h-[450px] rounded-full bg-[color:var(--brand-blue-bright)] opacity-10 blur-3xl"
+ className="desktop-only-blob absolute bottom-0 right-1/4 w-[350px] sm:w-[450px] h-[350px] sm:h-[450px] rounded-full bg-[color:var(--brand-blue-bright)] opacity-10 blur-3xl"
  animate={{ x: [0, -40, 0], y: [40, -40, 40], scale: [1, 1.3, 1] }}
  transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }}
  />
@@ -1367,7 +1369,7 @@ function Contact() {
  href={PHONE_HREF}
  className="flex items-center gap-4 group cursor-pointer"
  >
- <span className="w-12 h-12 rounded bg-[color:var(--brand-blue)]/10 border border-[color:var(--brand-blue)]/20 flex items-center justify-center text-[color:var(--brand-blue)] group-hover:bg-[color:var(--brand-blue)] group-hover:text-white transition-colors shrink-0">
+ <span className="rounded-2xl/10 border border-[color:var(--brand-blue)]/20 flex items-center justify-center text-[color:var(--brand-blue)] group-hover:bg-[color:var(--brand-blue)] group-hover:text-white transition-colors shrink-0">
  <PhoneIcon className="w-5 h-5" />
  </span>
  <div>
@@ -1381,7 +1383,7 @@ function Contact() {
  </a>
  </motion.li>
  <motion.li variants={fadeUp} className="flex items-center gap-4">
- <span className="w-12 h-12 rounded bg-[color:var(--brand-blue)]/10 border border-[color:var(--brand-blue)]/20 flex items-center justify-center text-[color:var(--brand-blue)] shrink-0">
+ <span className="rounded-2xl/10 border border-[color:var(--brand-blue)]/20 flex items-center justify-center text-[color:var(--brand-blue)] shrink-0">
  <MapIcon className="w-5 h-5" />
  </span>
  <div>
@@ -1397,7 +1399,7 @@ function Contact() {
  </div>
  </motion.li>
  <motion.li variants={fadeUp} className="flex items-center gap-4">
- <span className="w-12 h-12 rounded bg-[color:var(--brand-blue)]/10 border border-[color:var(--brand-blue)]/20 flex items-center justify-center text-[color:var(--brand-blue)] shrink-0">
+ <span className="rounded-2xl/10 border border-[color:var(--brand-blue)]/20 flex items-center justify-center text-[color:var(--brand-blue)] shrink-0">
  <ClockIcon className="w-5 h-5" />
  </span>
  <div>
@@ -1624,20 +1626,21 @@ function Footer() {
 function StickyMobileCallBar() {
  return (
  <div className="md:hidden sticky-mobile-call">
- <div className="flex items-stretch">
+ <div className="relative flex items-stretch">
  <a
  href={PHONE_HREF}
- className="flex-1 flex items-center justify-center gap-2 py-3.5 text-white font-display uppercase tracking-wider text-sm cursor-pointer active:bg-[color:var(--brand-blue-deep)] transition-colors"
+ className="flex-1 flex items-center justify-center gap-2 py-3.5 px-3 text-white font-display uppercase tracking-wider text-[13px] cursor-pointer active:opacity-80 transition-opacity"
  aria-label={`Call Bronco Plumbing at ${PHONE_DISPLAY}`}
  >
- <PhoneIcon className="w-5 h-5" />
- Call {PHONE_DISPLAY}
+ <PhoneIcon className="w-4 h-4 shrink-0" />
+ <span className="truncate">Call {PHONE_DISPLAY}</span>
  </a>
+ <span className="w-px bg-white/20 my-2.5" aria-hidden="true" />
  <a
  href="#contact"
- className="px-5 py-3.5 bg-black/30 text-white font-display uppercase tracking-wider text-sm flex items-center gap-2 active:bg-black/50 transition-colors border-l border-white/15"
+ className="px-5 py-3.5 text-white font-display uppercase tracking-wider text-[13px] flex items-center gap-2 active:opacity-80 transition-opacity"
  >
- <ChatIcon className="w-4 h-4" />
+ <ChatIcon className="w-4 h-4 shrink-0" />
  Quote
  </a>
  </div>
