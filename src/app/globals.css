@@ -236,42 +236,75 @@ h1.font-display, h2.font-display {
   );
 }
 
-/* ──────── Gradient bridges between sections ──────── */
+/* ──────── Gradient bridges between sections ──────── *
+ * All bridges use gentle multi-stop ease curves so the eye reads each
+ * transition as one continuous fade, not a hard color stripe. Heights
+ * intentionally tall (120-160px) so the gradient never feels like a
+ * separate band of its own. */
 .bridge-light-to-dark {
-  height: 80px;
-  background: linear-gradient(180deg, var(--bg-primary) 0%, var(--brand-black) 100%);
-}
-.bridge-dark-to-light {
-  height: 80px;
-  background: linear-gradient(180deg, var(--brand-black) 0%, var(--bg-primary) 100%);
-}
-.bridge-light-to-elevated {
-  height: 60px;
-  background: linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-elevated) 100%);
-}
-.bridge-elevated-to-dark {
-  height: 80px;
-  background: linear-gradient(180deg, var(--bg-elevated) 0%, var(--brand-black) 100%);
-}
-.bridge-dark-to-blue {
-  height: 60px;
-  background: linear-gradient(180deg, var(--brand-black) 0%, var(--brand-blue) 100%);
-}
-.bridge-blue-to-light {
   height: 140px;
   background: linear-gradient(
     180deg,
+    var(--bg-primary) 0%,
+    rgba(245, 247, 250, 1) 25%,
+    rgba(40, 42, 46, 1) 75%,
+    var(--brand-black) 100%
+  );
+}
+.bridge-dark-to-light {
+  height: 140px;
+  background: linear-gradient(
+    180deg,
+    var(--brand-black) 0%,
+    rgba(40, 42, 46, 1) 25%,
+    rgba(245, 247, 250, 1) 75%,
+    var(--bg-primary) 100%
+  );
+}
+.bridge-light-to-elevated {
+  height: 80px;
+  background: linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-elevated) 100%);
+}
+.bridge-elevated-to-dark {
+  height: 140px;
+  background: linear-gradient(
+    180deg,
+    var(--bg-elevated) 0%,
+    rgba(220, 225, 230, 1) 20%,
+    rgba(40, 42, 46, 1) 75%,
+    var(--brand-black) 100%
+  );
+}
+.bridge-dark-to-blue {
+  height: 140px;
+  background: linear-gradient(
+    180deg,
+    var(--brand-black) 0%,
+    rgba(15, 25, 50, 1) 30%,
+    rgba(21, 101, 192, 1) 70%,
+    var(--brand-blue) 100%
+  );
+}
+.bridge-blue-to-light {
+  height: 160px;
+  background: linear-gradient(
+    180deg,
     var(--brand-blue) 0%,
-    var(--brand-blue) 15%,
-    var(--brand-blue-bright) 35%,
-    rgba(33, 150, 243, 0.45) 60%,
-    rgba(33, 150, 243, 0.18) 80%,
+    rgba(33, 150, 243, 0.7) 30%,
+    rgba(33, 150, 243, 0.3) 60%,
+    rgba(245, 247, 250, 1) 90%,
     var(--bg-primary) 100%
   );
 }
 .bridge-light-to-dark-final {
-  height: 100px;
-  background: linear-gradient(180deg, var(--bg-primary) 0%, var(--brand-black) 100%);
+  height: 140px;
+  background: linear-gradient(
+    180deg,
+    var(--bg-primary) 0%,
+    rgba(245, 247, 250, 1) 25%,
+    rgba(40, 42, 46, 1) 75%,
+    var(--brand-black) 100%
+  );
 }
 
 /* ──────── Sticky mobile call bar (hides on >= md) ──────── */

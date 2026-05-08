@@ -208,6 +208,7 @@ export default function Home() {
  <Header />
  <Hero />
  <TrustStrip />
+ <SectionBridge variant="dark-to-blue" />
  <Marquee />
  <SectionBridge variant="blue-to-light" />
  <Services />
@@ -421,6 +422,13 @@ function Hero() {
  />
 
  <FlowingPipe />
+
+ {/* Bottom fade so hero blends seamlessly into TrustStrip's solid black,
+ * no visible horizontal seam between the two sections. */}
+ <div
+ aria-hidden="true"
+ className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent to-[color:var(--brand-black)] pointer-events-none z-[1]"
+ />
 
  <motion.div
  style={{ y: yText, opacity }}
@@ -712,13 +720,9 @@ function Services() {
  >
  <div className="absolute -top-px -right-px w-24 h-24 bg-gradient-to-br from-[color:var(--brand-blue)]/0 via-[color:var(--brand-blue)]/0 to-[color:var(--brand-blue)]/15 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
  <div className="flex items-center gap-3 mb-3 relative">
- <motion.div
- whileHover={{ rotate: 360 }}
- transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
- className="rounded-2xl/10 border border-[color:var(--brand-blue)]/20 flex items-center justify-center text-[color:var(--brand-blue)] font-display text-base shrink-0"
- >
- {String(i + 1).padStart(2, "0")}
- </motion.div>
+ <span className="font-display text-3xl sm:text-4xl text-[color:var(--brand-blue)]/35 leading-none shrink-0 w-6 sm:w-8 text-left">
+ {i + 1}
+ </span>
  <h3 className="font-display text-lg sm:text-xl text-[color:var(--text-primary)] uppercase leading-tight">
  {service.title}
  </h3>
@@ -1270,14 +1274,14 @@ function Newsletter() {
  <section className="relative py-14 sm:py-20 md:py-28 px-4 sm:px-6 bg-[color:var(--brand-black)] text-white overflow-hidden">
  <motion.div
  aria-hidden="true"
- className="absolute inset-0 bg-water-flow opacity-[0.1]"
+ className="absolute inset-0 opacity-[0.05]"
  animate={{ backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"] }}
- transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
- style={{ backgroundSize: "200% 200%" }}
- />
- <motion.div
- aria-hidden="true"
- className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-[color:var(--brand-blue-bright)] to-transparent"
+ transition={{ duration: 22, repeat: Infinity, ease: "easeInOut" }}
+ style={{
+ backgroundSize: "300% 300%",
+ backgroundImage:
+ "radial-gradient(circle at 30% 50%, rgba(33,150,243,0.6), transparent 55%), radial-gradient(circle at 75% 60%, rgba(21,101,192,0.45), transparent 55%)",
+ }}
  />
 
  <div className="relative max-w-3xl mx-auto text-center">
