@@ -43,6 +43,8 @@
 }
 
 @theme inline {
+  /* Custom breakpoint for very small phones */
+  --breakpoint-xs: 400px;
   --color-background: var(--bg-primary);
   --color-foreground: var(--text-primary);
   --color-brand: var(--brand-blue);
@@ -62,8 +64,14 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 80px;
+  /* Bigger top padding so anchored sections land with breathing room
+   * below the fixed header instead of glued to it. */
+  scroll-padding-top: 112px;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
+
+section[id] { scroll-margin-top: 112px; }
 
 body {
   background: var(--bg-primary);
@@ -71,17 +79,36 @@ body {
   font-family: var(--font-body), ui-sans-serif, sans-serif;
   font-feature-settings: "ss01", "cv11";
   text-rendering: optimizeLegibility;
+  /* Stop horizontal overflow from blur halos / decorative bracket corners */
+  overflow-x: clip;
 }
+
+/* Respect notch / Dynamic Island safe-area insets on iPhone */
+@supports (padding: max(0px)) {
+  .safe-pl { padding-left: max(1rem, env(safe-area-inset-left)); }
+  .safe-pr { padding-right: max(1rem, env(safe-area-inset-right)); }
+  .safe-pt { padding-top: max(0px, env(safe-area-inset-top)); }
+  .safe-pb { padding-bottom: max(0px, env(safe-area-inset-bottom)); }
+}
+
+/* Prevent iOS auto-zoom on form inputs (must be ≥ 16px) */
+input, textarea, select { font-size: 16px; }
+
+/* Headings: balance wrap on supported browsers (Safari 17.5+, Chrome 114+) */
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
 
 .font-display {
   font-family: var(--font-display), Impact, sans-serif;
-  font-weight: 400;
-  letter-spacing: -0.005em;
-  line-height: 0.95;
+  font-weight: 600;
+  letter-spacing: 0.005em;
+  line-height: 1;
 }
 
 h1.font-display, h2.font-display {
   text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 0.01em;
 }
 
 .noise-overlay {
@@ -139,14 +166,17 @@ h1.font-display, h2.font-display {
   cursor: pointer;
 }
 
-.btn-cta:hover {
-  background: var(--brand-blue-bright);
-  transform: translateY(-1px);
-  box-shadow: 0 12px 32px rgba(33, 150, 243, 0.45);
+@media (hover: hover) {
+  .btn-cta:hover {
+    background: var(--brand-blue-bright);
+    transform: translateY(-1px);
+    box-shadow: 0 12px 32px rgba(33, 150, 243, 0.45);
+  }
 }
 
 .btn-cta:active {
   transform: translateY(0);
+  background: var(--brand-blue-deep);
 }
 
 .btn-ghost {
@@ -202,6 +232,77 @@ h1.font-display, h2.font-display {
     var(--brand-blue) 80%,
     transparent 100%
   );
+}
+
+/* ──────── Gradient bridges between sections ──────── */
+.bridge-light-to-dark {
+  height: 80px;
+  background: linear-gradient(180deg, var(--bg-primary) 0%, var(--brand-black) 100%);
+}
+.bridge-dark-to-light {
+  height: 80px;
+  background: linear-gradient(180deg, var(--brand-black) 0%, var(--bg-primary) 100%);
+}
+.bridge-light-to-elevated {
+  height: 60px;
+  background: linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-elevated) 100%);
+}
+.bridge-elevated-to-dark {
+  height: 80px;
+  background: linear-gradient(180deg, var(--bg-elevated) 0%, var(--brand-black) 100%);
+}
+
+/* ──────── Sticky mobile call bar (hides on >= md) ──────── */
+.sticky-mobile-call {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 55;
+  padding-bottom: max(0px, env(safe-area-inset-bottom));
+  background: linear-gradient(180deg, var(--brand-blue-deep) 0%, var(--brand-blue) 100%);
+  box-shadow: 0 -8px 24px rgba(10, 10, 10, 0.35);
+  border-top: 2px solid var(--brand-blue-bright);
+}
+
+/* ──────── FAQ accordion (no JS needed for native <details>) ──────── */
+.faq-item {
+  border-bottom: 1px solid var(--border-subtle);
+}
+.faq-item summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 20px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-family: var(--font-display), Impact, sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--text-primary);
+  transition: color 200ms ease;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+@media (hover: hover) {
+  .faq-item summary:hover { color: var(--brand-blue); }
+}
+.faq-item summary::after {
+  content: "+";
+  font-family: var(--font-display), Impact, sans-serif;
+  font-size: 24px;
+  color: var(--brand-blue);
+  transition: transform 250ms ease;
+  flex-shrink: 0;
+}
+.faq-item[open] summary::after {
+  transform: rotate(45deg);
+}
+.faq-item .faq-body {
+  padding: 0 8px 20px;
+  color: var(--text-secondary);
+  line-height: 1.65;
 }
 
 .input-base {
