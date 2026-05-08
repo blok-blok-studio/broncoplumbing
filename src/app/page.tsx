@@ -335,29 +335,58 @@ function Hero() {
           className="lg:col-span-5 relative"
         >
           <motion.div
-            style={{ y: floatY }}
-            className="relative aspect-square max-w-md mx-auto"
+            initial={{ opacity: 0, y: 40, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 1, ease: [0.22, 1, 0.36, 1], delay: 0.25 }}
+            className="relative max-w-md mx-auto"
           >
+            {/* Animated glow behind the photo */}
             <motion.div
-              className="absolute inset-0 bg-water-flow rounded-full blur-3xl opacity-40"
-              animate={{ scale: [1, 1.12, 1], opacity: [0.4, 0.55, 0.4] }}
-              transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+              aria-hidden="true"
+              className="absolute -inset-6 bg-water-flow rounded-2xl blur-3xl opacity-40"
+              animate={{ scale: [1, 1.08, 1], opacity: [0.35, 0.55, 0.35] }}
+              transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
             />
+            {/* Floating logo badge — top-right */}
             <motion.div
-              initial={{ opacity: 0, scale: 0.85, rotate: -8 }}
-              animate={{ opacity: 1, scale: 1, rotate: 0 }}
-              transition={{ duration: 1, ease: [0.22, 1, 0.36, 1], delay: 0.3 }}
-              className="relative z-10"
+              style={{ y: floatY }}
+              className="absolute -top-6 -right-6 z-20 w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-[color:var(--brand-black)] border-2 border-[color:var(--brand-blue-bright)] shadow-[0_15px_40px_rgba(33,150,243,0.5)] flex items-center justify-center p-3"
             >
               <Image
                 src="/logo.png"
                 alt="Bronco Plumbing logo"
-                width={520}
-                height={520}
-                className="object-contain drop-shadow-[0_20px_50px_rgba(33,150,243,0.4)]"
+                width={96}
+                height={96}
+                className="object-contain"
                 priority
               />
             </motion.div>
+
+            {/* Hero portrait */}
+            <div className="relative z-10 rounded-2xl overflow-hidden border border-white/10 shadow-[0_30px_80px_rgba(0,0,0,0.5)]">
+              <Image
+                src="/colton-and-wife.jpg"
+                alt="Colton Staley, owner of Bronco Plumbing, with his wife in front of the Bronco work truck"
+                width={1200}
+                height={1600}
+                className="w-full h-auto object-cover"
+                sizes="(max-width: 1024px) 100vw, 40vw"
+                priority
+              />
+              {/* Caption strip */}
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black via-black/70 to-transparent p-5 sm:p-6">
+                <p className="font-display text-lg sm:text-xl text-white uppercase tracking-wide leading-tight">
+                  Colton Staley
+                </p>
+                <p className="text-xs sm:text-sm text-[color:var(--brand-blue-bright)] uppercase tracking-[0.2em] font-semibold mt-1">
+                  Owner · DFW
+                </p>
+              </div>
+            </div>
+
+            {/* Decorative bracket corners */}
+            <span aria-hidden="true" className="absolute -top-2 -left-2 w-6 h-6 border-t-2 border-l-2 border-[color:var(--brand-blue-bright)] z-10" />
+            <span aria-hidden="true" className="absolute -bottom-2 -right-2 w-6 h-6 border-b-2 border-r-2 border-[color:var(--brand-blue-bright)] z-10" />
           </motion.div>
         </motion.div>
       </motion.div>
@@ -793,29 +822,34 @@ function About() {
           variants={staggerContainer}
           className="lg:col-span-5"
         >
+          {/* Pull-quote card */}
           <motion.div
             variants={fadeUp}
-            className="relative rounded overflow-hidden border border-[var(--border-subtle)] shadow-[0_20px_60px_rgba(10,10,10,0.12)]"
+            className="relative bg-[color:var(--brand-black)] text-white rounded p-7 sm:p-8 overflow-hidden mb-3"
           >
-            <Image
-              src="/colton-and-wife.jpg"
-              alt="Colton Staley, owner of Bronco Plumbing, with his wife in front of the Bronco work truck"
-              width={900}
-              height={1200}
-              className="w-full h-auto object-cover"
-              sizes="(max-width: 1024px) 100vw, 40vw"
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-water-flow opacity-[0.12]"
             />
-            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent p-5">
-              <p className="font-display text-xl text-white uppercase tracking-wide">
-                Colton & family
+            <div className="relative">
+              <span aria-hidden="true" className="font-display text-7xl text-[color:var(--brand-blue-bright)] leading-none block">&ldquo;</span>
+              <p className="font-display text-2xl sm:text-3xl uppercase leading-tight -mt-4">
+                Tell you what&apos;s wrong.
+                <br />
+                <span className="text-chrome">Fix what needs fixing.</span>
+                <br />
+                <span className="text-[color:var(--brand-blue-bright)]">Stand behind it.</span>
               </p>
-              <p className="text-sm text-white/75">DFW · Family-owned, owner-operated</p>
+              <div className="mt-5 flex items-center gap-3 text-sm">
+                <span className="w-8 h-px bg-[color:var(--brand-blue-bright)]" />
+                <span className="uppercase tracking-[0.2em] font-semibold text-white/80">Colton Staley</span>
+              </div>
             </div>
           </motion.div>
 
           <motion.div
             variants={staggerContainer}
-            className="grid grid-cols-2 gap-3 mt-3"
+            className="grid grid-cols-2 gap-3"
           >
             {[
               { num: "100%", label: "Owner-on-site" },
@@ -828,9 +862,9 @@ function About() {
                 variants={fadeUp}
                 whileHover={{ y: -4, borderColor: "var(--brand-blue)" }}
                 transition={{ type: "spring", stiffness: 280, damping: 20 }}
-                className="card-service p-4 text-center"
+                className="card-service p-5 text-center"
               >
-                <div className="font-display text-2xl sm:text-3xl bg-gradient-to-br from-[color:var(--brand-blue-deep)] to-[color:var(--brand-blue-bright)] bg-clip-text text-transparent mb-0.5">
+                <div className="font-display text-3xl sm:text-4xl bg-gradient-to-br from-[color:var(--brand-blue-deep)] to-[color:var(--brand-blue-bright)] bg-clip-text text-transparent mb-1">
                   {stat.num}
                 </div>
                 <div className="text-[11px] uppercase tracking-wider text-[color:var(--text-muted)] font-semibold">
