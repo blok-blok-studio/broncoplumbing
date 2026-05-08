@@ -160,6 +160,28 @@ const TESTIMONIALS = [
   },
 ];
 
+const SERVICE_CATEGORIES = [
+  "Residential repair",
+  "Water heater (tank or tankless)",
+  "Drain or sewer line",
+  "Slab leak",
+  "Gas line",
+  "Water softener or filtration",
+  "Re-pipe or new construction",
+  "Emergency / no water / burst pipe",
+  "Not sure — please advise",
+  "Other (specify below)",
+];
+
+const TIMING_OPTIONS = [
+  "ASAP / Emergency",
+  "Today if possible",
+  "Within 24 hours",
+  "This week",
+  "Specific date (note in description)",
+  "Flexible",
+];
+
 const FAQS = [
  {
  q: "What areas of DFW do you serve?",
@@ -511,13 +533,13 @@ function Hero() {
  />
  <motion.div
  style={{ y: floatY }}
- className="absolute -top-5 -right-5 sm:-top-8 sm:-right-8 z-20 w-28 h-28 sm:w-36 sm:h-36 md:w-40 md:h-40 rounded-full bg-[color:var(--brand-black)] border-2 border-[color:var(--brand-blue-bright)] shadow-[0_15px_40px_rgba(33,150,243,0.55)] flex items-center justify-center p-3"
+ className="absolute -top-6 -right-2 sm:-top-10 sm:-right-4 z-20 w-32 h-32 sm:w-44 sm:h-44 md:w-52 md:h-52 drop-shadow-[0_15px_40px_rgba(33,150,243,0.55)]"
  >
  <Image
  src="/logo.png"
  alt="Bronco Plumbing logo"
- width={160}
- height={160}
+ width={208}
+ height={208}
  className="object-contain w-full h-full"
  priority
  />
@@ -613,9 +635,7 @@ function TrustStrip() {
  <div className="relative max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
  {items.map((item) => (
  <div key={item.label} className="flex items-center gap-3">
- <span className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[color:var(--brand-blue)]/15 border border-[color:var(--brand-blue-bright)]/30 flex items-center justify-center shrink-0">
- <CheckIcon className="w-4 h-4 sm:w-5 sm:h-5 text-[color:var(--brand-blue-bright)]" />
- </span>
+ <CheckIcon className="w-6 h-6 sm:w-7 sm:h-7 text-[color:var(--brand-blue-bright)] shrink-0" />
  <div className="min-w-0">
  <div className="font-display text-sm sm:text-base text-white uppercase leading-tight tracking-wide truncate">
  {item.label}
@@ -1445,9 +1465,17 @@ function FAQ() {
 function Contact() {
  const [name, setName] = useState("");
  const [email, setEmail] = useState("");
+ const [phone, setPhone] = useState("");
+ const [category, setCategory] = useState("");
+ const [otherCategory, setOtherCategory] = useState("");
+ const [address, setAddress] = useState("");
+ const [timing, setTiming] = useState("");
  const [message, setMessage] = useState("");
  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
  const [errorMsg, setErrorMsg] = useState("");
+
+ const isOther = category === "Other (specify below)";
+ const finalCategory = isOther && otherCategory.trim() ? otherCategory.trim() : category;
 
  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
  e.preventDefault();
@@ -1457,7 +1485,15 @@ function Contact() {
  const res = await fetch("/api/contact", {
  method: "POST",
  headers: { "Content-Type": "application/json" },
- body: JSON.stringify({ name, email, message }),
+ body: JSON.stringify({
+ name,
+ email,
+ phone,
+ category: finalCategory,
+ address,
+ timing,
+ message,
+ }),
  });
  const data = await res.json();
  if (!res.ok) {
@@ -1468,6 +1504,11 @@ function Contact() {
  setStatus("success");
  setName("");
  setEmail("");
+ setPhone("");
+ setCategory("");
+ setOtherCategory("");
+ setAddress("");
+ setTiming("");
  setMessage("");
  } catch {
  setStatus("error");
@@ -1497,24 +1538,24 @@ function Contact() {
  className="text-[11px] sm:text-xs font-bold tracking-[0.25em] uppercase text-[color:var(--brand-blue)] mb-3 sm:mb-4 inline-flex items-center gap-2"
  >
  <span className="w-8 h-px bg-[color:var(--brand-blue)]" />
- Get In Touch
+ Request a Quote
  </motion.p>
  <motion.h2
  variants={fadeUp}
  className="font-display text-3xl sm:text-5xl lg:text-6xl text-[color:var(--text-primary)] mb-4 sm:mb-5"
  >
- Need a plumber?
+ Tell us about
  <br />
  <span className="bg-gradient-to-r from-[color:var(--brand-blue-deep)] to-[color:var(--brand-blue-bright)] bg-clip-text text-transparent">
- Call. We answer.
+ the job.
  </span>
  </motion.h2>
  <motion.p
  variants={fadeUp}
  className="text-[color:var(--text-secondary)] leading-relaxed mb-7 sm:mb-8 text-base sm:text-lg"
  >
- Fastest way is the phone. That goes straight to Colton. If
- you&apos;d rather send a note, the form works too.
+ The more you can share, the faster Colton can give you a real
+ estimate. For emergencies, just call. Phone is fastest.
  </motion.p>
 
  <motion.ul variants={staggerContainer} className="space-y-4">
@@ -1523,9 +1564,7 @@ function Contact() {
  href={PHONE_HREF}
  className="flex items-center gap-4 group cursor-pointer"
  >
- <span className="rounded-2xl/10 border border-[color:var(--brand-blue)]/20 flex items-center justify-center text-[color:var(--brand-blue)] group-hover:bg-[color:var(--brand-blue)] group-hover:text-white transition-colors shrink-0">
- <PhoneIcon className="w-5 h-5" />
- </span>
+ <PhoneIcon className="w-7 h-7 text-[color:var(--brand-blue)] group-hover:scale-110 transition-transform shrink-0" />
  <div>
  <div className="text-[10px] sm:text-xs uppercase tracking-wider text-[color:var(--text-muted)] font-bold">
  Phone
@@ -1537,9 +1576,7 @@ function Contact() {
  </a>
  </motion.li>
  <motion.li variants={fadeUp} className="flex items-center gap-4">
- <span className="rounded-2xl/10 border border-[color:var(--brand-blue)]/20 flex items-center justify-center text-[color:var(--brand-blue)] shrink-0">
- <MapIcon className="w-5 h-5" />
- </span>
+ <MapIcon className="w-7 h-7 text-[color:var(--brand-blue)] shrink-0" />
  <div>
  <div className="text-[10px] sm:text-xs uppercase tracking-wider text-[color:var(--text-muted)] font-bold">
  Based In
@@ -1553,9 +1590,7 @@ function Contact() {
  </div>
  </motion.li>
  <motion.li variants={fadeUp} className="flex items-center gap-4">
- <span className="rounded-2xl/10 border border-[color:var(--brand-blue)]/20 flex items-center justify-center text-[color:var(--brand-blue)] shrink-0">
- <ClockIcon className="w-5 h-5" />
- </span>
+ <ClockIcon className="w-7 h-7 text-[color:var(--brand-blue)] shrink-0" />
  <div>
  <div className="text-[10px] sm:text-xs uppercase tracking-wider text-[color:var(--text-muted)] font-bold">
  Hours
@@ -1611,7 +1646,7 @@ function Contact() {
  <div className="grid sm:grid-cols-2 gap-4">
  <div>
  <label htmlFor="contact-name" className="block text-sm font-bold mb-1.5 text-[color:var(--text-primary)]">
- Name
+ Name <span className="text-[color:var(--brand-blue)]">*</span>
  </label>
  <input
  id="contact-name"
@@ -1627,8 +1662,26 @@ function Contact() {
  />
  </div>
  <div>
+ <label htmlFor="contact-phone" className="block text-sm font-bold mb-1.5 text-[color:var(--text-primary)]">
+ Phone <span className="text-[color:var(--text-muted)] font-normal">(optional)</span>
+ </label>
+ <input
+ id="contact-phone"
+ type="tel"
+ maxLength={32}
+ value={phone}
+ onChange={(e) => setPhone(e.target.value)}
+ placeholder="(817) 555-0123"
+ className="input-base"
+ disabled={status === "loading"}
+ autoComplete="tel"
+ inputMode="tel"
+ />
+ </div>
+ </div>
+ <div>
  <label htmlFor="contact-email" className="block text-sm font-bold mb-1.5 text-[color:var(--text-primary)]">
- Email
+ Email <span className="text-[color:var(--brand-blue)]">*</span>
  </label>
  <input
  id="contact-email"
@@ -1643,20 +1696,95 @@ function Contact() {
  inputMode="email"
  />
  </div>
+ <div>
+ <label htmlFor="contact-category" className="block text-sm font-bold mb-1.5 text-[color:var(--text-primary)]">
+ What kind of job? <span className="text-[color:var(--brand-blue)]">*</span>
+ </label>
+ <select
+ id="contact-category"
+ required
+ value={category}
+ onChange={(e) => setCategory(e.target.value)}
+ className="input-base"
+ disabled={status === "loading"}
+ >
+ <option value="" disabled>Pick one…</option>
+ {SERVICE_CATEGORIES.map((c) => (
+ <option key={c} value={c}>{c}</option>
+ ))}
+ </select>
+ </div>
+ {isOther && (
+ <motion.div
+ initial={{ opacity: 0, height: 0 }}
+ animate={{ opacity: 1, height: "auto" }}
+ exit={{ opacity: 0, height: 0 }}
+ transition={{ duration: 0.25 }}
+ >
+ <label htmlFor="contact-other" className="block text-sm font-bold mb-1.5 text-[color:var(--text-primary)]">
+ Tell us what
+ </label>
+ <input
+ id="contact-other"
+ type="text"
+ required
+ maxLength={140}
+ value={otherCategory}
+ onChange={(e) => setOtherCategory(e.target.value)}
+ placeholder="Describe the type of work"
+ className="input-base"
+ disabled={status === "loading"}
+ />
+ </motion.div>
+ )}
+ <div className="grid sm:grid-cols-2 gap-4">
+ <div>
+ <label htmlFor="contact-address" className="block text-sm font-bold mb-1.5 text-[color:var(--text-primary)]">
+ Service address <span className="text-[color:var(--text-muted)] font-normal">(or city)</span>
+ </label>
+ <input
+ id="contact-address"
+ type="text"
+ maxLength={200}
+ value={address}
+ onChange={(e) => setAddress(e.target.value)}
+ placeholder="123 Main St, Fort Worth"
+ className="input-base"
+ disabled={status === "loading"}
+ autoComplete="street-address"
+ />
+ </div>
+ <div>
+ <label htmlFor="contact-timing" className="block text-sm font-bold mb-1.5 text-[color:var(--text-primary)]">
+ When do you need it?
+ </label>
+ <select
+ id="contact-timing"
+ value={timing}
+ onChange={(e) => setTiming(e.target.value)}
+ className="input-base"
+ disabled={status === "loading"}
+ >
+ <option value="">No preference</option>
+ {TIMING_OPTIONS.map((t) => (
+ <option key={t} value={t}>{t}</option>
+ ))}
+ </select>
+ </div>
  </div>
  <div>
  <label htmlFor="contact-message" className="block text-sm font-bold mb-1.5 text-[color:var(--text-primary)]">
- What&apos;s going on?
+ Describe the job <span className="text-[color:var(--brand-blue)]">*</span>
  </label>
  <textarea
  id="contact-message"
  required
  minLength={5}
- maxLength={500}
- rows={5}
+ maxLength={1000}
+ rows={4}
  value={message}
  onChange={(e) => setMessage(e.target.value)}
- placeholder="Brief description. Leak, no hot water, drain back-up, etc. Include your city if you can."
+ placeholder="What's going on, when did it start, anything we should know before showing up. The more detail, the better the estimate."
  className="input-base resize-none"
  disabled={status === "loading"}
  />
@@ -1666,17 +1794,16 @@ function Contact() {
  disabled={status === "loading"}
  whileHover={{ scale: 1.02 }}
  whileTap={{ scale: 0.98 }}
- className="btn-cta w-full sm:w-auto px-7 sm:px-8 py-4 rounded text-base inline-flex items-center justify-center gap-3 disabled:opacity-60 disabled:cursor-not-allowed"
+ className="btn-cta w-full sm:w-auto px-7 sm:px-8 py-4 text-base inline-flex items-center justify-center gap-3 disabled:opacity-60 disabled:cursor-not-allowed"
  >
- {status === "loading" ? "Sending…" : "Send message"}
+ {status === "loading" ? "Sending…" : "Send to Colton"}
  {status !== "loading" && <ArrowRightIcon className="w-4 h-4" />}
  </motion.button>
  {status === "error" && (
  <p className="text-sm text-red-600">{errorMsg}</p>
  )}
  <p className="text-xs text-[color:var(--text-muted)]">
- For emergencies, please call instead. Phone gets you a
- faster response.
+ For emergencies, just call. Phone gets you a faster response.
  </p>
  </motion.form>
  )}

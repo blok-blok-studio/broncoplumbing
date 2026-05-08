@@ -3,10 +3,14 @@ import { NextResponse } from "next/server";
 import { contactConfirmationEmail } from "@/lib/emails";
 
 // ─────────── CONSTANTS ───────────
-const MAX_BODY_BYTES = 4096;
+const MAX_BODY_BYTES = 8192;
 const MAX_NAME_LENGTH = 100;
 const MAX_EMAIL_LENGTH = 254;
-const MAX_FIELD_LENGTH = 500; // message can be longer
+const MAX_PHONE_LENGTH = 32;
+const MAX_CATEGORY_LENGTH = 140;
+const MAX_ADDRESS_LENGTH = 200;
+const MAX_TIMING_LENGTH = 64;
+const MAX_MESSAGE_LENGTH = 1000;
 
 const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
 const RATE_LIMIT_MAX = 3;
@@ -106,13 +110,23 @@ export async function POST(request: Request) {
     // 5. Sanitize & validate
     const name = sanitizeString(raw.name, MAX_NAME_LENGTH);
     const email = sanitizeString(raw.email, MAX_EMAIL_LENGTH).toLowerCase();
-    const message = sanitizeString(raw.message, MAX_FIELD_LENGTH);
+    const phone = sanitizeString(raw.phone, MAX_PHONE_LENGTH);
+    const category = sanitizeString(raw.category, MAX_CATEGORY_LENGTH);
+    const address = sanitizeString(raw.address, MAX_ADDRESS_LENGTH);
+    const timing = sanitizeString(raw.timing, MAX_TIMING_LENGTH);
+    const message = sanitizeString(raw.message, MAX_MESSAGE_LENGTH);
 
     if (!name || name.length < 2) {
       return NextResponse.json({ error: "Name is required" }, { status: 400 });
     }
     if (!email || !EMAIL_REGEX.test(email)) {
       return NextResponse.json({ error: "Valid email is required" }, { status: 400 });
+    }
+    if (!category) {
+      return NextResponse.json({ error: "Pick a service category" }, { status: 400 });
+    }
+    if (!message || message.length < 5) {
+      return NextResponse.json({ error: "Tell us a bit about the job" }, { status: 400 });
     }
 
     const resend = getResend();
@@ -131,18 +145,38 @@ export async function POST(request: Request) {
       from: `Bronco Plumbing <${fromEmail}>`,
       replyTo: replyToEmail,
       to: email,
-      subject: "Got your message — Bronco Plumbing will be in touch",
+      subject: "Got your request — Bronco Plumbing will be in touch",
       html,
       text,
     });
 
-    // 7. Notify Colton about the new inquiry
+    // 7. Notify Colton — structured for fast triage on his phone
+    const subjectCategory = category.length > 50 ? category.slice(0, 47) + "..." : category;
+    const adminText = [
+      `New quote request from ${name}`,
+      ``,
+      `CONTACT`,
+      `  Name: ${name}`,
+      `  Email: ${email}`,
+      `  Phone: ${phone || "(not provided)"}`,
+      ``,
+      `JOB`,
+      `  Category: ${category}`,
+      `  Timing: ${timing || "No preference"}`,
+      `  Address: ${address || "(not provided)"}`,
+      ``,
+      `DESCRIPTION`,
+      `  ${message}`,
+      ``,
+      `Reply to this email to respond directly to ${firstName}.`,
+    ].join("\n");
+
     await resend.emails.send({
       from: `Bronco Plumbing Site <${fromEmail}>`,
       replyTo: email,
       to: replyToEmail,
-      subject: `New inquiry from ${name}`,
-      text: `Name: ${name}\nEmail: ${email}\nMessage: ${message || "No message"}\n\nReply to this email to respond directly to ${firstName}.`,
+      subject: `New quote request: ${subjectCategory} — ${name}`,
+      text: adminText,
     });
 
     return NextResponse.json({ success: true });
