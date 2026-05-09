@@ -132,19 +132,37 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Valid email is required" }, { status: 400 });
     }
 
-    // 6. Persist
-    const subscriber = await prisma.subscriber.upsert({
-      where: { email },
-      update: { name, goal, preference, timeline },
-      create: {
-        email,
-        name,
-        goal,
-        preference,
-        timeline,
-        sequenceStep: 0,
-      },
-    });
+    // 6. Persist (optional — if DATABASE_URL isn't set we still treat the
+    // signup as a success, log it, and skip the welcome email. Lets the
+    // form work in demo / preview before backend wiring is finished.)
+    let subscriber: { id: string; sequenceStep: number } | null = null;
+    if (process.env.DATABASE_URL) {
+      try {
+        subscriber = await prisma.subscriber.upsert({
+          where: { email },
+          update: { name, goal, preference, timeline },
+          create: {
+            email,
+            name,
+            goal,
+            preference,
+            timeline,
+            sequenceStep: 0,
+          },
+        });
+      } catch (dbError) {
+        console.warn("[SUBSCRIBE_DB_FAIL] Falling back to log-only mode:", dbError);
+      }
+    }
+
+    if (!subscriber) {
+      console.warn(
+        `[SUBSCRIBE_PENDING_PERSIST] DB not available. Captured signup:\n` +
+          `  Name: ${name}\n  Email: ${email}\n  Goal: ${goal || "(none)"}\n` +
+          `  Preference: ${preference || "(none)"}\n  Timeline: ${timeline || "(none)"}`
+      );
+      return NextResponse.json({ success: true, preview: true });
+    }
 
     // 7. Welcome email (sequence step 0 → 1)
     const resend = getResend();

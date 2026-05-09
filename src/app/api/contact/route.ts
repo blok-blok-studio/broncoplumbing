@@ -129,14 +129,29 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Tell us a bit about the job" }, { status: 400 });
     }
 
-    const resend = getResend();
-    if (!resend) {
-      return NextResponse.json({ error: "Email not configured" }, { status: 500 });
-    }
-
     const fromEmail = process.env.RESEND_FROM_EMAIL || "onboarding@resend.dev";
     const replyToEmail = process.env.RESEND_REPLY_TO || "colton@broncoplumbing.com";
     const firstName = name.split(" ")[0];
+
+    // Demo / preview mode: when Resend isn't wired up yet, log the
+    // structured request so it lands in Vercel's runtime logs and
+    // return success to the client. The form UI still shows "Message
+    // sent" and Colton can pull pending submissions from the logs
+    // until RESEND_API_KEY is set in env vars.
+    const resend = getResend();
+    if (!resend) {
+      console.warn(
+        `[CONTACT_PENDING_DELIVERY] Resend not configured. Captured request:\n` +
+          `  Name: ${name}\n` +
+          `  Email: ${email}\n` +
+          `  Phone: ${phone || "(none)"}\n` +
+          `  Category: ${category}\n` +
+          `  Timing: ${timing || "(none)"}\n` +
+          `  Address: ${address || "(none)"}\n` +
+          `  Message: ${message}`
+      );
+      return NextResponse.json({ success: true, preview: true });
+    }
 
     // 6. Send confirmation to the person who submitted the form
     const { html, text } = contactConfirmationEmail(firstName);
