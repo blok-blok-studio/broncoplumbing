@@ -1300,16 +1300,97 @@ function ServiceArea() {
 
  {/* Map frame */}
  <div className="relative rounded-2xl overflow-hidden border border-white/10 shadow-[0_0_0_1px_rgba(33,150,243,0.2),0_32px_64px_rgba(0,0,0,0.6)]" style={{ height: "480px" }}>
- <iframe
- src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d435000!2d-97.3717!3d32.8657!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sus!4v1"
- width="100%"
- height="100%"
- style={{ border: 0, filter: "invert(92%) hue-rotate(180deg) saturate(0.9) brightness(0.85)" }}
- allowFullScreen
- loading="lazy"
- referrerPolicy="no-referrer-when-downgrade"
- title="Bronco Plumbing DFW Service Area"
+ {/* Custom SVG map — no dragging, full visual control, green service area boundary */}
+ <svg
+ viewBox="0 0 800 500"
+ preserveAspectRatio="xMidYMid slice"
+ className="absolute inset-0 w-full h-full"
+ aria-hidden="true"
+ >
+ <defs>
+ <radialGradient id="sa-bg" cx="48%" cy="52%" r="70%">
+ <stop offset="0%" stopColor="#0d1b2a" />
+ <stop offset="100%" stopColor="#04080d" />
+ </radialGradient>
+ <radialGradient id="sa-glow" cx="50%" cy="50%" r="50%">
+ <stop offset="0%" stopColor="rgba(33,150,243,0.18)" />
+ <stop offset="100%" stopColor="rgba(33,150,243,0)" />
+ </radialGradient>
+ <pattern id="sa-grid" width="64" height="64" patternUnits="userSpaceOnUse">
+ <circle cx="32" cy="32" r="0.8" fill="rgba(255,255,255,0.07)" />
+ </pattern>
+ <filter id="sa-dot-glow">
+ <feGaussianBlur stdDeviation="2.5" result="b" />
+ <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+ </filter>
+ <filter id="sa-poly-glow">
+ <feGaussianBlur stdDeviation="3.5" result="b" />
+ <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+ </filter>
+ </defs>
+
+ {/* Background */}
+ <rect width="800" height="500" fill="url(#sa-bg)" />
+ <rect width="800" height="500" fill="url(#sa-grid)" />
+
+ {/* Subtle highway reference lines */}
+ <path d="M 300,315 C 420,312 530,306 645,298" stroke="rgba(255,255,255,0.08)" strokeWidth="2" fill="none" />
+ <path d="M 500,75 C 462,185 428,255 418,308 C 418,360 420,430 422,490" stroke="rgba(255,255,255,0.08)" strokeWidth="2" fill="none" />
+ <path d="M 418,308 Q 462,272 523,216" stroke="rgba(255,255,255,0.05)" strokeWidth="1.5" fill="none" />
+
+ {/* Ambient home-base glow */}
+ <ellipse cx="410" cy="255" rx="180" ry="130" fill="url(#sa-glow)" />
+
+ {/* Service area polygon — green dashed boundary */}
+ <polygon
+ points="303,188 454,157 542,200 665,302 521,338 398,321"
+ fill="rgba(34,197,94,0.04)"
+ stroke="#22c55e"
+ strokeWidth="1.5"
+ strokeDasharray="8 5"
+ strokeLinejoin="round"
+ filter="url(#sa-poly-glow)"
  />
+
+ {/* Major cities */}
+ <circle cx="417" cy="305" r="3.5" fill="#4a8cb8" filter="url(#sa-dot-glow)" />
+ <text x="407" y="320" fontSize="9" fill="#556b7d" fontFamily="system-ui,sans-serif" letterSpacing="0.8" textAnchor="end">FORT WORTH</text>
+
+ <circle cx="641" cy="295" r="3.5" fill="#4a8cb8" filter="url(#sa-dot-glow)" />
+ <text x="641" y="311" fontSize="9" fill="#556b7d" fontFamily="system-ui,sans-serif" letterSpacing="0.8" textAnchor="middle">DALLAS</text>
+
+ {/* Service cities */}
+ <circle cx="510" cy="315" r="2.5" fill="#3a6a8a" />
+ <text x="510" y="328" fontSize="8" fill="#455060" fontFamily="system-ui,sans-serif" textAnchor="middle">ARLINGTON</text>
+
+ <circle cx="326" cy="196" r="2.5" fill="#3a6a8a" />
+ <text x="318" y="191" fontSize="8" fill="#455060" fontFamily="system-ui,sans-serif" textAnchor="end">HASLET</text>
+
+ <circle cx="460" cy="216" r="2.5" fill="#3a6a8a" />
+ <text x="468" y="213" fontSize="8" fill="#455060" fontFamily="system-ui,sans-serif">KELLER</text>
+
+ <circle cx="460" cy="268" r="2.5" fill="#3a6a8a" />
+ <text x="468" y="265" fontSize="7.5" fill="#455060" fontFamily="system-ui,sans-serif">N. RICHLAND HILLS</text>
+
+ <circle cx="461" cy="181" r="2.5" fill="#3a6a8a" />
+ <text x="461" y="174" fontSize="8" fill="#455060" fontFamily="system-ui,sans-serif" textAnchor="middle">ROANOKE</text>
+
+ <circle cx="500" cy="213" r="2.5" fill="#3a6a8a" />
+ <text x="500" y="205" fontSize="8" fill="#455060" fontFamily="system-ui,sans-serif" textAnchor="middle">SOUTHLAKE</text>
+
+ <circle cx="523" cy="216" r="2.5" fill="#3a6a8a" />
+ <text x="531" y="213" fontSize="8" fill="#455060" fontFamily="system-ui,sans-serif">GRAPEVINE</text>
+
+ {/* Saginaw + Watauga — close to home base, no labels */}
+ <circle cx="403" cy="253" r="1.8" fill="#3a6a8a" opacity="0.6" />
+ <circle cx="449" cy="254" r="1.8" fill="#3a6a8a" opacity="0.6" />
+
+ {/* Blue Mound home base glow (badge label rendered by HTML overlay) */}
+ <circle cx="400" cy="250" r="24" fill="rgba(33,150,243,0.06)" />
+ <circle cx="400" cy="250" r="14" fill="rgba(33,150,243,0.10)" />
+ <circle cx="400" cy="250" r="6" fill="#2196f3" filter="url(#sa-dot-glow)" />
+ <circle cx="400" cy="250" r="3.5" fill="#90caf9" />
+ </svg>
 
  {/* Edge fades to blend into section bg */}
  <div aria-hidden="true" className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#0a0a0a] to-transparent pointer-events-none z-10" />
@@ -1688,10 +1769,10 @@ function Contact() {
  Hours
  </div>
  <div className="font-display text-xl sm:text-2xl text-[color:var(--text-primary)]">
- Mon to Sat · 7am to 7pm
+ Available 24/7
  </div>
  <div className="text-xs sm:text-sm text-[color:var(--text-muted)]">
- Emergency calls 24/7
+ Any day, any hour
  </div>
  </div>
  </motion.li>
@@ -1958,7 +2039,7 @@ function Footer() {
  </a>
  </li>
  <li className="text-white/60">Blue Mound, TX</li>
- <li className="text-white/60">Mon to Sat · 7am to 7pm</li>
+ <li className="text-white/60">Available 24/7</li>
  <li>
  <a
  href="mailto:Coltrstaley@gmail.com"

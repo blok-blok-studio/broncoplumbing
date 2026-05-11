@@ -156,9 +156,9 @@ const jsonLd = {
  priceRange: "$$",
  openingHoursSpecification: {
  "@type": "OpeningHoursSpecification",
- dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
- opens: "07:00",
- closes: "19:00",
+ dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+ opens: "00:00",
+ closes: "23:59",
  },
  sameAs: [
  "https://www.facebook.com/profile.php?id=61572233836011",
