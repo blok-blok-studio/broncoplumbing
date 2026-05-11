@@ -1326,10 +1326,10 @@ function ServiceArea() {
 
  {/* Pulsing dot — Blue Mound (32.8536,-97.3351) offset from DFW center (-97.064,32.82)
  Calibrated from live map: ~36% left, ~47% top */}
- <div className="absolute z-20 pointer-events-none" style={{ left: "36%", top: "47%", transform: "translate(-50%, -50%)" }}>
+ <div className="absolute z-20 pointer-events-none flex items-center justify-center w-16 h-16" style={{ left: "36%", top: "47%", transform: "translate(-50%, -50%)" }}>
  <span aria-hidden="true" className="absolute w-16 h-16 rounded-full bg-[color:var(--brand-blue)] opacity-20 animate-ping" />
  <span aria-hidden="true" className="absolute w-10 h-10 rounded-full bg-[color:var(--brand-blue)] opacity-30 animate-ping" style={{ animationDelay: "0.4s" }} />
- <span className="relative block w-4 h-4 rounded-full bg-[color:var(--brand-blue-bright)] border-2 border-white shadow-[0_0_12px_rgba(33,150,243,0.8)]" />
+ <span className="relative w-4 h-4 rounded-full bg-[color:var(--brand-blue-bright)] border-2 border-white shadow-[0_0_12px_rgba(33,150,243,0.8)]" />
  </div>
 
  {/* Corner accent marks */}
