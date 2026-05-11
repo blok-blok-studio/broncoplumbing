@@ -1,0 +1,258 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "Privacy Policy",
+  description: "How Bronco Plumbing collects, uses, and protects your personal information.",
+  robots: { index: false, follow: false },
+};
+
+const EFFECTIVE_DATE = "May 2025";
+const CONTACT_EMAIL = "Coltrstaley@gmail.com";
+const PHONE_DISPLAY = "(682) 540-5053";
+const PHONE_HREF = "tel:+16825405053";
+const SITE_URL = "https://broncoplumbing.com";
+
+const sections = [
+  {
+    id: "collected",
+    title: "What We Collect",
+    content: [
+      {
+        sub: "Contact form",
+        body: "When you submit a quote request we collect your name, email address, phone number (optional), service address (optional), the type of job, and the message you write. This information is used solely to respond to your inquiry.",
+      },
+      {
+        sub: "Newsletter signup",
+        body: "If you subscribe to our plumbing tips list we collect your first name and email address. We use these to send you seasonal maintenance advice and occasional updates from Bronco Plumbing. You can unsubscribe at any time.",
+      },
+      {
+        sub: "Analytics",
+        body: "We use Vercel Analytics, a privacy-first analytics service. It collects anonymized data about page visits — no cookies, no cross-site tracking, no personally identifiable information.",
+      },
+    ],
+  },
+  {
+    id: "use",
+    title: "How We Use It",
+    content: [
+      {
+        sub: "Responding to you",
+        body: "Contact form submissions are forwarded directly to Colton by email. We do not add you to any marketing list from a contact form submission.",
+      },
+      {
+        sub: "Email newsletter",
+        body: "Newsletter subscribers receive a short sequence of plumbing tips (freeze prep, water heater maintenance, DIY vs. call guides) followed by occasional updates. We send no more than a few emails per month. Every email includes a one-click unsubscribe link.",
+      },
+      {
+        sub: "No selling, no sharing",
+        body: "We do not sell, rent, or share your personal information with any third party for marketing purposes. Period.",
+      },
+    ],
+  },
+  {
+    id: "storage",
+    title: "Data Storage & Security",
+    content: [
+      {
+        sub: "Where it lives",
+        body: "Newsletter subscriber data is stored in a secured PostgreSQL database hosted on Vercel infrastructure. Contact form submissions are delivered by email and are not stored in a database.",
+      },
+      {
+        sub: "Email delivery",
+        body: "Emails are sent via Resend (resend.com), a transactional email provider. Resend stores message logs in accordance with their own privacy policy.",
+      },
+      {
+        sub: "Retention",
+        body: "We keep subscriber records for as long as your subscription is active. When you unsubscribe your record is marked inactive and you will not receive further emails. You may request deletion at any time by contacting us.",
+      },
+    ],
+  },
+  {
+    id: "rights",
+    title: "Your Rights",
+    content: [
+      {
+        sub: "Unsubscribe",
+        body: "Every newsletter email contains a one-click unsubscribe link at the bottom. Clicking it immediately stops all future emails.",
+      },
+      {
+        sub: "Access or deletion",
+        body: `You may request a copy of the data we hold about you, or ask us to delete it, at any time. Email ${CONTACT_EMAIL} with the subject line "Data Request" and we will respond within 5 business days.`,
+      },
+      {
+        sub: "Corrections",
+        body: "If any information we hold is inaccurate, contact us and we will correct it promptly.",
+      },
+    ],
+  },
+  {
+    id: "cookies",
+    title: "Cookies",
+    content: [
+      {
+        sub: "Our use",
+        body: "Bronco Plumbing does not use advertising cookies, tracking pixels, or third-party analytics cookies. Vercel Analytics operates without cookies.",
+      },
+      {
+        sub: "Third-party embeds",
+        body: "The service area map on our homepage is embedded via Google Maps, which may set its own cookies subject to Google's privacy policy.",
+      },
+    ],
+  },
+  {
+    id: "changes",
+    title: "Changes to This Policy",
+    content: [
+      {
+        sub: "",
+        body: "We may update this policy occasionally. When we do, the effective date at the top of this page will change. Continued use of the site or newsletter after changes are posted constitutes acceptance.",
+      },
+    ],
+  },
+];
+
+export default function PrivacyPage() {
+  return (
+    <>
+      {/* ── Hero ── */}
+      <div className="relative bg-[color:var(--brand-black)] text-white overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 opacity-[0.06]"
+          style={{
+            backgroundImage:
+              "linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px)",
+            backgroundSize: "64px 64px",
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="absolute top-0 right-0 w-[400px] h-[400px] rounded-full opacity-20 blur-3xl"
+          style={{
+            background: "radial-gradient(circle, var(--brand-blue-deep), transparent 70%)",
+          }}
+        />
+        <div className="relative max-w-4xl mx-auto px-4 sm:px-6 pt-32 pb-16 sm:pb-20">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-white/50 hover:text-[color:var(--brand-blue-bright)] transition-colors mb-8 group"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4 group-hover:-translate-x-0.5 transition-transform" aria-hidden="true">
+              <line x1="19" y1="12" x2="5" y2="12" />
+              <polyline points="12 19 5 12 12 5" />
+            </svg>
+            Back to Bronco Plumbing
+          </Link>
+          <p className="text-[11px] sm:text-xs font-bold tracking-[0.25em] uppercase text-[color:var(--brand-blue-bright)] mb-4 inline-flex items-center gap-2">
+            <span className="w-8 h-px bg-[color:var(--brand-blue-bright)]" />
+            Legal
+          </p>
+          <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl uppercase leading-none mb-6">
+            Privacy
+            <br />
+            <span className="text-chrome">Policy.</span>
+          </h1>
+          <p className="text-white/60 text-base sm:text-lg max-w-xl leading-relaxed">
+            Straight talk about what data Bronco Plumbing collects, why, and how it&apos;s protected.
+            No legalese walls. If something&apos;s unclear, just ask.
+          </p>
+          <p className="mt-4 text-white/35 text-sm">Effective: {EFFECTIVE_DATE}</p>
+        </div>
+
+        {/* Bottom fade */}
+        <div aria-hidden="true" className="h-16 bg-gradient-to-b from-[color:var(--brand-black)] to-[color:var(--bg-primary)]" />
+      </div>
+
+      {/* ── Content ── */}
+      <div className="bg-[color:var(--bg-primary)]">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
+
+          {/* Intro card */}
+          <div className="mb-12 sm:mb-16 p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-[color:var(--bg-elevated)] to-white border border-[color:var(--border-subtle)]">
+            <p className="text-[color:var(--text-secondary)] leading-relaxed text-base sm:text-lg">
+              Bronco Plumbing is a one-person, owner-operated plumbing company based in Blue Mound,
+              TX. This website exists to help DFW homeowners contact Colton and read plumbing tips.
+              We collect the minimum data needed to make that work.
+            </p>
+          </div>
+
+          {/* Sections */}
+          <div className="space-y-12 sm:space-y-16">
+            {sections.map((section, i) => (
+              <section key={section.id} id={section.id}>
+                <div className="flex items-baseline gap-4 mb-6 pb-4 border-b border-[color:var(--border-subtle)]">
+                  <span className="font-display text-sm text-[color:var(--brand-blue)] tabular-nums">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <h2 className="font-display text-2xl sm:text-3xl text-[color:var(--text-primary)] uppercase">
+                    {section.title}
+                  </h2>
+                </div>
+                <div className="space-y-6">
+                  {section.content.map((item) => (
+                    <div key={item.sub || item.body.slice(0, 20)} className="grid sm:grid-cols-[200px_1fr] gap-2 sm:gap-8">
+                      {item.sub && (
+                        <div className="font-display text-sm uppercase tracking-wider text-[color:var(--text-primary)] pt-0.5">
+                          {item.sub}
+                        </div>
+                      )}
+                      <p className={`text-[color:var(--text-secondary)] leading-relaxed ${!item.sub ? "sm:col-span-2" : ""}`}>
+                        {item.body}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            ))}
+          </div>
+
+          {/* Contact block */}
+          <div className="mt-16 sm:mt-20 p-6 sm:p-8 rounded-2xl bg-[color:var(--brand-black)] text-white relative overflow-hidden">
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 opacity-[0.1]"
+              style={{
+                background: "radial-gradient(circle at 80% 50%, var(--brand-blue), transparent 60%)",
+              }}
+            />
+            <div className="relative">
+              <p className="text-[11px] font-bold tracking-[0.25em] uppercase text-[color:var(--brand-blue-bright)] mb-3">
+                Questions?
+              </p>
+              <h3 className="font-display text-2xl sm:text-3xl uppercase mb-4">
+                Talk to Colton directly.
+              </h3>
+              <p className="text-white/60 leading-relaxed mb-6 max-w-lg">
+                Privacy policies should never be a barrier. If you have any question about your
+                data — or just want it deleted — reach out.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-3">
+                <a
+                  href={`mailto:${CONTACT_EMAIL}`}
+                  className="btn-cta px-6 py-3.5 rounded text-sm inline-flex items-center justify-center gap-2"
+                >
+                  {CONTACT_EMAIL}
+                </a>
+                <a
+                  href={PHONE_HREF}
+                  className="btn-ghost px-6 py-3.5 rounded text-sm inline-flex items-center justify-center gap-2"
+                >
+                  {PHONE_DISPLAY}
+                </a>
+              </div>
+            </div>
+          </div>
+
+          {/* Footer nav */}
+          <div className="mt-10 pt-8 border-t border-[color:var(--border-subtle)] flex items-center justify-between text-sm text-[color:var(--text-muted)]">
+            <span>© {new Date().getFullYear()} Bronco Plumbing</span>
+            <Link href="/" className="hover:text-[color:var(--brand-blue)] transition-colors font-medium">
+              ← Back to homepage
+            </Link>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+}

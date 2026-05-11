@@ -10,7 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified,
       changeFrequency: "weekly",
       priority: 1,
-      images: [`${baseUrl}/logo.png`, `${baseUrl}/og-image.png`],
+      images: [`${baseUrl}/logo.png`, `${baseUrl}/og`],
     },
   ];
 }

@@ -130,7 +130,7 @@ export async function POST(request: Request) {
     }
 
     const fromEmail = process.env.RESEND_FROM_EMAIL || "onboarding@resend.dev";
-    const replyToEmail = process.env.RESEND_REPLY_TO || "colton@broncoplumbing.com";
+    const replyToEmail = process.env.RESEND_REPLY_TO || "Coltrstaley@gmail.com";
     const firstName = name.split(" ")[0];
 
     // Demo / preview mode: when Resend isn't wired up yet, log the

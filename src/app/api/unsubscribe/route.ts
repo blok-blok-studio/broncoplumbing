@@ -74,7 +74,7 @@ function renderPage(title: string, body: string) {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex, nofollow" />
-    <title>${title} — Coach Luki</title>
+    <title>${title} — Bronco Plumbing</title>
     <style>
       body { margin: 0; min-height: 100vh; background: #0C0C0C; color: #F0EDE6;
              font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
@@ -92,7 +92,7 @@ function renderPage(title: string, body: string) {
     <div class="card">
       <h1>${title}</h1>
       ${body}
-      <p><a href="https://coachluki.com">Back to coachluki.com</a></p>
+      <p><a href="https://broncoplumbing.com">Back to broncoplumbing.com</a></p>
     </div>
   </body>
 </html>`;
@@ -112,7 +112,7 @@ export async function GET(request: Request) {
     renderPage(
       ok ? "You're unsubscribed" : "Something went wrong",
       ok
-        ? `<p>You won't receive any more emails from Coach Luki. Changed your mind? Just reply to any previous email and we'll add you back.</p>`
+        ? `<p>You won't receive any more emails from Bronco Plumbing. Changed your mind? Just reply to any previous email and we'll add you back.</p>`
         : `<p>${message} Please reply to any email and we'll take care of it manually.</p>`
     ),
     { status: ok ? 200 : 500, headers: { "Content-Type": "text/html; charset=utf-8" } }

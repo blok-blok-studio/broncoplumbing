@@ -13,7 +13,7 @@ const MAX_FIELD_LENGTH = 200;
 
 // Rate limiting: 5 submissions per IP per 10 minutes.
 // In-memory store (resets on cold start). For multi-region scale, swap for
-// Upstash Redis, but this is enough for Luke's traffic profile.
+// Upstash Redis, but this is enough for Bronco's traffic profile.
 const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
 const RATE_LIMIT_MAX = 5;
 const rateLimitStore = new Map<string, { count: number; resetAt: number }>();
@@ -168,7 +168,7 @@ export async function POST(request: Request) {
     const resend = getResend();
     if (resend && subscriber.sequenceStep === 0) {
       const fromEmail = process.env.RESEND_FROM_EMAIL || "onboarding@resend.dev";
-      const replyToEmail = process.env.RESEND_REPLY_TO || "colton@broncoplumbing.com";
+      const replyToEmail = process.env.RESEND_REPLY_TO || "Coltrstaley@gmail.com";
       const firstName = name.split(" ")[0];
 
       const unsubscribeUrl = buildUnsubscribeUrl(email);

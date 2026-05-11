@@ -25,7 +25,7 @@ export async function GET(request: Request) {
   }
 
   const fromEmail = process.env.RESEND_FROM_EMAIL || "onboarding@resend.dev";
-  const replyToEmail = process.env.RESEND_REPLY_TO || "luke.satterly@icloud.com";
+  const replyToEmail = process.env.RESEND_REPLY_TO || "Coltrstaley@gmail.com";
   const now = new Date();
   let sent = 0;
   let errors = 0;
@@ -55,7 +55,7 @@ export async function GET(request: Request) {
         const { html, text } = seq.template(firstName, unsubscribeUrl);
 
         await resend.emails.send({
-          from: `Coach Luki <${fromEmail}>`,
+          from: `Bronco Plumbing <${fromEmail}>`,
           replyTo: replyToEmail,
           to: sub.email,
           subject: seq.subject,

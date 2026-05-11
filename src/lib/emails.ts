@@ -162,7 +162,7 @@ Bronco Plumbing`,
 }
 
 /* ── Email 2: Texas freeze prep ── */
-export function trainingTipEmail(firstName: string, unsubscribeUrl: string): EmailContent {
+export function freezePrepEmail(firstName: string, unsubscribeUrl: string): EmailContent {
  const html = layoutHtml(
  `
  <h1 style="font-size: 24px; color:${BRAND_DARK}; margin: 0 0 16px;">${firstName}, this one saves pipes (and floors).</h1>
@@ -213,7 +213,7 @@ Colton`,
 }
 
 /* ── Email 3: Water heater warning signs ── */
-export function nutritionEmail(firstName: string, unsubscribeUrl: string): EmailContent {
+export function waterHeaterEmail(firstName: string, unsubscribeUrl: string): EmailContent {
  const html = layoutHtml(
  `
  <h1 style="font-size: 24px; color:${BRAND_DARK}; margin: 0 0 16px;">${firstName}, watch your water heater.</h1>
@@ -273,7 +273,7 @@ Get a free estimate: ${SITE_URL}#contact
 }
 
 /* ── Email 4: When to DIY, when to call ── */
-export function testimonialEmail(firstName: string, unsubscribeUrl: string): EmailContent {
+export function diyVsCallEmail(firstName: string, unsubscribeUrl: string): EmailContent {
  const html = layoutHtml(
  `
  <h1 style="font-size: 24px; color:${BRAND_DARK}; margin: 0 0 16px;">${firstName}, when to DIY (and when to step away).</h1>
@@ -339,7 +339,7 @@ Rule of thumb: if you'd be uncomfortable explaining the fix to your city's plumb
 }
 
 /* ── Email 5: Soft CTA, how Bronco works ── */
-export function coachingPitchEmail(firstName: string, unsubscribeUrl: string): EmailContent {
+export function howBroncoWorksEmail(firstName: string, unsubscribeUrl: string): EmailContent {
  const html = layoutHtml(
  `
  <h1 style="font-size: 24px; color:${BRAND_DARK}; margin: 0 0 16px;">${firstName}, how Bronco actually works.</h1>
@@ -462,8 +462,8 @@ ${SITE_URL}`;
 /* ── Sequence config ── */
 export const SEQUENCE = [
  { step: 1, delayDays: 0, subject: "Welcome to the Bronco list, first tip inside", template: welcomeEmail },
- { step: 2, delayDays: 7, subject: "DFW freeze prep, three things to do this week", template: trainingTipEmail },
- { step: 3, delayDays: 18, subject: "Water-heater warning signs every homeowner should know", template: nutritionEmail },
- { step: 4, delayDays: 32, subject: "When to DIY a plumbing job (and when to step away)", template: testimonialEmail },
- { step: 5, delayDays: 50, subject: "How Bronco actually works, no call centers, no upsells", template: coachingPitchEmail },
+ { step: 2, delayDays: 7, subject: "DFW freeze prep, three things to do this week", template: freezePrepEmail },
+ { step: 3, delayDays: 18, subject: "Water-heater warning signs every homeowner should know", template: waterHeaterEmail },
+ { step: 4, delayDays: 32, subject: "When to DIY a plumbing job (and when to step away)", template: diyVsCallEmail },
+ { step: 5, delayDays: 50, subject: "How Bronco actually works, no call centers, no upsells", template: howBroncoWorksEmail },
 ] as const;

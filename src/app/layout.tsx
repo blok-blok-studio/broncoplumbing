@@ -77,7 +77,7 @@ export const metadata: Metadata = {
  "Owner-operated plumbing serving the DFW Metroplex. Residential repair, water heaters, drain and sewer, re-pipes. Call (682) 540-5053.",
  images: [
  {
- url: "/og-image.png",
+ url: "/og",
  width: 1200,
  height: 630,
  alt: "Bronco Plumbing. DFW Metroplex Plumber",
@@ -90,7 +90,7 @@ export const metadata: Metadata = {
  title: "Bronco Plumbing | DFW Plumber",
  description:
  "Owner-operated plumbing for the DFW Metroplex. Honest pricing, fast response, the job done right the first time.",
- images: ["/og-image.png"],
+ images: ["/og"],
  },
  alternates: {
  canonical: siteUrl,
@@ -119,7 +119,7 @@ const jsonLd = {
  description:
  "Owner-operated plumbing serving the entire DFW Metroplex. Residential plumbing repair, water heater installation, drain and sewer service, slab leak detection, gas line work, and whole-home re-pipes.",
  url: siteUrl,
- image: `${siteUrl}/og-image.png`,
+ image: `${siteUrl}/og`,
  logo: `${siteUrl}/logo.png`,
  telephone: "+16825405053",
  address: {
@@ -222,6 +222,22 @@ const jsonLd = {
  acceptedAnswer: {
  "@type": "Answer",
  text: "Yes. We install tank and tankless water heaters from all major brands and can help you decide which is right for your home and family size.",
+ },
+ },
+ {
+ "@type": "Question",
+ name: "Do you offer financing?",
+ acceptedAnswer: {
+ "@type": "Answer",
+ text: "We're working on a financing option for bigger jobs like re-pipes and water heater swaps. In the meantime, just ask and we'll do what we can to make it work for your budget.",
+ },
+ },
+ {
+ "@type": "Question",
+ name: "How fast can you get out here?",
+ acceptedAnswer: {
+ "@type": "Answer",
+ text: "Most DFW calls get same-day or next-day service. Emergencies jump the line. The fastest way to get a real ETA is to pick up the phone.",
  },
  },
  ],
