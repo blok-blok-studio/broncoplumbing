@@ -1328,7 +1328,8 @@ function ServiceArea() {
  <div aria-hidden="true" className="absolute inset-y-0 left-0 w-14 bg-gradient-to-r from-[#0a0a0a] to-transparent pointer-events-none z-10" />
  <div aria-hidden="true" className="absolute inset-y-0 right-0 w-14 bg-gradient-to-l from-[#0a0a0a] to-transparent pointer-events-none z-10" />
 
- {/* Blue Mound pulsing dot — pinned to its position in DFW-centered view */}
+ {/* Pulsing dot — pinned to 809 Minuteman Dr, Blue Mound TX (32.8536, -97.3351)
+ offset from DFW map center (-97.064, 32.82): ~43% left, ~48% top */}
  <div className="absolute z-20 pointer-events-none" style={{ left: "43%", top: "48%", transform: "translate(-50%, -50%)" }}>
  <span aria-hidden="true" className="absolute w-16 h-16 rounded-full bg-[color:var(--brand-blue)] opacity-20 animate-ping" />
  <span aria-hidden="true" className="absolute w-10 h-10 rounded-full bg-[color:var(--brand-blue)] opacity-30 animate-ping" style={{ animationDelay: "0.4s" }} />
