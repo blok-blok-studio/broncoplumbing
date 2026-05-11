@@ -334,7 +334,7 @@ h1.font-display, h2.font-display {
 .faq-item summary {
   list-style: none;
   cursor: pointer;
-  padding: 20px 8px;
+  padding: 16px 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -362,7 +362,7 @@ h1.font-display, h2.font-display {
   transform: rotate(45deg);
 }
 .faq-item .faq-body {
-  padding: 0 8px 20px;
+  padding: 0 0 20px;
   color: var(--text-secondary);
   line-height: 1.65;
 }

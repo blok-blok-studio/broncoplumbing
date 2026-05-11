@@ -120,7 +120,7 @@ const jsonLd = {
  "Owner-operated plumbing serving the entire DFW Metroplex. Residential plumbing repair, water heater installation, drain and sewer service, slab leak detection, gas line work, and whole-home re-pipes.",
  url: siteUrl,
  image: `${siteUrl}/og`,
- logo: `${siteUrl}/logo.png`,
+ logo: `${siteUrl}/logo.webp`,
  telephone: "+16825405053",
  address: {
  "@type": "PostalAddress",

@@ -319,7 +319,7 @@ function Header() {
  className="shrink-0"
  >
  <Image
- src="/logo.png"
+ src="/logo.webp"
  alt="Bronco Plumbing"
  width={64}
  height={64}
@@ -506,7 +506,7 @@ function Hero() {
  className="absolute -top-6 -right-2 sm:-top-10 sm:-right-4 z-20 w-32 h-32 sm:w-44 sm:h-44 md:w-52 md:h-52 drop-shadow-[0_15px_40px_rgba(33,150,243,0.55)]"
  >
  <Image
- src="/logo.png"
+ src="/logo.webp"
  alt="Bronco Plumbing logo"
  width={208}
  height={208}
@@ -517,7 +517,7 @@ function Hero() {
 
  <div className="relative z-10 rounded-2xl overflow-hidden border border-white/10 shadow-[0_30px_80px_rgba(0,0,0,0.5)]">
  <Image
- src="/colton-and-wife.jpg"
+ src="/colton-and-wife.webp"
  alt="Colton Staley, owner of Bronco Plumbing, with his wife in front of the Bronco work truck"
  width={1200}
  height={1600}
@@ -956,7 +956,7 @@ function About() {
  href={PHONE_HREF}
  whileHover={{ scale: 1.04, y: -2 }}
  whileTap={{ scale: 0.98 }}
- className="btn-cta px-6 py-3.5 rounded text-base inline-flex items-center gap-2"
+ className="btn-cta px-6 py-3.5 rounded text-base inline-flex items-center gap-2 w-full sm:w-auto justify-center sm:justify-start"
  >
  <PhoneIcon className="w-4 h-4" />
  Talk to Colton
@@ -967,7 +967,7 @@ function About() {
  rel="noopener noreferrer"
  whileHover={{ scale: 1.04, y: -2 }}
  whileTap={{ scale: 0.98 }}
- className="px-5 py-3.5 rounded border border-[color:var(--border-subtle)] text-[color:var(--text-primary)] hover:border-[color:var(--brand-blue)] hover:text-[color:var(--brand-blue)] transition-colors text-base inline-flex items-center gap-2 cursor-pointer font-display tracking-wider uppercase"
+ className="px-5 py-3.5 rounded border border-[color:var(--border-subtle)] text-[color:var(--text-primary)] hover:border-[color:var(--brand-blue)] hover:text-[color:var(--brand-blue)] transition-colors text-base inline-flex items-center gap-2 cursor-pointer font-display tracking-wider uppercase w-full sm:w-auto justify-center sm:justify-start"
  >
  <FacebookIcon className="w-4 h-4" />
  Facebook
@@ -978,7 +978,7 @@ function About() {
  rel="noopener noreferrer"
  whileHover={{ scale: 1.04, y: -2 }}
  whileTap={{ scale: 0.98 }}
- className="px-5 py-3.5 rounded border border-[color:var(--border-subtle)] text-[color:var(--text-primary)] hover:border-[color:var(--brand-blue)] hover:text-[color:var(--brand-blue)] transition-colors text-base inline-flex items-center gap-2 cursor-pointer font-display tracking-wider uppercase"
+ className="px-5 py-3.5 rounded border border-[color:var(--border-subtle)] text-[color:var(--text-primary)] hover:border-[color:var(--brand-blue)] hover:text-[color:var(--brand-blue)] transition-colors text-base inline-flex items-center gap-2 cursor-pointer font-display tracking-wider uppercase w-full sm:w-auto justify-center sm:justify-start"
  >
  <InstagramIcon className="w-4 h-4" />
  Instagram
@@ -1002,7 +1002,7 @@ function About() {
  className="absolute inset-0 bg-water-flow opacity-[0.12]"
  />
  <div className="relative">
- <span aria-hidden="true" className="font-display text-6xl sm:text-7xl text-[color:var(--brand-blue-bright)] leading-none block">&ldquo;</span>
+ <span aria-hidden="true" className="font-display text-4xl sm:text-6xl text-[color:var(--brand-blue-bright)] leading-none block">&ldquo;</span>
  <p className="font-display text-xl sm:text-2xl md:text-3xl uppercase leading-tight -mt-3 sm:-mt-4">
  Tell you what&apos;s wrong.
  <br />
@@ -1306,7 +1306,7 @@ function ServiceArea() {
  </div>
 
  {/* Map frame */}
- <div className="relative rounded-2xl overflow-hidden border border-white/10 shadow-[0_0_0_1px_rgba(33,150,243,0.2),0_32px_64px_rgba(0,0,0,0.6)]" style={{ height: "480px" }}>
+ <div className="relative rounded-2xl overflow-hidden border border-white/10 shadow-[0_0_0_1px_rgba(33,150,243,0.2),0_32px_64px_rgba(0,0,0,0.6)]" style={{ height: "clamp(260px, 55vw, 480px)" }}>
  {/* Google Maps — centered on DFW midpoint; interaction locked so badge stays put */}
  <iframe
  src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d435000!2d-97.064!3d32.82!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sus!4v1"
@@ -1656,7 +1656,7 @@ function Contact() {
  href={PHONE_HREF}
  className="flex items-center gap-4 group cursor-pointer"
  >
- <PhoneIcon className="w-7 h-7 text-[color:var(--brand-blue)] group-hover:scale-110 transition-transform shrink-0" />
+ <PhoneIcon className="w-5 h-5 sm:w-7 sm:h-7 text-[color:var(--brand-blue)] group-hover:scale-110 transition-transform shrink-0" />
  <div>
  <div className="text-[10px] sm:text-xs uppercase tracking-wider text-[color:var(--text-muted)] font-bold">
  Phone
@@ -1668,7 +1668,7 @@ function Contact() {
  </a>
  </motion.li>
  <motion.li variants={fadeUp} className="flex items-center gap-4">
- <MapIcon className="w-7 h-7 text-[color:var(--brand-blue)] shrink-0" />
+ <MapIcon className="w-5 h-5 sm:w-7 sm:h-7 text-[color:var(--brand-blue)] shrink-0" />
  <div>
  <div className="text-[10px] sm:text-xs uppercase tracking-wider text-[color:var(--text-muted)] font-bold">
  Based In
@@ -1682,7 +1682,7 @@ function Contact() {
  </div>
  </motion.li>
  <motion.li variants={fadeUp} className="flex items-center gap-4">
- <ClockIcon className="w-7 h-7 text-[color:var(--brand-blue)] shrink-0" />
+ <ClockIcon className="w-5 h-5 sm:w-7 sm:h-7 text-[color:var(--brand-blue)] shrink-0" />
  <div>
  <div className="text-[10px] sm:text-xs uppercase tracking-wider text-[color:var(--text-muted)] font-bold">
  Hours
@@ -1697,7 +1697,7 @@ function Contact() {
  </motion.li>
  <motion.li variants={fadeUp}>
  <a href="mailto:Coltrstaley@gmail.com" className="flex items-center gap-4 group cursor-pointer">
- <ChatIcon className="w-7 h-7 text-[color:var(--brand-blue)] group-hover:scale-110 transition-transform shrink-0" />
+ <ChatIcon className="w-5 h-5 sm:w-7 sm:h-7 text-[color:var(--brand-blue)] group-hover:scale-110 transition-transform shrink-0" />
  <div>
  <div className="text-[10px] sm:text-xs uppercase tracking-wider text-[color:var(--text-muted)] font-bold">Email</div>
  <div className="font-display text-lg sm:text-xl text-[color:var(--text-primary)] group-hover:text-[color:var(--brand-blue)] transition-colors">
@@ -1923,11 +1923,11 @@ function Footer() {
  <footer className="bg-[color:var(--brand-black)] text-white border-t border-white/5 relative overflow-hidden pb-20 md:pb-0">
  <div className="divider-pipe absolute top-0 left-0 right-0" />
  <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-12 relative">
- <div className="grid md:grid-cols-12 gap-7 sm:gap-8 items-start">
+ <div className="grid md:grid-cols-12 gap-4 sm:gap-7 items-start">
  <div className="md:col-span-5">
  <div className="flex items-center gap-3 mb-4">
  <Image
- src="/logo.png"
+ src="/logo.webp"
  alt="Bronco Plumbing"
  width={48}
  height={48}
