@@ -1300,9 +1300,9 @@ function ServiceArea() {
 
  {/* Map frame */}
  <div className="relative rounded-2xl overflow-hidden border border-white/10 shadow-[0_0_0_1px_rgba(33,150,243,0.2),0_32px_64px_rgba(0,0,0,0.6)]" style={{ height: "480px" }}>
- {/* Google Maps — interaction locked so Blue Mound badge stays centered */}
+ {/* Google Maps — centered on DFW midpoint; interaction locked so badge stays put */}
  <iframe
- src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d435000!2d-97.3717!3d32.8657!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sus!4v1"
+ src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d435000!2d-97.064!3d32.82!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sus!4v1"
  width="100%"
  height="100%"
  style={{ border: 0, filter: "invert(92%) hue-rotate(180deg) saturate(0.9) brightness(0.85)", pointerEvents: "none" }}
@@ -1311,34 +1311,14 @@ function ServiceArea() {
  title="Bronco Plumbing DFW Service Area"
  />
 
- {/* Service area boundary — coords expressed as % of container so they
- track with the map at any width (Blue Mound = 50,50; lon offset
- scales proportionally, lat offset calibrated at 750 px wide) */}
- <svg
- viewBox="0 0 100 100"
- preserveAspectRatio="none"
- className="absolute inset-0 w-full h-full pointer-events-none z-[5]"
- aria-hidden="true"
- >
- <polygon
- points="42.8,42.7 52.5,39.5 58.5,43.4 65.9,56.0 56.6,60.1 48.8,58.6"
- fill="rgba(34,197,94,0.05)"
- stroke="#22c55e"
- strokeWidth="1.5"
- strokeDasharray="8 5"
- strokeLinejoin="round"
- vectorEffect="non-scaling-stroke"
- />
- </svg>
-
  {/* Edge fades to blend into section bg */}
  <div aria-hidden="true" className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#0a0a0a] to-transparent pointer-events-none z-10" />
  <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#0a0a0a] to-transparent pointer-events-none z-10" />
  <div aria-hidden="true" className="absolute inset-y-0 left-0 w-14 bg-gradient-to-r from-[#0a0a0a] to-transparent pointer-events-none z-10" />
  <div aria-hidden="true" className="absolute inset-y-0 right-0 w-14 bg-gradient-to-l from-[#0a0a0a] to-transparent pointer-events-none z-10" />
 
- {/* Home base badge — positioned at map center (Blue Mound) */}
- <div className="absolute inset-0 flex items-center justify-center z-20 pointer-events-none">
+ {/* Home base badge — Blue Mound sits ~43% from left in DFW-centered view */}
+ <div className="absolute z-20 pointer-events-none" style={{ left: "43%", top: "48%", transform: "translate(-50%, -50%)" }}>
  <div className="relative flex flex-col items-center">
  {/* Pulsing rings */}
  <span aria-hidden="true" className="absolute w-16 h-16 rounded-full bg-[color:var(--brand-blue)] opacity-20 animate-ping" />
