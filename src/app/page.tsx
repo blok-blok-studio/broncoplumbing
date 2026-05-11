@@ -1298,6 +1298,17 @@ function ServiceArea() {
  {/* Outer glow */}
  <div aria-hidden="true" className="absolute -inset-3 rounded-2xl bg-[color:var(--brand-blue)]/15 blur-2xl" />
 
+ {/* Home base badge — sits above the map, top-left */}
+ <div className="flex items-center gap-3 mb-3">
+ <div className="relative flex items-center justify-center w-8 h-8 shrink-0">
+ <span aria-hidden="true" className="absolute w-8 h-8 rounded-full bg-[color:var(--brand-blue)] opacity-20 animate-ping" />
+ <span className="relative w-3 h-3 rounded-full bg-[color:var(--brand-blue-bright)] border-2 border-white shadow-[0_0_10px_rgba(33,150,243,0.8)]" />
+ </div>
+ <span className="px-3 py-1.5 rounded-full bg-white/5 border border-[color:var(--brand-blue)]/30 text-[11px] font-bold uppercase tracking-[0.2em] text-[color:var(--brand-blue-bright)] whitespace-nowrap">
+ Home Base · Blue Mound, TX
+ </span>
+ </div>
+
  {/* Map frame */}
  <div className="relative rounded-2xl overflow-hidden border border-white/10 shadow-[0_0_0_1px_rgba(33,150,243,0.2),0_32px_64px_rgba(0,0,0,0.6)]" style={{ height: "480px" }}>
  {/* Google Maps — centered on DFW midpoint; interaction locked so badge stays put */}
@@ -1316,21 +1327,6 @@ function ServiceArea() {
  <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#0a0a0a] to-transparent pointer-events-none z-10" />
  <div aria-hidden="true" className="absolute inset-y-0 left-0 w-14 bg-gradient-to-r from-[#0a0a0a] to-transparent pointer-events-none z-10" />
  <div aria-hidden="true" className="absolute inset-y-0 right-0 w-14 bg-gradient-to-l from-[#0a0a0a] to-transparent pointer-events-none z-10" />
-
- {/* Home base badge — Blue Mound sits ~43% from left in DFW-centered view */}
- <div className="absolute z-20 pointer-events-none" style={{ left: "43%", top: "48%", transform: "translate(-50%, -50%)" }}>
- <div className="relative flex flex-col items-center">
- {/* Pulsing rings */}
- <span aria-hidden="true" className="absolute w-16 h-16 rounded-full bg-[color:var(--brand-blue)] opacity-20 animate-ping" />
- <span aria-hidden="true" className="absolute w-10 h-10 rounded-full bg-[color:var(--brand-blue)] opacity-30 animate-ping" style={{ animationDelay: "0.4s" }} />
- {/* Dot */}
- <span className="relative w-4 h-4 rounded-full bg-[color:var(--brand-blue-bright)] border-2 border-white shadow-[0_0_12px_rgba(33,150,243,0.8)]" />
- {/* Label */}
- <span className="mt-3 px-3 py-1.5 rounded-full bg-[color:var(--brand-black)]/90 border border-[color:var(--brand-blue)]/40 text-[11px] font-bold uppercase tracking-[0.2em] text-[color:var(--brand-blue-bright)] whitespace-nowrap backdrop-blur-sm">
- Home Base · Blue Mound, TX
- </span>
- </div>
- </div>
 
  {/* Corner accent marks */}
  <span aria-hidden="true" className="absolute top-4 left-4 w-6 h-6 border-t-2 border-l-2 border-[color:var(--brand-blue-bright)]/60 z-20" />
