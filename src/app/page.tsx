@@ -1298,12 +1298,8 @@ function ServiceArea() {
  {/* Outer glow */}
  <div aria-hidden="true" className="absolute -inset-3 rounded-2xl bg-[color:var(--brand-blue)]/15 blur-2xl" />
 
- {/* Home base badge — sits above the map, top-left */}
- <div className="flex items-center gap-3 mb-3">
- <div className="relative flex items-center justify-center w-8 h-8 shrink-0">
- <span aria-hidden="true" className="absolute w-8 h-8 rounded-full bg-[color:var(--brand-blue)] opacity-20 animate-ping" />
- <span className="relative w-3 h-3 rounded-full bg-[color:var(--brand-blue-bright)] border-2 border-white shadow-[0_0_10px_rgba(33,150,243,0.8)]" />
- </div>
+ {/* Home base badge — label only, no dot (dot lives on the map) */}
+ <div className="mb-3">
  <span className="px-3 py-1.5 rounded-full bg-white/5 border border-[color:var(--brand-blue)]/30 text-[11px] font-bold uppercase tracking-[0.2em] text-[color:var(--brand-blue-bright)] whitespace-nowrap">
  Home Base · Blue Mound, TX
  </span>
@@ -1313,7 +1309,7 @@ function ServiceArea() {
  <div className="relative rounded-2xl overflow-hidden border border-white/10 shadow-[0_0_0_1px_rgba(33,150,243,0.2),0_32px_64px_rgba(0,0,0,0.6)]" style={{ height: "480px" }}>
  {/* Google Maps — centered on DFW midpoint; interaction locked so badge stays put */}
  <iframe
- src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d435000!2d-97.3351!3d32.8536!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sus!4v1"
+ src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d435000!2d-97.064!3d32.82!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sus!4v1"
  width="100%"
  height="100%"
  style={{ border: 0, filter: "invert(92%) hue-rotate(180deg) saturate(0.9) brightness(0.85)", pointerEvents: "none" }}
@@ -1328,8 +1324,9 @@ function ServiceArea() {
  <div aria-hidden="true" className="absolute inset-y-0 left-0 w-14 bg-gradient-to-r from-[#0a0a0a] to-transparent pointer-events-none z-10" />
  <div aria-hidden="true" className="absolute inset-y-0 right-0 w-14 bg-gradient-to-l from-[#0a0a0a] to-transparent pointer-events-none z-10" />
 
- {/* Pulsing dot — map centered on 809 Minuteman Dr (32.8536, -97.3351) so dot sits exactly at map center */}
- <div className="absolute z-20 pointer-events-none" style={{ left: "50%", top: "50%", transform: "translate(-50%, -50%)" }}>
+ {/* Pulsing dot — Blue Mound (32.8536,-97.3351) offset from DFW center (-97.064,32.82)
+ Calibrated from live map: ~36% left, ~47% top */}
+ <div className="absolute z-20 pointer-events-none" style={{ left: "36%", top: "47%", transform: "translate(-50%, -50%)" }}>
  <span aria-hidden="true" className="absolute w-16 h-16 rounded-full bg-[color:var(--brand-blue)] opacity-20 animate-ping" />
  <span aria-hidden="true" className="absolute w-10 h-10 rounded-full bg-[color:var(--brand-blue)] opacity-30 animate-ping" style={{ animationDelay: "0.4s" }} />
  <span className="relative block w-4 h-4 rounded-full bg-[color:var(--brand-blue-bright)] border-2 border-white shadow-[0_0_12px_rgba(33,150,243,0.8)]" />
