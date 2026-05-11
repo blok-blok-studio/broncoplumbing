@@ -50,7 +50,7 @@ const securityHeaders = [
       "img-src 'self' data: blob: https:",
       "media-src 'self' https:",
       "connect-src 'self' https://vitals.vercel-insights.com https://va.vercel-scripts.com",
-      "frame-src 'self' https://calendar.google.com https://buy.stripe.com https://js.stripe.com",
+      "frame-src 'self' https://calendar.google.com https://www.google.com https://maps.google.com https://buy.stripe.com https://js.stripe.com",
       "frame-ancestors 'self' https://blokblokstudio.com https://www.blokblokstudio.com https://*.vercel.app",
       "form-action 'self' https://buy.stripe.com",
       "base-uri 'self'",

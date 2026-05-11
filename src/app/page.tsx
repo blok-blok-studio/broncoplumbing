@@ -1301,7 +1301,7 @@ function ServiceArea() {
  {/* Map frame */}
  <div className="relative rounded-2xl overflow-hidden border border-white/10 shadow-[0_0_0_1px_rgba(33,150,243,0.2),0_32px_64px_rgba(0,0,0,0.6)]" style={{ height: "480px" }}>
  <iframe
- src="https://maps.google.com/maps?q=32.8657,-97.3717&z=9&output=embed"
+ src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d435000!2d-97.3717!3d32.8657!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sus!4v1"
  width="100%"
  height="100%"
  style={{ border: 0, filter: "invert(92%) hue-rotate(180deg) saturate(0.9) brightness(0.85)" }}
