@@ -1328,6 +1328,13 @@ function ServiceArea() {
  <div aria-hidden="true" className="absolute inset-y-0 left-0 w-14 bg-gradient-to-r from-[#0a0a0a] to-transparent pointer-events-none z-10" />
  <div aria-hidden="true" className="absolute inset-y-0 right-0 w-14 bg-gradient-to-l from-[#0a0a0a] to-transparent pointer-events-none z-10" />
 
+ {/* Blue Mound pulsing dot — pinned to its position in DFW-centered view */}
+ <div className="absolute z-20 pointer-events-none" style={{ left: "43%", top: "48%", transform: "translate(-50%, -50%)" }}>
+ <span aria-hidden="true" className="absolute w-16 h-16 rounded-full bg-[color:var(--brand-blue)] opacity-20 animate-ping" />
+ <span aria-hidden="true" className="absolute w-10 h-10 rounded-full bg-[color:var(--brand-blue)] opacity-30 animate-ping" style={{ animationDelay: "0.4s" }} />
+ <span className="relative block w-4 h-4 rounded-full bg-[color:var(--brand-blue-bright)] border-2 border-white shadow-[0_0_12px_rgba(33,150,243,0.8)]" />
+ </div>
+
  {/* Corner accent marks */}
  <span aria-hidden="true" className="absolute top-4 left-4 w-6 h-6 border-t-2 border-l-2 border-[color:var(--brand-blue-bright)]/60 z-20" />
  <span aria-hidden="true" className="absolute top-4 right-4 w-6 h-6 border-t-2 border-r-2 border-[color:var(--brand-blue-bright)]/60 z-20" />
