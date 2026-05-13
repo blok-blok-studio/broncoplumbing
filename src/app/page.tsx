@@ -289,8 +289,8 @@ export default function Home() {
  <Marquee />
  <SectionBridge variant="blue-to-light" />
  <Services />
- <Financing />
  <Gallery />
+ <Financing />
  <SectionBridge variant="light-to-dark" />
  <Why />
  <SectionBridge variant="dark-to-light" />
