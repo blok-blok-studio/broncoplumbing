@@ -1300,8 +1300,8 @@ function Gallery() {
         sizes="(max-width: 768px) 50vw, 25vw"
         className="object-cover transition-transform duration-500 group-hover:scale-105"
        />
-       <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-       <div className="absolute bottom-0 left-0 right-0 p-3 sm:p-4 translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
+       <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300" />
+       <div className="absolute bottom-0 left-0 right-0 p-3 sm:p-4 translate-y-0 opacity-100 md:translate-y-2 md:opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100 transition-all duration-300">
         <p className="text-white font-display text-sm sm:text-base uppercase tracking-wide">{item.label}</p>
        </div>
       </motion.div>
