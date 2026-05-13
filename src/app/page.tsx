@@ -1283,21 +1283,21 @@ function Gallery() {
      whileInView="show"
      viewport={{ once: true, amount: 0.1 }}
      variants={staggerContainer}
-     className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 auto-rows-[220px] sm:auto-rows-[280px]"
+     className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4"
     >
-     {GALLERY.map((item, i) => (
+     {GALLERY.map((item) => (
       <motion.div
        key={item.src}
        variants={fadeUp}
        whileHover={{ scale: 1.02 }}
        transition={{ type: "spring", stiffness: 260, damping: 22 }}
-       className={`relative overflow-hidden rounded-sm group ${i === 0 ? "col-span-2 row-span-2" : "col-span-1"}`}
+       className="relative overflow-hidden rounded-sm group aspect-[3/4]"
       >
        <Image
         src={item.src}
         alt={item.alt}
         fill
-        sizes={i === 0 ? "(max-width: 768px) 100vw, 50vw" : "(max-width: 768px) 50vw, 25vw"}
+        sizes="(max-width: 768px) 50vw, 25vw"
         className="object-cover transition-transform duration-500 group-hover:scale-105"
        />
        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
