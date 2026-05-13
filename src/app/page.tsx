@@ -1208,11 +1208,11 @@ function Testimonials() {
 
     {/* Desktop: 3-up sliding carousel */}
     <div
-     className="hidden md:block overflow-x-hidden py-3 -my-3 min-h-[360px]"
+     className="hidden md:block overflow-hidden h-[400px]"
      onMouseEnter={() => setPaused(true)}
      onMouseLeave={() => setPaused(false)}
     >
-     <AnimatePresence mode="popLayout" custom={direction}>
+     <AnimatePresence mode="sync" custom={direction}>
       <motion.div
        key={current}
        custom={direction}
@@ -1221,7 +1221,7 @@ function Testimonials() {
        animate="center"
        exit="exit"
        transition={{ duration: 0.4, ease: "easeInOut" }}
-       className="grid grid-cols-4 gap-4"
+       className="grid grid-cols-4 gap-4 h-full"
       >
        {visibleDesktop.map((t, i) => (
         <ReviewCard key={t.name + i} t={t} />
@@ -1232,11 +1232,11 @@ function Testimonials() {
 
     {/* Mobile: 1-up carousel */}
     <div
-     className="md:hidden overflow-x-hidden py-3 -my-3 min-h-[280px]"
+     className="md:hidden overflow-hidden h-[320px]"
      onTouchStart={() => setPaused(true)}
      onTouchEnd={() => setPaused(false)}
     >
-     <AnimatePresence mode="popLayout" custom={direction}>
+     <AnimatePresence mode="sync" custom={direction}>
       <motion.div
        key={current + "-mobile"}
        custom={direction}
@@ -1294,7 +1294,7 @@ function ReviewCard({ t }: { t: { quote: string; name: string; city: string; ser
      ))}
     </div>
     <span aria-hidden="true" className="font-display text-5xl text-[color:var(--brand-blue)]/20 leading-none block -mb-3">&ldquo;</span>
-    <p className="text-[color:var(--text-primary)] leading-relaxed text-base sm:text-[17px] italic mb-5 flex-1">{t.quote}</p>
+    <p className="text-[color:var(--text-primary)] leading-relaxed text-base sm:text-[17px] italic mb-5 flex-1 line-clamp-5 overflow-hidden">{t.quote}</p>
     <div className="pt-4 border-t border-[var(--border-subtle)] mt-auto">
      <div className="font-display text-base text-[color:var(--text-primary)] uppercase tracking-wide leading-tight">{t.name}</div>
      <div className="text-xs text-[color:var(--text-muted)] mt-0.5">{[t.city, t.service].filter(Boolean).join(" · ")}</div>
