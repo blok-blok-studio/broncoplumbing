@@ -129,7 +129,36 @@ const TESTIMONIALS: {
   city: string;
   service: string;
   rating: number;
-}[] = [];
+}[] = [
+  {
+    quote: "Great experience from the first introduction and initial consultation, to the multiple bids and options available, to the install and final cleanup. Colton did an awesome job!!!",
+    name: "Stuart Morrison",
+    city: "Blue Mound",
+    service: "Installation",
+    rating: 5,
+  },
+  {
+    quote: "Colton came out today to fix my water heater. It was leaking everywhere but he was able to swap it out very quickly. Cannot recommend them enough!",
+    name: "Denice Vargas",
+    city: "Arlington",
+    service: "Water Heater",
+    rating: 5,
+  },
+  {
+    quote: "I can't recommend Bronco Plumbing enough. From the first call they were professional and responsive. The tech arrived on time, was super respectful of my home, and diagnosed the problem quickly. He walked me through options, gave me an honest price, and had it fixed the same day. No surprise fees, no mess left behind, just great work. If you need a plumber you can trust, this is the team.",
+    name: "Ivonne Fernandez",
+    city: "Saginaw",
+    service: "Plumbing Repair",
+    rating: 5,
+  },
+  {
+    quote: "5 stars! Colton showed up on-time, went over the scope of work, completed job on schedule and on budget. Definitely recommend!",
+    name: "Jeff Welch",
+    city: "Fort Worth",
+    service: "Plumbing",
+    rating: 5,
+  },
+];
 
 const SERVICE_CATEGORIES = [
   "Residential repair",
@@ -164,7 +193,7 @@ const FAQS = [
  },
  {
  q: "Are you licensed and insured?",
- a: "Fully licensed and insured in the state of Texas. We pull permits when the city requires them, and we don't bend code to save a few bucks.",
+ a: "Fully licensed and insured in the state of Texas. License #M-37137. We pull permits when the city requires them, and we don't bend code to save a few bucks.",
  },
  {
  q: "Do you handle emergencies?",
@@ -176,7 +205,7 @@ const FAQS = [
  },
  {
  q: "Do you offer financing?",
- a: "We're working on a financing option for bigger jobs like re-pipes and water heater swaps. In the meantime, just ask and we'll do what we can to make it work for your budget.",
+ a: "Yes. We offer financing through Service Finance and Hearth Financial for larger jobs like re-pipes, water heater replacements, and slab leak repairs. Ask us for details when we're on the job or when you get your estimate.",
  },
  {
  q: "How fast can you get out here?",
@@ -936,18 +965,18 @@ function About() {
  className="space-y-4 text-base sm:text-lg text-[color:var(--text-secondary)] leading-relaxed"
  >
  <p>
- Bronco Plumbing is family-owned and Texas-built. Colton runs
- the trucks and does the work. Every job, every quote, every
- follow-up. Bronco was started to do the opposite of the big
- shops: tell you what&apos;s actually wrong, fix what actually
- needs fixing, and stand behind the work.
+ Starting Bronco Plumbing was something Colton had been
+ thinking about for a long time. After 6 years and 2,500+
+ homes across DFW, he wanted to build a company that treated
+ people honestly, showed up when it said it would, and
+ actually took pride in the work. Being from this area, it
+ means a lot to serve the same communities he grew up around.
  </p>
  <p>
- Based in Blue Mound and serving every corner of the DFW
- Metroplex. Fort Worth, Dallas, Keller, Haslet, Saginaw, and
- everything in between. Every call goes to Colton. Every job
- gets the same attention, whether it&apos;s a $150 faucet or a
- $15,000 re-pipe.
+ Bronco exists to give homeowners a plumber they can call
+ without feeling pressured or taken advantage of. Every call
+ goes to Colton. Every job gets the same attention &mdash; whether
+ it&apos;s a $150 faucet repair or a $15,000 re-pipe.
  </p>
  </motion.div>
 
@@ -1022,8 +1051,8 @@ function About() {
  className="grid grid-cols-2 gap-3"
  >
  {[
- { num: "100%", label: "Owner-on-site" },
- { num: "DFW", label: "Metroplex-wide" },
+ { num: "6 Yrs", label: "Industry experience" },
+ { num: "2,500+", label: "DFW homes served" },
  { num: "24/7", label: "Phone answered" },
  { num: "1-Yr", label: "Workmanship guarantee" },
  ].map((stat) => (
@@ -2008,7 +2037,7 @@ function Footer() {
  <div className="border-t border-white/5 mt-8 sm:mt-10 pt-5 sm:pt-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-3 text-xs text-white/40">
  <p>© {new Date().getFullYear()} Bronco Plumbing · Owned & operated by Colton Staley</p>
  <div className="flex items-center gap-4">
- <p>Licensed & insured in Texas</p>
+ <p>Licensed & insured in Texas · License #M-37137</p>
  <a href="/privacy" className="hover:text-white/70 transition-colors">Privacy Policy</a>
  </div>
  </div>
