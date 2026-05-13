@@ -1796,11 +1796,7 @@ function Financing() {
      {/* Service Finance Company */}
      <motion.div variants={fadeUp} className="card-service p-7 sm:p-8 flex flex-col items-center gap-4 text-center">
       <div className="flex items-center justify-center h-14">
-       <svg viewBox="0 0 260 56" className="h-10 w-auto" aria-label="Service Finance Company" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect width="260" height="56" rx="6" fill="#003087"/>
-        <text x="130" y="22" textAnchor="middle" fontFamily="Arial, sans-serif" fontSize="10" fontWeight="700" letterSpacing="2" fill="#ffffff" opacity="0.7">SERVICE FINANCE</text>
-        <text x="130" y="40" textAnchor="middle" fontFamily="Arial, sans-serif" fontSize="13" fontWeight="700" letterSpacing="1" fill="#ffffff">COMPANY</text>
-       </svg>
+       <Image src="/logo-sfc-official.png" alt="Service Finance Company" width={220} height={48} className="h-10 w-auto object-contain" />
       </div>
       <p className="text-sm text-[color:var(--text-muted)] leading-relaxed">Low fixed rates and flexible terms. A solid option when you need to spread a bigger job out.</p>
      </motion.div>
