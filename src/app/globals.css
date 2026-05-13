@@ -212,6 +212,10 @@ h1.font-display, h2.font-display {
   box-shadow: var(--shadow-card);
 }
 
+.carousel-container .card-service:hover {
+  transform: none;
+}
+
 .card-service-dark {
   background: var(--surface-card-dark);
   border: 1px solid rgba(255, 255, 255, 0.08);
