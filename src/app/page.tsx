@@ -1167,7 +1167,7 @@ function Testimonials() {
   ...liveReviews.filter((g) => !TESTIMONIALS.some((t) => t.name === g.name)),
  ];
 
- const CARDS_DESKTOP = 3;
+ const CARDS_DESKTOP = 4;
  const total = allReviews.length;
 
  const goTo = useCallback((idx: number, dir: number) => {
@@ -1215,7 +1215,7 @@ function Testimonials() {
 
     {/* Desktop: 3-up sliding carousel */}
     <div
-     className="hidden md:block overflow-hidden"
+     className="hidden md:block overflow-x-hidden py-3 -my-3"
      onMouseEnter={() => setPaused(true)}
      onMouseLeave={() => setPaused(false)}
     >
@@ -1228,7 +1228,7 @@ function Testimonials() {
        animate="center"
        exit="exit"
        transition={{ duration: 0.4, ease: "easeInOut" }}
-       className="grid grid-cols-3 gap-5"
+       className="grid grid-cols-4 gap-4"
       >
        {visibleDesktop.map((t, i) => (
         <ReviewCard key={t.name + i} t={t} />
@@ -1239,7 +1239,7 @@ function Testimonials() {
 
     {/* Mobile: 1-up carousel */}
     <div
-     className="md:hidden overflow-hidden"
+     className="md:hidden overflow-x-hidden py-3 -my-3"
      onTouchStart={() => setPaused(true)}
      onTouchEnd={() => setPaused(false)}
     >
