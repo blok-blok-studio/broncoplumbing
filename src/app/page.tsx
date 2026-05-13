@@ -1170,7 +1170,7 @@ function Testimonials() {
 
  useEffect(() => {
   if (paused || total === 0) return;
-  const t = setInterval(() => goTo(current + 1, 1), 5000);
+  const t = setInterval(() => goTo(current + CARDS_DESKTOP, 1), 5000);
   return () => clearInterval(t);
  }, [current, paused, total, goTo]);
 
@@ -1254,25 +1254,29 @@ function Testimonials() {
     {/* Controls */}
     <div className="flex items-center justify-center gap-4 mt-8">
      <button
-      onClick={() => goTo(current - 1, -1)}
-      aria-label="Previous review"
+      onClick={() => goTo(current - CARDS_DESKTOP, -1)}
+      aria-label="Previous reviews"
       className="w-9 h-9 rounded-full border border-[var(--border-subtle)] flex items-center justify-center text-[color:var(--text-muted)] hover:border-[color:var(--brand-blue)] hover:text-[color:var(--brand-blue)] transition-colors cursor-pointer"
      >
       <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2"><path d="M15 18l-6-6 6-6"/></svg>
      </button>
      <div className="flex gap-2">
-      {allReviews.map((_, i) => (
-       <button
-        key={i}
-        onClick={() => goTo(i, i > current ? 1 : -1)}
-        aria-label={`Go to review ${i + 1}`}
-        className={`rounded-full transition-all cursor-pointer ${i === current ? "w-6 h-2 bg-[color:var(--brand-blue)]" : "w-2 h-2 bg-[var(--border-subtle)] hover:bg-[color:var(--brand-blue)]/50"}`}
-       />
-      ))}
+      {Array.from({ length: Math.ceil(total / CARDS_DESKTOP) }).map((_, i) => {
+       const pageStart = i * CARDS_DESKTOP;
+       const active = current >= pageStart && current < pageStart + CARDS_DESKTOP;
+       return (
+        <button
+         key={i}
+         onClick={() => goTo(pageStart, pageStart > current ? 1 : -1)}
+         aria-label={`Go to reviews ${pageStart + 1}–${Math.min(pageStart + CARDS_DESKTOP, total)}`}
+         className={`rounded-full transition-all cursor-pointer ${active ? "w-6 h-2 bg-[color:var(--brand-blue)]" : "w-2 h-2 bg-[var(--border-subtle)] hover:bg-[color:var(--brand-blue)]/50"}`}
+        />
+       );
+      })}
      </div>
      <button
-      onClick={() => goTo(current + 1, 1)}
-      aria-label="Next review"
+      onClick={() => goTo(current + CARDS_DESKTOP, 1)}
+      aria-label="Next reviews"
       className="w-9 h-9 rounded-full border border-[var(--border-subtle)] flex items-center justify-center text-[color:var(--text-muted)] hover:border-[color:var(--brand-blue)] hover:text-[color:var(--brand-blue)] transition-colors cursor-pointer"
      >
       <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2"><path d="M9 18l6-6-6-6"/></svg>
