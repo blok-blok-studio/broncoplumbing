@@ -131,31 +131,45 @@ const TESTIMONIALS: {
   rating: number;
 }[] = [
   {
+    quote: "Reliable 10/10!",
+    name: "Angie Perez",
+    city: "",
+    service: "Google Review",
+    rating: 5,
+  },
+  {
+    quote: "I had a problem with the ole toilet on Friday night Colton answered the phone quickly and treated me with the upmost respect, was at my house and fixed the problem within 3 hours very very experienced and very respectful HIGHLY RECOMMEND",
+    name: "Shane Shivers",
+    city: "",
+    service: "Google Review",
+    rating: 5,
+  },
+  {
     quote: "Great experience from the first introduction and initial consultation, to the multiple bids and options available, to the install and final cleanup. Colton did an awesome job!!!",
     name: "Stuart Morrison",
     city: "Blue Mound",
-    service: "Installation",
+    service: "Google Review",
     rating: 5,
   },
   {
     quote: "Colton came out today to fix my water heater. It was leaking everywhere but he was able to swap it out very quickly. Cannot recommend them enough!",
-    name: "Denice Vargas",
+    name: "Denyce Venegas",
     city: "Arlington",
-    service: "Water Heater",
+    service: "Google Review",
     rating: 5,
   },
   {
     quote: "I can't recommend Bronco Plumbing enough. From the first call they were professional and responsive. The tech arrived on time, was super respectful of my home, and diagnosed the problem quickly. He walked me through options, gave me an honest price, and had it fixed the same day. No surprise fees, no mess left behind, just great work. If you need a plumber you can trust, this is the team.",
     name: "Ivonne Fernandez",
     city: "Saginaw",
-    service: "Plumbing Repair",
+    service: "Google Review",
     rating: 5,
   },
   {
     quote: "5 stars! Colton showed up on-time, went over the scope of work, completed job on schedule and on budget. Definitely recommend!",
     name: "Jeff Welch",
     city: "Fort Worth",
-    service: "Plumbing",
+    service: "Google Review",
     rating: 5,
   },
 ];
@@ -1085,6 +1099,9 @@ function About() {
 function Testimonials() {
  type Review = { quote: string; name: string; city: string; service: string; rating: number };
  const [liveReviews, setLiveReviews] = useState<Review[]>([]);
+ const [current, setCurrent] = useState(0);
+ const [paused, setPaused] = useState(false);
+ const [direction, setDirection] = useState(1);
 
  useEffect(() => {
   let cancelled = false;
@@ -1096,9 +1113,7 @@ function Testimonials() {
     if (!cancelled && Array.isArray(data.reviews) && data.reviews.length > 0) {
      setLiveReviews(data.reviews);
     }
-   } catch {
-    // silently ignore — fall back to hardcoded
-   }
+   } catch { /* fall back to hardcoded */ }
   }
   fetchReviews();
   const interval = setInterval(fetchReviews, 5 * 60 * 1000);
@@ -1107,75 +1122,34 @@ function Testimonials() {
 
  const allReviews: Review[] = [
   ...TESTIMONIALS,
-  ...liveReviews.filter(
-   (g) => !TESTIMONIALS.some((t) => t.name === g.name)
-  ),
+  ...liveReviews.filter((g) => !TESTIMONIALS.some((t) => t.name === g.name)),
  ];
 
- const hasRealReviews = allReviews.length > 0;
+ const CARDS_DESKTOP = 3;
+ const total = allReviews.length;
 
- if (!hasRealReviews) {
-  return (
-   <section
-    id="testimonials"
-    className="relative py-14 sm:py-20 md:py-28 px-4 sm:px-6 bg-[var(--bg-primary)] overflow-hidden"
-   >
-    <div aria-hidden="true" className="absolute top-0 left-1/2 -translate-x-1/2 w-[120%] h-px bg-gradient-to-r from-transparent via-[color:var(--brand-blue)]/30 to-transparent" />
-    <div className="relative max-w-7xl mx-auto">
-     <motion.div initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.3 }} variants={staggerContainer} className="max-w-2xl">
-      <motion.p variants={fadeUp} className="text-[11px] sm:text-xs font-bold tracking-[0.25em] uppercase text-[color:var(--brand-blue)] mb-3 sm:mb-4 inline-flex items-center gap-2">
-       <span className="w-8 h-px bg-[color:var(--brand-blue)]" />
-       What Folks Are Saying
-      </motion.p>
-      <motion.h2 variants={fadeUp} className="font-display text-3xl sm:text-5xl lg:text-6xl text-[color:var(--text-primary)] mb-4 sm:mb-5">
-       Honest work earns honest reviews.
-      </motion.h2>
-      <motion.p variants={fadeUp} className="text-[color:var(--text-secondary)] text-base sm:text-lg leading-relaxed mb-8 sm:mb-10">
-       Honest reviews from real homeowners help your neighbors find a plumber they can trust. Takes two minutes and means a lot.
-      </motion.p>
-      <motion.div variants={staggerContainer} className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-       <motion.a
-        variants={fadeUp}
-        href="https://www.google.com/search?q=Bronco+Plumbing+Blue+Mound+TX"
-        target="_blank"
-        rel="noopener noreferrer"
-        whileHover={{ y: -4, borderColor: "var(--brand-blue)" }}
-        className="card-service p-6 sm:p-7 flex flex-col gap-3 cursor-pointer group"
-       >
-        <div className="flex items-center gap-3">
-         <svg viewBox="0 0 24 24" className="w-6 h-6 flex-shrink-0" aria-hidden="true"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
-         <div>
-          <div className="font-display text-base uppercase tracking-wide text-[color:var(--text-primary)]">Google Reviews</div>
-          <div className="text-xs text-[color:var(--text-muted)]">Leave a review on Google</div>
-         </div>
-        </div>
-        <p className="text-xs text-[color:var(--text-muted)] leading-relaxed">Google reviews help homeowners find Bronco when they search for a plumber in DFW.</p>
-        <span className="text-xs font-bold text-[color:var(--brand-blue)] group-hover:underline inline-flex items-center gap-1">Write a review <ArrowRightIcon className="w-3 h-3" /></span>
-       </motion.a>
-       <motion.a
-        variants={fadeUp}
-        href={FB_URL}
-        target="_blank"
-        rel="noopener noreferrer"
-        whileHover={{ y: -4, borderColor: "var(--brand-blue)" }}
-        className="card-service p-6 sm:p-7 flex flex-col gap-3 cursor-pointer group"
-       >
-        <div className="flex items-center gap-3">
-         <FacebookIcon className="w-6 h-6 text-[#1877F2] flex-shrink-0" />
-         <div>
-          <div className="font-display text-base uppercase tracking-wide text-[color:var(--text-primary)]">Facebook</div>
-          <div className="text-xs text-[color:var(--text-muted)]">Leave a review on Facebook</div>
-         </div>
-        </div>
-        <p className="text-xs text-[color:var(--text-muted)] leading-relaxed">Customers on Facebook? Drop a rating — it all helps.</p>
-        <span className="text-xs font-bold text-[color:var(--brand-blue)] group-hover:underline inline-flex items-center gap-1">Write a review <ArrowRightIcon className="w-3 h-3" /></span>
-       </motion.a>
-      </motion.div>
-     </motion.div>
-    </div>
-   </section>
-  );
- }
+ const goTo = useCallback((idx: number, dir: number) => {
+  setDirection(dir);
+  setCurrent((idx + total) % total);
+ }, [total]);
+
+ useEffect(() => {
+  if (paused || total === 0) return;
+  const t = setInterval(() => goTo(current + 1, 1), 5000);
+  return () => clearInterval(t);
+ }, [current, paused, total, goTo]);
+
+ if (total === 0) return null;
+
+ const visibleDesktop = Array.from({ length: CARDS_DESKTOP }, (_, i) =>
+  allReviews[(current + i) % total]
+ );
+
+ const variants = {
+  enter: (dir: number) => ({ x: dir > 0 ? 60 : -60, opacity: 0 }),
+  center: { x: 0, opacity: 1 },
+  exit: (dir: number) => ({ x: dir > 0 ? -60 : 60, opacity: 0 }),
+ };
 
  return (
   <section
@@ -1196,30 +1170,102 @@ function Testimonials() {
       <span className="bg-gradient-to-r from-[color:var(--brand-blue-deep)] to-[color:var(--brand-blue-bright)] bg-clip-text text-transparent">Real receipts.</span>
      </motion.h2>
     </motion.div>
-    <AnimatePresence mode="popLayout">
-     <motion.div initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.1 }} variants={staggerContainer} className="grid grid-cols-1 md:grid-cols-2 gap-5">
-      {allReviews.map((t, i) => (
-       <motion.article key={t.name + i} variants={fadeUp} whileHover={{ y: -4 }} transition={{ type: "spring", stiffness: 250, damping: 22 }} className="card-service p-6 sm:p-7 relative overflow-hidden flex flex-col">
-        <div aria-hidden="true" className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-[color:var(--brand-blue)]/8 to-transparent" />
-        <div className="relative flex flex-col flex-1">
-         <div className="flex items-center gap-1 mb-4" aria-label={`${t.rating} out of 5 stars`}>
-          {Array.from({ length: 5 }).map((_, idx) => (
-           <StarIcon key={idx} className={`w-4 h-4 ${idx < t.rating ? "text-[color:var(--brand-blue-bright)]" : "text-[color:var(--border-subtle)]"}`} />
-          ))}
-         </div>
-         <span aria-hidden="true" className="font-display text-5xl text-[color:var(--brand-blue)]/20 leading-none block -mb-3">&ldquo;</span>
-         <p className="text-[color:var(--text-primary)] leading-relaxed text-base sm:text-[17px] italic mb-5 flex-1">{t.quote}</p>
-         <div className="pt-4 border-t border-[var(--border-subtle)] mt-auto">
-          <div className="font-display text-base text-[color:var(--text-primary)] uppercase tracking-wide leading-tight">{t.name}</div>
-          <div className="text-xs text-[color:var(--text-muted)] mt-0.5">{[t.city, t.service].filter(Boolean).join(" · ")}</div>
-         </div>
-        </div>
-       </motion.article>
+
+    {/* Desktop: 3-up sliding carousel */}
+    <div
+     className="hidden md:block overflow-hidden"
+     onMouseEnter={() => setPaused(true)}
+     onMouseLeave={() => setPaused(false)}
+    >
+     <AnimatePresence mode="popLayout" custom={direction}>
+      <motion.div
+       key={current}
+       custom={direction}
+       variants={variants}
+       initial="enter"
+       animate="center"
+       exit="exit"
+       transition={{ duration: 0.4, ease: "easeInOut" }}
+       className="grid grid-cols-3 gap-5"
+      >
+       {visibleDesktop.map((t, i) => (
+        <ReviewCard key={t.name + i} t={t} />
+       ))}
+      </motion.div>
+     </AnimatePresence>
+    </div>
+
+    {/* Mobile: 1-up carousel */}
+    <div
+     className="md:hidden overflow-hidden"
+     onTouchStart={() => setPaused(true)}
+     onTouchEnd={() => setPaused(false)}
+    >
+     <AnimatePresence mode="popLayout" custom={direction}>
+      <motion.div
+       key={current + "-mobile"}
+       custom={direction}
+       variants={variants}
+       initial="enter"
+       animate="center"
+       exit="exit"
+       transition={{ duration: 0.35, ease: "easeInOut" }}
+      >
+       <ReviewCard t={allReviews[current]} />
+      </motion.div>
+     </AnimatePresence>
+    </div>
+
+    {/* Controls */}
+    <div className="flex items-center justify-center gap-4 mt-8">
+     <button
+      onClick={() => goTo(current - 1, -1)}
+      aria-label="Previous review"
+      className="w-9 h-9 rounded-full border border-[var(--border-subtle)] flex items-center justify-center text-[color:var(--text-muted)] hover:border-[color:var(--brand-blue)] hover:text-[color:var(--brand-blue)] transition-colors cursor-pointer"
+     >
+      <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2"><path d="M15 18l-6-6 6-6"/></svg>
+     </button>
+     <div className="flex gap-2">
+      {allReviews.map((_, i) => (
+       <button
+        key={i}
+        onClick={() => goTo(i, i > current ? 1 : -1)}
+        aria-label={`Go to review ${i + 1}`}
+        className={`rounded-full transition-all cursor-pointer ${i === current ? "w-6 h-2 bg-[color:var(--brand-blue)]" : "w-2 h-2 bg-[var(--border-subtle)] hover:bg-[color:var(--brand-blue)]/50"}`}
+       />
       ))}
-     </motion.div>
-    </AnimatePresence>
+     </div>
+     <button
+      onClick={() => goTo(current + 1, 1)}
+      aria-label="Next review"
+      className="w-9 h-9 rounded-full border border-[var(--border-subtle)] flex items-center justify-center text-[color:var(--text-muted)] hover:border-[color:var(--brand-blue)] hover:text-[color:var(--brand-blue)] transition-colors cursor-pointer"
+     >
+      <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2"><path d="M9 18l6-6-6-6"/></svg>
+     </button>
+    </div>
    </div>
   </section>
+ );
+}
+
+function ReviewCard({ t }: { t: { quote: string; name: string; city: string; service: string; rating: number } }) {
+ return (
+  <article className="card-service p-6 sm:p-7 relative overflow-hidden flex flex-col h-full">
+   <div aria-hidden="true" className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-[color:var(--brand-blue)]/8 to-transparent" />
+   <div className="relative flex flex-col flex-1">
+    <div className="flex items-center gap-1 mb-4" aria-label={`${t.rating} out of 5 stars`}>
+     {Array.from({ length: 5 }).map((_, idx) => (
+      <StarIcon key={idx} className={`w-4 h-4 ${idx < t.rating ? "text-[color:var(--brand-blue-bright)]" : "text-[color:var(--border-subtle)]"}`} />
+     ))}
+    </div>
+    <span aria-hidden="true" className="font-display text-5xl text-[color:var(--brand-blue)]/20 leading-none block -mb-3">&ldquo;</span>
+    <p className="text-[color:var(--text-primary)] leading-relaxed text-base sm:text-[17px] italic mb-5 flex-1">{t.quote}</p>
+    <div className="pt-4 border-t border-[var(--border-subtle)] mt-auto">
+     <div className="font-display text-base text-[color:var(--text-primary)] uppercase tracking-wide leading-tight">{t.name}</div>
+     <div className="text-xs text-[color:var(--text-muted)] mt-0.5">{[t.city, t.service].filter(Boolean).join(" · ")}</div>
+    </div>
+   </div>
+  </article>
  );
 }
 /* ─────────────── GALLERY ─────────────── */
