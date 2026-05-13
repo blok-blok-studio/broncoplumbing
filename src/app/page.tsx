@@ -224,7 +224,7 @@ const SERVICE_CATEGORIES = [
   "Water softener or filtration",
   "Re-pipe or new construction",
   "Emergency / no water / burst pipe",
-  "Not sure — please advise",
+  "Not sure, just need some advice",
   "Other (specify below)",
 ];
 
