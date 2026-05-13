@@ -461,3 +461,21 @@ select.input-base {
   transform: translateZ(0);
   backface-visibility: hidden;
 }
+
+/* CSS float — replaces useAnimationFrame JS loop for the hero logo */
+@keyframes float-y {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+.float-anim {
+  animation: float-y 2.4s ease-in-out infinite;
+}
+
+@media (max-width: 768px) {
+  /* Slow ping down on mobile — compositor-cheap but still saves battery */
+  .animate-ping { animation-duration: 3s !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .float-anim { animation: none !important; }
+}

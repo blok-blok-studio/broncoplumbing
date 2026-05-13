@@ -10,7 +10,6 @@ import {
  useInView,
  useMotionValue,
  useSpring,
- useAnimationFrame,
  AnimatePresence,
  type Variants,
 } from "framer-motion";
@@ -462,10 +461,6 @@ function Hero() {
  const yText = useTransform(scrollYProgress, [0, 1], [0, -40]);
  const opacity = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
 
- const floatY = useMotionValue(0);
- useAnimationFrame((t) => {
- floatY.set(Math.sin(t / 1200) * 8);
- });
 
  return (
  <section
@@ -587,9 +582,8 @@ function Hero() {
  animate={{ scale: [1, 1.08, 1], opacity: [0.35, 0.55, 0.35] }}
  transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
  />
- <motion.div
- style={{ y: floatY }}
- className="absolute -top-6 -right-2 sm:-top-10 sm:-right-4 z-20 w-32 h-32 sm:w-44 sm:h-44 md:w-52 md:h-52 drop-shadow-[0_15px_40px_rgba(33,150,243,0.55)]"
+ <div
+ className="float-anim gpu-layer absolute -top-6 -right-2 sm:-top-10 sm:-right-4 z-20 w-32 h-32 sm:w-44 sm:h-44 md:w-52 md:h-52 drop-shadow-[0_15px_40px_rgba(33,150,243,0.55)]"
  >
  <Image
  src="/logo.webp"
@@ -599,7 +593,7 @@ function Hero() {
  className="object-contain w-full h-full"
  priority
  />
- </motion.div>
+ </div>
 
  <div className="relative z-10 rounded-2xl overflow-hidden border border-white/10 shadow-[0_30px_80px_rgba(0,0,0,0.5)]">
  <Image
@@ -720,7 +714,7 @@ function Marquee() {
  }}
  />
  <motion.div
- className="flex gap-12 whitespace-nowrap relative"
+ className="flex gap-12 whitespace-nowrap relative gpu-layer"
  animate={{ x: ["0%", "-50%"] }}
  transition={{ duration: 35, repeat: Infinity, ease: "linear" }}
  >
@@ -1136,7 +1130,6 @@ function About() {
 }
 
 /* ─────────────── TESTIMONIALS ─────────────── */
-// TODO: Replace TESTIMONIALS array with real customer quotes before launch.
 // Each entry needs: quote, name (or initials), city, service, rating.
 function Testimonials() {
  type Review = { quote: string; name: string; city: string; service: string; rating: number };

@@ -25,7 +25,7 @@ export const viewport: Viewport = {
  viewportFit: "cover",
 };
 
-const siteUrl = "https://broncoplumbing.com"; // Update when domain is live
+const siteUrl = "https://broncoplumbing.com";
 
 export const metadata: Metadata = {
  metadataBase: new URL(siteUrl),
