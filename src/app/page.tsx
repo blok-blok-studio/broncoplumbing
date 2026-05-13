@@ -289,6 +289,7 @@ export default function Home() {
  <Marquee />
  <SectionBridge variant="blue-to-light" />
  <Services />
+ <Financing />
  <Gallery />
  <SectionBridge variant="light-to-dark" />
  <Why />
@@ -300,7 +301,6 @@ export default function Home() {
  <Newsletter />
  <SectionBridge variant="dark-to-light" />
  <FAQ />
- <Financing />
  <Contact />
  <SectionBridge variant="light-to-dark-final" />
  <Footer />
@@ -1779,10 +1779,10 @@ function Financing() {
       <span className="w-8 h-px bg-[color:var(--brand-blue)]" />
      </motion.p>
      <motion.h2 variants={fadeUp} className="font-display text-3xl sm:text-5xl text-[color:var(--text-primary)] mb-4">
-      Don&apos;t let the cost wait.
+      Big jobs don&apos;t have to wait.
      </motion.h2>
      <motion.p variants={fadeUp} className="text-[color:var(--text-secondary)] text-base sm:text-lg leading-relaxed max-w-2xl mx-auto">
-      We offer flexible financing for larger jobs — re-pipes, water heater replacements, slab leak repairs, and more. Ask us when you get your estimate.
+      Re-pipes, water heaters, slab leaks — they add up fast. We work with two financing partners so you can get it fixed now and pay over time.
      </motion.p>
     </motion.div>
 
@@ -1802,7 +1802,7 @@ function Financing() {
         <text x="130" y="40" textAnchor="middle" fontFamily="Arial, sans-serif" fontSize="13" fontWeight="700" letterSpacing="1" fill="#ffffff">COMPANY</text>
        </svg>
       </div>
-      <p className="text-sm text-[color:var(--text-muted)] leading-relaxed">Competitive fixed rates and flexible terms for home improvement projects of any size.</p>
+      <p className="text-sm text-[color:var(--text-muted)] leading-relaxed">Low fixed rates and flexible terms. A solid option when you need to spread a bigger job out.</p>
      </motion.div>
 
      {/* Hearth Financial */}
@@ -1810,7 +1810,7 @@ function Financing() {
       <div className="flex items-center justify-center h-14">
        <Image src="/logo-hearth.svg" alt="Hearth Financial" width={160} height={52} className="h-10 w-auto object-contain" />
       </div>
-      <p className="text-sm text-[color:var(--text-muted)] leading-relaxed">Check your rate in seconds with no impact to your credit score. Multiple lender options.</p>
+      <p className="text-sm text-[color:var(--text-muted)] leading-relaxed">See what rate you qualify for in seconds. No hard credit pull, and plenty of lenders to choose from.</p>
      </motion.div>
     </motion.div>
 
