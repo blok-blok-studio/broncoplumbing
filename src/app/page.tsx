@@ -1782,7 +1782,7 @@ function Financing() {
       Big jobs don&apos;t have to wait.
      </motion.h2>
      <motion.p variants={fadeUp} className="text-[color:var(--text-secondary)] text-base sm:text-lg leading-relaxed max-w-2xl mx-auto">
-      Re-pipes, water heaters, slab leaks — they add up fast. We work with two financing partners so you can get it fixed now and pay over time.
+      We know big jobs like re-pipes, water heaters, and slab leaks can add up fast. That&apos;s why we work with two financing partners so you can get it handled now and pay over time.
      </motion.p>
     </motion.div>
 
