@@ -300,6 +300,7 @@ export default function Home() {
  <Newsletter />
  <SectionBridge variant="dark-to-light" />
  <FAQ />
+ <Financing />
  <Contact />
  <SectionBridge variant="light-to-dark-final" />
  <Footer />
@@ -1758,6 +1759,81 @@ function FAQ() {
  </section>
  );
 }
+
+/* ─────────────── FINANCING ─────────────── */
+function Financing() {
+ return (
+  <section className="relative py-14 sm:py-20 px-4 sm:px-6 bg-[var(--bg-primary)] overflow-hidden">
+   <div aria-hidden="true" className="absolute top-0 left-1/2 -translate-x-1/2 w-[120%] h-px bg-gradient-to-r from-transparent via-[color:var(--brand-blue)]/30 to-transparent" />
+   <div className="relative max-w-5xl mx-auto">
+    <motion.div
+     initial="hidden"
+     whileInView="show"
+     viewport={{ once: true, amount: 0.3 }}
+     variants={staggerContainer}
+     className="text-center mb-10 sm:mb-14"
+    >
+     <motion.p variants={fadeUp} className="text-[11px] sm:text-xs font-bold tracking-[0.25em] uppercase text-[color:var(--brand-blue)] mb-3 sm:mb-4 inline-flex items-center gap-2">
+      <span className="w-8 h-px bg-[color:var(--brand-blue)]" />
+      Financing Available
+      <span className="w-8 h-px bg-[color:var(--brand-blue)]" />
+     </motion.p>
+     <motion.h2 variants={fadeUp} className="font-display text-3xl sm:text-5xl text-[color:var(--text-primary)] mb-4">
+      Don&apos;t let the cost wait.
+     </motion.h2>
+     <motion.p variants={fadeUp} className="text-[color:var(--text-secondary)] text-base sm:text-lg leading-relaxed max-w-2xl mx-auto">
+      We offer flexible financing for larger jobs — re-pipes, water heater replacements, slab leak repairs, and more. Ask us when you get your estimate.
+     </motion.p>
+    </motion.div>
+
+    <motion.div
+     initial="hidden"
+     whileInView="show"
+     viewport={{ once: true, amount: 0.2 }}
+     variants={staggerContainer}
+     className="grid grid-cols-1 sm:grid-cols-2 gap-5 max-w-2xl mx-auto"
+    >
+     {/* Service Finance Company */}
+     <motion.div variants={fadeUp} className="card-service p-7 sm:p-8 flex flex-col items-center gap-4 text-center">
+      <div className="flex items-center justify-center h-14">
+       <svg viewBox="0 0 260 56" className="h-10 w-auto" aria-label="Service Finance Company" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="260" height="56" rx="6" fill="#003087"/>
+        <text x="130" y="22" textAnchor="middle" fontFamily="Arial, sans-serif" fontSize="10" fontWeight="700" letterSpacing="2" fill="#ffffff" opacity="0.7">SERVICE FINANCE</text>
+        <text x="130" y="40" textAnchor="middle" fontFamily="Arial, sans-serif" fontSize="13" fontWeight="700" letterSpacing="1" fill="#ffffff">COMPANY</text>
+       </svg>
+      </div>
+      <p className="text-sm text-[color:var(--text-muted)] leading-relaxed">Competitive fixed rates and flexible terms for home improvement projects of any size.</p>
+     </motion.div>
+
+     {/* Hearth Financial */}
+     <motion.div variants={fadeUp} className="card-service p-7 sm:p-8 flex flex-col items-center gap-4 text-center">
+      <div className="flex items-center justify-center h-14">
+       <Image src="/logo-hearth.svg" alt="Hearth Financial" width={160} height={52} className="h-10 w-auto object-contain" />
+      </div>
+      <p className="text-sm text-[color:var(--text-muted)] leading-relaxed">Check your rate in seconds with no impact to your credit score. Multiple lender options.</p>
+     </motion.div>
+    </motion.div>
+
+    <motion.div
+     initial={{ opacity: 0, y: 16 }}
+     whileInView={{ opacity: 1, y: 0 }}
+     viewport={{ once: true, amount: 0.5 }}
+     transition={{ delay: 0.3 }}
+     className="text-center mt-8 sm:mt-10"
+    >
+     <a
+      href={PHONE_HREF}
+      className="btn-cta px-7 py-3.5 rounded text-base inline-flex items-center gap-2"
+     >
+      <PhoneIcon className="w-4 h-4" />
+      Ask About Financing
+     </a>
+    </motion.div>
+   </div>
+  </section>
+ );
+}
+
 
 /* ─────────────── CONTACT ─────────────── */
 function Contact() {
