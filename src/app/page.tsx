@@ -1208,7 +1208,7 @@ function Testimonials() {
 
     {/* Desktop: 3-up sliding carousel */}
     <div
-     className="carousel-container hidden md:block overflow-hidden h-[400px]"
+     className="carousel-container hidden md:block overflow-hidden h-[430px]"
      onMouseEnter={() => setPaused(true)}
      onMouseLeave={() => setPaused(false)}
     >
@@ -1232,7 +1232,7 @@ function Testimonials() {
 
     {/* Mobile: 1-up carousel */}
     <div
-     className="carousel-container md:hidden overflow-hidden h-[320px]"
+     className="carousel-container md:hidden overflow-hidden h-[400px]"
      onTouchStart={() => setPaused(true)}
      onTouchEnd={() => setPaused(false)}
     >
@@ -1298,7 +1298,9 @@ function ReviewCard({ t }: { t: { quote: string; name: string; city: string; ser
      ))}
     </div>
     <span aria-hidden="true" className="font-display text-5xl text-[color:var(--brand-blue)]/20 leading-none block -mb-3">&ldquo;</span>
-    <p className="text-[color:var(--text-primary)] leading-relaxed text-base sm:text-[17px] italic mb-5 flex-1 line-clamp-5 overflow-hidden">{t.quote}</p>
+    <div className="relative mb-5 flex-1 min-h-0">
+     <p className="text-[color:var(--text-primary)] leading-relaxed text-base sm:text-[17px] italic line-clamp-5">{t.quote}</p>
+    </div>
     <div className="pt-4 border-t border-[var(--border-subtle)] mt-auto">
      <div className="font-display text-base text-[color:var(--text-primary)] uppercase tracking-wide leading-tight">{t.name}</div>
      <div className="text-xs text-[color:var(--text-muted)] mt-0.5">{[t.city, t.service].filter(Boolean).join(" · ")}</div>
