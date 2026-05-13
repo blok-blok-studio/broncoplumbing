@@ -1215,7 +1215,7 @@ function Testimonials() {
 
     {/* Desktop: 3-up sliding carousel */}
     <div
-     className="hidden md:block overflow-x-hidden py-3 -my-3"
+     className="hidden md:block overflow-x-hidden py-3 -my-3 min-h-[360px]"
      onMouseEnter={() => setPaused(true)}
      onMouseLeave={() => setPaused(false)}
     >
@@ -1239,7 +1239,7 @@ function Testimonials() {
 
     {/* Mobile: 1-up carousel */}
     <div
-     className="md:hidden overflow-x-hidden py-3 -my-3"
+     className="md:hidden overflow-x-hidden py-3 -my-3 min-h-[280px]"
      onTouchStart={() => setPaused(true)}
      onTouchEnd={() => setPaused(false)}
     >
