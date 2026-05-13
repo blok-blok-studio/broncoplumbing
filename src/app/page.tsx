@@ -172,6 +172,48 @@ const TESTIMONIALS: {
     service: "Google Review",
     rating: 5,
   },
+  {
+    quote: "I had Bronco Plumbing out for a leak in my shower. Colton came out and was very informative and efficient. He explained very thoroughly what was going on and how to fix it. I highly recommend Bronco Plumbing.",
+    name: "Julie Staley",
+    city: "",
+    service: "Google Review",
+    rating: 5,
+  },
+  {
+    quote: "Very professional and affordable. Highly recommend them!",
+    name: "AlpineStar94",
+    city: "",
+    service: "Google Review",
+    rating: 5,
+  },
+  {
+    quote: "Had a couple problems with my drains at my rental property, came out and fixed em quick. 10/10 would recommend",
+    name: "Chris Williston",
+    city: "",
+    service: "Google Review",
+    rating: 5,
+  },
+  {
+    quote: "Colton came out and did an amazing job",
+    name: "Rylan McKinnie",
+    city: "",
+    service: "Google Review",
+    rating: 5,
+  },
+  {
+    quote: "Great quality work with great service too, couldn't recommend Bronco Plumbing enough",
+    name: "Jimmy Wallen",
+    city: "",
+    service: "Google Review",
+    rating: 5,
+  },
+  {
+    quote: "Full repipe and my system is working amazing. I don't know where I'd be if it weren't for them being able to work so efficiently, as well as great customer service. 10/10 would go with them again!",
+    name: "Samuel Friedrich",
+    city: "",
+    service: "Google Review",
+    rating: 5,
+  },
 ];
 
 const SERVICE_CATEGORIES = [
