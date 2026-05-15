@@ -77,8 +77,9 @@ export async function POST(request: Request) {
     // 1. Origin check — reject cross-site form submissions.
     const origin = request.headers.get("origin");
     const allowedOrigins = [
-      "https://broncoplumbing.com",
-      "https://www.broncoplumbing.com",
+      "https://broncoplumbingdfw.com",
+      "https://www.broncoplumbingdfw.com",
+      "https://broncoplumbing.vercel.app",
       "http://localhost:3000",
     ];
     if (origin && !allowedOrigins.includes(origin)) {

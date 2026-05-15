@@ -25,7 +25,7 @@ export const viewport: Viewport = {
  viewportFit: "cover",
 };
 
-const siteUrl = "https://broncoplumbing.com";
+const siteUrl = "https://broncoplumbingdfw.com";
 
 export const metadata: Metadata = {
  metadataBase: new URL(siteUrl),

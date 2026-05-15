@@ -13,15 +13,10 @@
  * for RFC 8058 one-click unsubscribe (Gmail / Apple Mail).
  */
 
+import { SITE_URL, PHONE_DISPLAY, PHONE_HREF, FB_URL, IG_URL, BUSINESS_NAME, BUSINESS_LOCATION } from "@/config/site";
+
 const BRAND_COLOR = "#1e88e5";
 const BRAND_DARK = "#0a0a0a";
-const SITE_URL = "https://broncoplumbing.com";
-const PHONE_DISPLAY = "(682) 540-5053";
-const PHONE_HREF = "tel:+16825405053";
-const FB_URL = "https://www.facebook.com/profile.php?id=61572233836011";
-const IG_URL = "https://www.instagram.com/bronco_plumbing_dfw";
-const BUSINESS_NAME = "Bronco Plumbing";
-const BUSINESS_LOCATION = "Blue Mound, TX · Serving the DFW Metroplex";
 
 export type EmailContent = { html: string; text: string };
 
@@ -41,13 +36,13 @@ function layoutHtml(content: string, unsubscribeUrl: string) {
  <div style="padding: 24px 32px; background:#f5f7fa; border-top: 1px solid #e6e9ec;">
  <p style="color: #6b7280; font-size: 12px; line-height: 1.6; margin: 0 0 8px;">
  You signed up for plumbing tips at
- <a href="${SITE_URL}" style="color: #6b7280;">broncoplumbing.com</a>.
+ <a href="${SITE_URL}" style="color: #6b7280;">broncoplumbingdfw.com</a>.
  </p>
  <p style="color: #6b7280; font-size: 12px; line-height: 1.6; margin: 0 0 8px;">
  <strong>${BUSINESS_NAME}</strong><br />
  ${BUSINESS_LOCATION}<br />
  <a href="${PHONE_HREF}" style="color: ${BRAND_COLOR};">${PHONE_DISPLAY}</a> ·
- <a href="${SITE_URL}" style="color: #6b7280;">broncoplumbing.com</a> ·
+ <a href="${SITE_URL}" style="color: #6b7280;">broncoplumbingdfw.com</a> ·
  <a href="${FB_URL}" style="color: #6b7280;">Facebook</a> ·
  <a href="${IG_URL}" style="color: #6b7280;">Instagram</a>
  </p>
@@ -432,7 +427,7 @@ export function contactConfirmationEmail(firstName: string): EmailContent {
  <strong>${BUSINESS_NAME}</strong><br />
  ${BUSINESS_LOCATION}<br />
  <a href="${PHONE_HREF}" style="color: ${BRAND_COLOR};">${PHONE_DISPLAY}</a> ·
- <a href="${SITE_URL}" style="color: #6b7280;">broncoplumbing.com</a>
+ <a href="${SITE_URL}" style="color: #6b7280;">broncoplumbingdfw.com</a>
  </p>
  </div>
  </div>

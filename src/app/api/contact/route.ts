@@ -1,6 +1,7 @@
 import { Resend } from "resend";
 import { NextResponse } from "next/server";
 import { contactConfirmationEmail } from "@/lib/emails";
+import { prisma } from "@/lib/prisma";
 
 // ─────────── CONSTANTS ───────────
 const MAX_BODY_BYTES = 8192;
@@ -69,8 +70,9 @@ export async function POST(request: Request) {
     // 1. Origin check
     const origin = request.headers.get("origin");
     const allowedOrigins = [
-      "https://broncoplumbing.com",
-      "https://www.broncoplumbing.com",
+      "https://broncoplumbingdfw.com",
+      "https://www.broncoplumbingdfw.com",
+      "https://broncoplumbing.vercel.app",
       "http://localhost:3000",
     ];
     if (origin && !allowedOrigins.includes(origin)) {
@@ -133,23 +135,27 @@ export async function POST(request: Request) {
     const replyToEmail = process.env.RESEND_REPLY_TO || "Coltrstaley@gmail.com";
     const firstName = name.split(" ")[0];
 
-    // Demo / preview mode: when Resend isn't wired up yet, log the
-    // structured request so it lands in Vercel's runtime logs and
-    // return success to the client. The form UI still shows "Message
-    // sent" and Colton can pull pending submissions from the logs
-    // until RESEND_API_KEY is set in env vars.
+    // Persist to DB regardless of email config so leads are never lost
+    try {
+      await prisma.contact.create({
+        data: {
+          name,
+          email,
+          phone: phone || null,
+          category,
+          address: address || null,
+          timing: timing || null,
+          message,
+          ip,
+        },
+      });
+    } catch (dbErr) {
+      console.error("[CONTACT_DB_ERROR]", dbErr);
+    }
+
     const resend = getResend();
     if (!resend) {
-      console.warn(
-        `[CONTACT_PENDING_DELIVERY] Resend not configured. Captured request:\n` +
-          `  Name: ${name}\n` +
-          `  Email: ${email}\n` +
-          `  Phone: ${phone || "(none)"}\n` +
-          `  Category: ${category}\n` +
-          `  Timing: ${timing || "(none)"}\n` +
-          `  Address: ${address || "(none)"}\n` +
-          `  Message: ${message}`
-      );
+      console.warn(`[CONTACT_EMAIL_SKIP] Resend not configured — submission saved to DB. Name: ${name}, Email: ${email}`);
       return NextResponse.json({ success: true, preview: true });
     }
 
