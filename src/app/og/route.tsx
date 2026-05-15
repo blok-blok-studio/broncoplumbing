@@ -2,7 +2,9 @@ import { ImageResponse } from "next/og";
 
 export const runtime = "edge";
 
-export async function GET() {
+export async function GET(request: Request) {
+  const logoUrl = new URL("/icon-512.png", request.url).toString();
+
   return new ImageResponse(
     (
       <div
@@ -56,8 +58,15 @@ export async function GET() {
           }}
         />
 
-        {/* Top: logo wordmark */}
-        <div style={{ display: "flex", alignItems: "center", gap: "16px", position: "relative" }}>
+        {/* Top: wordmark + logo */}
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            position: "relative",
+          }}
+        >
           <span
             style={{
               fontSize: "28px",
@@ -69,6 +78,14 @@ export async function GET() {
             BRONCO{" "}
             <span style={{ color: "#2196f3" }}>PLUMBING</span>
           </span>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={logoUrl}
+            alt="Bronco Plumbing logo"
+            width={160}
+            height={160}
+            style={{ display: "block" }}
+          />
         </div>
 
         {/* Middle: main headline */}
