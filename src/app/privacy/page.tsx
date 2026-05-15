@@ -11,7 +11,7 @@ const EFFECTIVE_DATE = "May 2025";
 const CONTACT_EMAIL = "Coltrstaley@gmail.com";
 const PHONE_DISPLAY = "(682) 540-5053";
 const PHONE_HREF = "tel:+16825405053";
-const SITE_URL = "https://broncoplumbingdfw.com";
+const SITE_URL = "https://www.broncoplumbingdfw.com";
 
 const sections = [
   {

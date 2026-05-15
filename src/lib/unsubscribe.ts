@@ -12,7 +12,7 @@ import crypto from "node:crypto";
  * stronger isolation, set UNSUBSCRIBE_SECRET explicitly.
  */
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://broncoplumbingdfw.com";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.broncoplumbingdfw.com";
 
 function getSecret(): string {
   const secret =

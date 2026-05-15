@@ -92,7 +92,7 @@ function renderPage(title: string, body: string) {
     <div class="card">
       <h1>${title}</h1>
       ${body}
-      <p><a href="https://broncoplumbingdfw.com">Back to broncoplumbingdfw.com</a></p>
+      <p><a href="https://www.broncoplumbingdfw.com">Back to broncoplumbingdfw.com</a></p>
     </div>
   </body>
 </html>`;
