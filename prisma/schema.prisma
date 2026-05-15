@@ -21,3 +21,16 @@ model Subscriber {
   createdAt    DateTime  @default(now())
   updatedAt    DateTime  @updatedAt
 }
+
+model Contact {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  phone     String?
+  category  String
+  address   String?
+  timing    String?
+  message   String
+  ip        String?
+  createdAt DateTime @default(now())
+}
