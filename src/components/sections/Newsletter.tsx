@@ -51,7 +51,7 @@ export function Newsletter() {
         }}
       />
 
-      <div className="relative max-w-3xl mx-auto text-center">
+      <div className="relative max-w-3xl mx-auto text-center scroll-rise">
         <motion.div
           initial={false}
           whileInView="show"

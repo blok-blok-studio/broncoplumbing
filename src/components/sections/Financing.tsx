@@ -10,7 +10,7 @@ export function Financing() {
   return (
     <section className="relative py-14 sm:py-20 px-4 sm:px-6 bg-[var(--bg-primary)] overflow-hidden">
       <div aria-hidden="true" className="absolute top-0 left-1/2 -translate-x-1/2 w-[120%] h-px bg-gradient-to-r from-transparent via-[color:var(--brand-blue)]/30 to-transparent" />
-      <div className="relative max-w-5xl mx-auto">
+      <div className="relative max-w-5xl mx-auto scroll-rise">
         <motion.div
           initial={false}
           whileInView="show"

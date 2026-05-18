@@ -56,7 +56,7 @@ export function Contact() {
         aria-hidden="true"
         className="absolute bottom-0 left-0 w-1/3 h-full bg-gradient-to-tr from-[color:var(--brand-blue)]/5 to-transparent"
       />
-      <div className="relative max-w-7xl mx-auto grid lg:grid-cols-12 gap-10 lg:gap-12">
+      <div className="relative max-w-7xl mx-auto grid lg:grid-cols-12 gap-10 lg:gap-12 scroll-rise">
         <motion.div
           initial={false}
           whileInView="show"

@@ -41,7 +41,7 @@ export function Why() {
         transition={prefersReducedMotion ? undefined : { duration: 20, repeat: Infinity, ease: "easeInOut" }}
       />
 
-      <div className="relative max-w-7xl mx-auto">
+      <div className="relative max-w-7xl mx-auto scroll-rise">
         <motion.div
           initial={false}
           whileInView="show"

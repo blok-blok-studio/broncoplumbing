@@ -8,7 +8,7 @@ import { GALLERY } from "@/lib/data";
 export function Gallery() {
   return (
     <section className="relative py-14 sm:py-20 px-4 sm:px-6 bg-[var(--bg-primary)] overflow-hidden">
-      <div className="relative max-w-7xl mx-auto">
+      <div className="relative max-w-7xl mx-auto scroll-rise">
         <motion.div
           initial={false}
           whileInView="show"
