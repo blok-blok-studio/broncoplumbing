@@ -82,9 +82,9 @@ export async function GET(request: Request) {
           <img
             src={logoUrl}
             alt="Bronco Plumbing logo"
-            width={160}
-            height={160}
-            style={{ display: "block" }}
+            width={240}
+            height={240}
+            style={{ display: "block", filter: "drop-shadow(0 12px 32px rgba(33,150,243,0.45))" }}
           />
         </div>
 

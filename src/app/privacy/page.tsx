@@ -4,7 +4,15 @@ import { OWNER_EMAIL as CONTACT_EMAIL, PHONE_DISPLAY, PHONE_HREF } from "@/confi
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: "How Bronco Plumbing collects, uses, and protects your personal information.",
+  description: "How Bronco Plumbing collects, uses, and protects your personal information when you submit a quote request, subscribe to the newsletter, or use broncoplumbingdfw.com.",
+  keywords: [
+    "bronco plumbing privacy policy",
+    "bronco plumbing dfw privacy",
+    "plumber data collection",
+    "newsletter subscription privacy",
+    "contact form privacy",
+    "broncoplumbingdfw.com privacy",
+  ],
   robots: { index: false, follow: false },
 };
 

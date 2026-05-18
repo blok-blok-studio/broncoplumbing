@@ -3,6 +3,14 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
  title: "Page not found",
+ description: "The page you're looking for doesn't exist. Need a plumber in DFW? Call Bronco Plumbing at (682) 540-5053 or head back to the homepage.",
+ keywords: [
+ "bronco plumbing",
+ "bronco plumbing dfw",
+ "plumber dfw",
+ "plumber fort worth",
+ "emergency plumber dfw",
+ ],
  robots: { index: false, follow: false },
 };
 
