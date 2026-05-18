@@ -14,7 +14,7 @@ export function Financing() {
         <motion.div
           initial="hidden"
           whileInView="show"
-          viewport={{ once: true, amount: 0.3 }}
+          viewport={{ once: true, amount: 0.15 }}
           variants={staggerContainer}
           className="text-center mb-10 sm:mb-14"
         >
@@ -61,7 +61,7 @@ export function Financing() {
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.5 }}
+          viewport={{ once: true, amount: 0.2 }}
           transition={{ delay: 0.3 }}
           className="text-center mt-8 sm:mt-10"
         >

@@ -443,6 +443,12 @@ select.input-base {
   color: #ffffff;
 }
 
+/* ──────── Header: static blur (animating backdrop-filter causes scroll jank) ──────── */
+.header-blur {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
 /* ──────── Mobile-perf hardening ────────
  * Backdrop-blur is enormously expensive on mobile Safari. Replace with a
  * solid backdrop on small screens. Also pause the heaviest decorative

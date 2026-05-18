@@ -33,7 +33,7 @@ export function ServiceArea() {
           <motion.div
             initial="hidden"
             whileInView="show"
-            viewport={{ once: true, amount: 0.25 }}
+            viewport={{ once: true, amount: 0.15 }}
             variants={staggerContainer}
             className="lg:col-span-5 flex flex-col"
           >

@@ -1,4 +1,3 @@
-import dynamic from "next/dynamic";
 import { ScrollProgress } from "@/components/sections/ScrollProgress";
 import { Header } from "@/components/sections/Header";
 import { Hero } from "@/components/sections/Hero";
@@ -8,16 +7,15 @@ import { Services } from "@/components/sections/Services";
 import { Gallery } from "@/components/sections/Gallery";
 import { Financing } from "@/components/sections/Financing";
 import { Why } from "@/components/sections/Why";
+import { Testimonials } from "@/components/sections/Testimonials";
 import { About } from "@/components/sections/About";
-import { SectionBridge } from "@/components/shared/SectionBridge";
+import { ServiceArea } from "@/components/sections/ServiceArea";
+import { Newsletter } from "@/components/sections/Newsletter";
+import { FAQ } from "@/components/sections/FAQ";
+import { Contact } from "@/components/sections/Contact";
+import { Footer } from "@/components/sections/Footer";
 import { StickyMobileCallBar } from "@/components/sections/StickyMobileCallBar";
-
-const Testimonials = dynamic(() => import("@/components/sections/Testimonials").then((m) => ({ default: m.Testimonials })));
-const ServiceArea = dynamic(() => import("@/components/sections/ServiceArea").then((m) => ({ default: m.ServiceArea })));
-const Newsletter = dynamic(() => import("@/components/sections/Newsletter").then((m) => ({ default: m.Newsletter })));
-const FAQ = dynamic(() => import("@/components/sections/FAQ").then((m) => ({ default: m.FAQ })));
-const Contact = dynamic(() => import("@/components/sections/Contact").then((m) => ({ default: m.Contact })));
-const Footer = dynamic(() => import("@/components/sections/Footer").then((m) => ({ default: m.Footer })));
+import { SectionBridge } from "@/components/shared/SectionBridge";
 
 export default function Home() {
   return (

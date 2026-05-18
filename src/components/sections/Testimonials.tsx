@@ -80,7 +80,7 @@ export function Testimonials() {
         <motion.div
           initial="hidden"
           whileInView="show"
-          viewport={{ once: true, amount: 0.3 }}
+          viewport={{ once: true, amount: 0.15 }}
           variants={staggerContainer}
           className="max-w-3xl mb-10 sm:mb-14"
         >
@@ -121,7 +121,7 @@ export function Testimonials() {
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
         >
-          <AnimatePresence mode="sync" custom={direction}>
+          <AnimatePresence mode="wait" custom={direction}>
             <motion.div
               key={current}
               custom={direction}
@@ -145,7 +145,7 @@ export function Testimonials() {
           onTouchStart={() => setPaused(true)}
           onTouchEnd={() => setPaused(false)}
         >
-          <AnimatePresence mode="sync" custom={direction}>
+          <AnimatePresence mode="wait" custom={direction}>
             <motion.div
               key={current + "-mobile"}
               custom={direction}

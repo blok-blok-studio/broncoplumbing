@@ -11,7 +11,7 @@ export function FAQ() {
         <motion.div
           initial="hidden"
           whileInView="show"
-          viewport={{ once: true, amount: 0.3 }}
+          viewport={{ once: true, amount: 0.15 }}
           variants={staggerContainer}
           className="mb-10 sm:mb-12"
         >

@@ -29,18 +29,12 @@ const NAV_LINKS = [
 export function Header() {
   const { scrollY } = useScroll();
   const bgOpacity = useTransform(scrollY, [0, 80], [0.7, 0.95]);
-  const blur = useTransform(scrollY, [0, 80], [4, 16]);
-  const backdropFilter = useTransform(blur, (v) => `blur(${v}px)`);
   const backgroundColor = useTransform(bgOpacity, (v) => `rgba(10, 10, 10, ${v})`);
   const scrollTo = useSmoothScroll();
 
   return (
     <motion.header
-      style={{
-        backgroundColor,
-        backdropFilter,
-        WebkitBackdropFilter: backdropFilter,
-      }}
+      style={{ backgroundColor }}
       className="header-blur fixed top-0 left-0 right-0 z-50 border-b border-white/5"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-3">
