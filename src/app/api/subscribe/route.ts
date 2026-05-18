@@ -1,8 +1,5 @@
-import { Resend } from "resend";
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { welcomeEmail } from "@/lib/emails";
-import { buildUnsubscribeUrl } from "@/lib/unsubscribe";
 
 // ─────────── CONSTANTS ───────────
 // Hard caps to prevent DoS / DB bloat. Tune if needed.
@@ -60,12 +57,6 @@ function getClientIp(request: Request): string {
   const forwarded = request.headers.get("x-forwarded-for");
   if (forwarded) return forwarded.split(",")[0].trim();
   return request.headers.get("x-real-ip") || "unknown";
-}
-
-function getResend() {
-  const key = process.env.RESEND_API_KEY;
-  if (!key) return null;
-  return new Resend(key);
 }
 
 // ─────────── HANDLER ───────────
@@ -146,48 +137,6 @@ export async function POST(request: Request) {
     if (!subscriber) {
       console.warn(`[SUBSCRIBE_PENDING_PERSIST] DB not available. Captured signup: ${name} <${email}>`);
       return NextResponse.json({ success: true, preview: true });
-    }
-
-    // 7. Welcome email (sequence step 0 → 1)
-    const resend = getResend();
-    if (resend && subscriber.sequenceStep === 0) {
-      const fromEmail = process.env.RESEND_FROM_EMAIL || "onboarding@resend.dev";
-      const replyToEmail = process.env.RESEND_REPLY_TO || "Coltrstaley@gmail.com";
-      const firstName = name.split(" ")[0];
-
-      const unsubscribeUrl = buildUnsubscribeUrl(email);
-      const { html, text } = welcomeEmail(firstName, unsubscribeUrl);
-
-      await resend.emails.send({
-        from: `Bronco Plumbing <${fromEmail}>`,
-        replyTo: replyToEmail,
-        to: email,
-        subject: "Welcome to the Bronco list — first tip inside",
-        html,
-        text,
-        // RFC 8058 one-click unsubscribe — required by Gmail bulk sender
-        // guidelines (Feb 2024) to avoid being flagged as spam.
-        headers: {
-          "List-Unsubscribe": `<${unsubscribeUrl}>, <mailto:${replyToEmail}?subject=unsubscribe>`,
-          "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
-        },
-      });
-
-      const audienceId = process.env.RESEND_AUDIENCE_ID;
-      if (audienceId) {
-        await resend.contacts.create({
-          audienceId,
-          email,
-          firstName,
-          lastName: name.split(" ").slice(1).join(" ") || undefined,
-          unsubscribed: false,
-        });
-      }
-
-      await prisma.subscriber.update({
-        where: { id: subscriber.id },
-        data: { sequenceStep: 1, lastEmailAt: new Date() },
-      });
     }
 
     return NextResponse.json({ success: true });
