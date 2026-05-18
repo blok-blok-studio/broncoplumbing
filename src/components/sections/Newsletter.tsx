@@ -51,9 +51,9 @@ export function Newsletter() {
         }}
       />
 
-      <div className="relative max-w-3xl mx-auto text-center scroll-rise">
+      <div className="relative max-w-3xl mx-auto text-center">
         <motion.div
-          initial={false}
+          initial="hidden"
           whileInView="show"
           viewport={{ once: true, amount: 0.2 }}
           variants={staggerContainer}

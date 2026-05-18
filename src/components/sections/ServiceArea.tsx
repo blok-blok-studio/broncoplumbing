@@ -28,10 +28,10 @@ export function ServiceArea() {
       <div aria-hidden="true" className="desktop-only-blob absolute -top-40 -right-40 w-[500px] h-[500px] rounded-full bg-[color:var(--brand-blue-deep)] opacity-20 blur-3xl pointer-events-none" />
       <div aria-hidden="true" className="desktop-only-blob absolute bottom-0 left-1/4 w-[400px] h-[400px] rounded-full bg-[color:var(--brand-blue)] opacity-10 blur-3xl pointer-events-none" />
 
-      <div className="relative max-w-7xl mx-auto scroll-rise">
+      <div className="relative max-w-7xl mx-auto">
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           <motion.div
-            initial={false}
+            initial="hidden"
             whileInView="show"
             viewport={{ once: true, amount: 0.15 }}
             variants={staggerContainer}

@@ -41,9 +41,9 @@ export function Why() {
         transition={prefersReducedMotion ? undefined : { duration: 20, repeat: Infinity, ease: "easeInOut" }}
       />
 
-      <div className="relative max-w-7xl mx-auto scroll-rise">
+      <div className="relative max-w-7xl mx-auto">
         <motion.div
-          initial={false}
+          initial="hidden"
           whileInView="show"
           viewport={{ once: true, amount: 0.15 }}
           variants={staggerContainer}
@@ -68,7 +68,7 @@ export function Why() {
         </motion.div>
 
         <motion.div
-          initial={false}
+          initial="hidden"
           whileInView="show"
           viewport={{ once: true, amount: 0.15 }}
           variants={staggerContainer}

@@ -8,9 +8,9 @@ import { GALLERY } from "@/lib/data";
 export function Gallery() {
   return (
     <section className="relative py-14 sm:py-20 px-4 sm:px-6 bg-[var(--bg-primary)] overflow-hidden">
-      <div className="relative max-w-7xl mx-auto scroll-rise">
+      <div className="relative max-w-7xl mx-auto">
         <motion.div
-          initial={false}
+          initial="hidden"
           whileInView="show"
           viewport={{ once: true, amount: 0.2 }}
           variants={staggerContainer}
@@ -36,7 +36,7 @@ export function Gallery() {
         </motion.div>
 
         <motion.div
-          initial={false}
+          initial="hidden"
           whileInView="show"
           viewport={{ once: true, amount: 0.1 }}
           variants={staggerContainer}

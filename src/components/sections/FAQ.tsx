@@ -7,9 +7,9 @@ import { FAQS } from "@/lib/data";
 export function FAQ() {
   return (
     <section id="faq" className="py-14 sm:py-20 md:py-28 px-4 sm:px-6 bg-[var(--bg-primary)] pb-20 md:pb-28">
-      <div className="max-w-4xl mx-auto scroll-rise">
+      <div className="max-w-4xl mx-auto">
         <motion.div
-          initial={false}
+          initial="hidden"
           whileInView="show"
           viewport={{ once: true, amount: 0.15 }}
           variants={staggerContainer}
@@ -38,7 +38,7 @@ export function FAQ() {
         </motion.div>
 
         <motion.div
-          initial={false}
+          initial="hidden"
           whileInView="show"
           viewport={{ once: true, amount: 0.1 }}
           variants={staggerContainer}

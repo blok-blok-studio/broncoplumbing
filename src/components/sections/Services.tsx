@@ -16,9 +16,9 @@ export function Services() {
         aria-hidden="true"
         className="absolute top-0 left-1/2 -translate-x-1/2 w-[120%] h-px bg-gradient-to-r from-transparent via-[color:var(--brand-blue)]/30 to-transparent"
       />
-      <div className="relative max-w-7xl mx-auto scroll-rise">
+      <div className="relative max-w-7xl mx-auto">
         <motion.div
-          initial={false}
+          initial="hidden"
           whileInView="show"
           viewport={{ once: true, amount: 0.15 }}
           variants={staggerContainer}
@@ -48,7 +48,7 @@ export function Services() {
         </motion.div>
 
         <motion.div
-          initial={false}
+          initial="hidden"
           whileInView="show"
           viewport={{ once: true, amount: 0.05 }}
           variants={staggerContainer}
