@@ -6,10 +6,9 @@ import { buildUnsubscribeUrl } from "@/lib/unsubscribe";
 
 // ─────────── CONSTANTS ───────────
 // Hard caps to prevent DoS / DB bloat. Tune if needed.
-const MAX_BODY_BYTES = 4096; // 4 KB is plenty for name+email+goal
+const MAX_BODY_BYTES = 4096; // 4 KB is plenty for name+email
 const MAX_NAME_LENGTH = 100;
 const MAX_EMAIL_LENGTH = 254; // RFC 5321
-const MAX_FIELD_LENGTH = 200;
 
 // Rate limiting: 5 submissions per IP per 10 minutes.
 // In-memory store (resets on cold start). For multi-region scale, swap for
@@ -51,8 +50,6 @@ function sanitizeString(input: unknown, maxLength: number): string {
   return input
     .trim()
     .slice(0, maxLength)
-    // Strip control characters and null bytes
-    // eslint-disable-next-line no-control-regex
     .replace(/[\x00-\x1F\x7F]/g, "")
     // Neutralize any HTML-like syntax stored in DB (defense-in-depth; React
     // escapes on render, but the DB and outbound emails get extra safety).
@@ -82,7 +79,7 @@ export async function POST(request: Request) {
       "https://broncoplumbing.vercel.app",
       "http://localhost:3000",
     ];
-    if (origin && !allowedOrigins.includes(origin)) {
+    if (!origin || !allowedOrigins.includes(origin)) {
       return NextResponse.json({ error: "Forbidden" }, { status: 403 });
     }
 
@@ -122,9 +119,6 @@ export async function POST(request: Request) {
     // 5. Sanitize & validate each field
     const name = sanitizeString(raw.name, MAX_NAME_LENGTH);
     const email = sanitizeString(raw.email, MAX_EMAIL_LENGTH).toLowerCase();
-    const goal = sanitizeString(raw.goal, MAX_FIELD_LENGTH);
-    const preference = sanitizeString(raw.preference, MAX_FIELD_LENGTH);
-    const timeline = sanitizeString(raw.timeline, MAX_FIELD_LENGTH);
 
     if (!name || name.length < 2) {
       return NextResponse.json({ error: "Name is required" }, { status: 400 });
@@ -141,15 +135,8 @@ export async function POST(request: Request) {
       try {
         subscriber = await prisma.subscriber.upsert({
           where: { email },
-          update: { name, goal, preference, timeline },
-          create: {
-            email,
-            name,
-            goal,
-            preference,
-            timeline,
-            sequenceStep: 0,
-          },
+          update: { name },
+          create: { email, name, sequenceStep: 0 },
         });
       } catch (dbError) {
         console.warn("[SUBSCRIBE_DB_FAIL] Falling back to log-only mode:", dbError);
@@ -157,11 +144,7 @@ export async function POST(request: Request) {
     }
 
     if (!subscriber) {
-      console.warn(
-        `[SUBSCRIBE_PENDING_PERSIST] DB not available. Captured signup:\n` +
-          `  Name: ${name}\n  Email: ${email}\n  Goal: ${goal || "(none)"}\n` +
-          `  Preference: ${preference || "(none)"}\n  Timeline: ${timeline || "(none)"}`
-      );
+      console.warn(`[SUBSCRIBE_PENDING_PERSIST] DB not available. Captured signup: ${name} <${email}>`);
       return NextResponse.json({ success: true, preview: true });
     }
 
@@ -173,7 +156,7 @@ export async function POST(request: Request) {
       const firstName = name.split(" ")[0];
 
       const unsubscribeUrl = buildUnsubscribeUrl(email);
-      const { html, text } = welcomeEmail(firstName, unsubscribeUrl, timeline);
+      const { html, text } = welcomeEmail(firstName, unsubscribeUrl);
 
       await resend.emails.send({
         from: `Bronco Plumbing <${fromEmail}>`,

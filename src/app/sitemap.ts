@@ -10,7 +10,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified,
       changeFrequency: "weekly",
       priority: 1,
-      images: [`${baseUrl}/logo.webp`, `${baseUrl}/og`],
+      images: [
+        `${baseUrl}/logo.webp`,
+        `${baseUrl}/og`,
+        `${baseUrl}/colton-and-wife.webp`,
+        `${baseUrl}/work-water-heater-diagnostic.webp`,
+        `${baseUrl}/work-water-heater-install.webp`,
+        `${baseUrl}/work-sewer-camera.webp`,
+        `${baseUrl}/work-slab-leak.webp`,
+      ],
     },
     {
       url: `${baseUrl}/privacy`,

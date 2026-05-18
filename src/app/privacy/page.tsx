@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { OWNER_EMAIL as CONTACT_EMAIL, PHONE_DISPLAY, PHONE_HREF } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -8,10 +9,6 @@ export const metadata: Metadata = {
 };
 
 const EFFECTIVE_DATE = "May 2025";
-const CONTACT_EMAIL = "Coltrstaley@gmail.com";
-const PHONE_DISPLAY = "(682) 540-5053";
-const PHONE_HREF = "tel:+16825405053";
-const SITE_URL = "https://www.broncoplumbingdfw.com";
 
 const sections = [
   {

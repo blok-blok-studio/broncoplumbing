@@ -48,7 +48,6 @@ function sanitizeString(input: unknown, maxLength: number): string {
   return input
     .trim()
     .slice(0, maxLength)
-    // eslint-disable-next-line no-control-regex
     .replace(/[\x00-\x1F\x7F]/g, "")
     .replace(/[<>]/g, "");
 }
@@ -75,7 +74,7 @@ export async function POST(request: Request) {
       "https://broncoplumbing.vercel.app",
       "http://localhost:3000",
     ];
-    if (origin && !allowedOrigins.includes(origin)) {
+    if (!origin || !allowedOrigins.includes(origin)) {
       return NextResponse.json({ error: "Forbidden" }, { status: 403 });
     }
 

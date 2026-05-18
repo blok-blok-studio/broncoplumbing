@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Oswald, Lato } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import { SERVICE_AREA } from "@/lib/data";
 import "./globals.css";
 
 const oswald = Oswald({
@@ -62,15 +63,7 @@ export const metadata: Metadata = {
   "emergency plumber dfw",
   "emergency plumber fort worth",
   "burst pipe repair dfw",
-  "plumber haslet tx",
-  "plumber saginaw tx",
-  "plumber keller tx",
-  "plumber watauga tx",
-  "plumber north richland hills tx",
-  "plumber roanoke tx",
-  "plumber southlake tx",
-  "plumber grapevine tx",
-  "plumber arlington tx",
+  ...SERVICE_AREA.map((city) => `plumber ${city.toLowerCase()} tx`),
   "bronco plumbing",
   "bronco plumbing dfw",
   "colton staley plumber",
@@ -132,11 +125,30 @@ export const metadata: Metadata = {
  category: "home services",
 };
 
-const jsonLd = {
- "@context": "https://schema.org",
- "@graph": [
+async function fetchGoogleRating(): Promise<{ rating: number; count: number } | null> {
+ const apiKey = process.env.GOOGLE_PLACES_API_KEY;
+ const placeId = process.env.GOOGLE_PLACE_ID;
+ if (!apiKey || !placeId) return null;
+ try {
+ const res = await fetch(
+ `https://places.googleapis.com/v1/places/${placeId}?fields=rating,userRatingCount&languageCode=en`,
  {
- "@type": "Plumber",
+ headers: { "X-Goog-Api-Key": apiKey, "X-Goog-FieldMask": "rating,userRatingCount" },
+ next: { revalidate: 3600 },
+ },
+ );
+ if (!res.ok) return null;
+ const data = await res.json();
+ if (typeof data.rating !== "number" || typeof data.userRatingCount !== "number") return null;
+ return { rating: data.rating, count: data.userRatingCount };
+ } catch {
+ return null;
+ }
+}
+
+function buildJsonLd(rating: { rating: number; count: number } | null) {
+ const business: Record<string, unknown> = {
+ "@type": ["LocalBusiness", "Plumber"],
  "@id": `${siteUrl}/#business`,
  name: "Bronco Plumbing",
  alternateName: "Bronco Plumbing DFW",
@@ -154,14 +166,7 @@ const jsonLd = {
  addressCountry: "US",
  },
  areaServed: [
- { "@type": "City", name: "Blue Mound" },
- { "@type": "City", name: "Fort Worth" },
- { "@type": "City", name: "Dallas" },
- { "@type": "City", name: "Arlington" },
- { "@type": "City", name: "Saginaw" },
- { "@type": "City", name: "Haslet" },
- { "@type": "City", name: "Keller" },
- { "@type": "City", name: "Watauga" },
+ ...SERVICE_AREA.map((name) => ({ "@type": "City", name })),
  { "@type": "AdministrativeArea", name: "Dallas-Fort Worth Metroplex" },
  ],
  serviceType: [
@@ -188,7 +193,20 @@ const jsonLd = {
  "https://www.facebook.com/profile.php?id=61572233836011",
  "https://www.instagram.com/bronco_plumbing_dfw",
  ],
- },
+ };
+ if (rating && rating.count > 0) {
+ business.aggregateRating = {
+ "@type": "AggregateRating",
+ ratingValue: rating.rating.toFixed(1),
+ reviewCount: rating.count,
+ bestRating: "5",
+ worstRating: "1",
+ };
+ }
+ return {
+ "@context": "https://schema.org",
+ "@graph": [
+ business,
  {
  "@type": "Person",
  "@id": `${siteUrl}/#owner`,
@@ -267,11 +285,14 @@ const jsonLd = {
  ],
  },
  ],
-};
+ };
+}
 
-export default function RootLayout({
+export default async function RootLayout({
  children,
 }: Readonly<{ children: React.ReactNode }>) {
+ const rating = await fetchGoogleRating();
+ const jsonLd = buildJsonLd(rating);
  return (
  <html lang="en">
  <head>
@@ -281,6 +302,7 @@ export default function RootLayout({
  />
  <meta name="geo.region" content="US-TX" />
  <meta name="geo.placename" content="Blue Mound, Texas" />
+ <meta name="format-detection" content="telephone=no" />
  </head>
  <body className={`${oswald.variable} ${lato.variable} antialiased`}>
  <a

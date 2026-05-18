@@ -29,7 +29,7 @@ export async function GET() {
     const data = await res.json();
 
     const reviews = (data.reviews ?? [])
-      .filter((r: GoogleReview) => r.rating >= 4)
+      .filter((r: GoogleReview) => r.rating === 5)
       .map((r: GoogleReview) => ({
         quote: r.text?.text ?? "",
         name: r.authorAttribution?.displayName ?? "Google Reviewer",

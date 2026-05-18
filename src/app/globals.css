@@ -64,13 +64,13 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 128px;
+  scroll-padding-top: 96px;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   background: var(--brand-black);
 }
 
-section[id] { scroll-margin-top: 128px; }
+section[id] { scroll-margin-top: 96px; }
 
 body {
   background: var(--bg-primary);

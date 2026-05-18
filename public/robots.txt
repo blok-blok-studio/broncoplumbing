@@ -114,4 +114,4 @@ User-agent: ImagesiftBot
 Allow: /
 
 # ─── Sitemaps ─────────────────────────────────────────────
-Sitemap: https://broncoplumbing.com/sitemap.xml
+Sitemap: https://www.broncoplumbingdfw.com/sitemap.xml

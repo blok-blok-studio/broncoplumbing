@@ -86,13 +86,7 @@ function buttonHtml(text: string, href: string) {
 }
 
 /* ── Email 1: Welcome ── */
-export function welcomeEmail(
- firstName: string,
- unsubscribeUrl: string,
- // Kept for API compatibility with the existing subscribe route handler.
- // eslint-disable-next-line @typescript-eslint/no-unused-vars
- _timeline?: string
-): EmailContent {
+export function welcomeEmail(firstName: string, unsubscribeUrl: string): EmailContent {
  const html = layoutHtml(
  `
  <h1 style="font-size: 24px; color:${BRAND_DARK}; margin: 0 0 16px;">Hey ${firstName}, welcome aboard.</h1>
