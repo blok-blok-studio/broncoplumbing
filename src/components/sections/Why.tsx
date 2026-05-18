@@ -43,7 +43,7 @@ export function Why() {
 
       <div className="relative max-w-7xl mx-auto">
         <motion.div
-          initial="hidden"
+          initial={false}
           whileInView="show"
           viewport={{ once: true, amount: 0.15 }}
           variants={staggerContainer}
@@ -68,7 +68,7 @@ export function Why() {
         </motion.div>
 
         <motion.div
-          initial="hidden"
+          initial={false}
           whileInView="show"
           viewport={{ once: true, amount: 0.15 }}
           variants={staggerContainer}

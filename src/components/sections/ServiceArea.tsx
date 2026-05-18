@@ -31,7 +31,7 @@ export function ServiceArea() {
       <div className="relative max-w-7xl mx-auto">
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           <motion.div
-            initial="hidden"
+            initial={false}
             whileInView="show"
             viewport={{ once: true, amount: 0.15 }}
             variants={staggerContainer}
@@ -90,13 +90,7 @@ export function ServiceArea() {
             </motion.a>
           </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0, x: 40 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-7 relative"
-          >
+          <div className="lg:col-span-7 relative">
             <div aria-hidden="true" className="absolute -inset-3 rounded-2xl bg-[color:var(--brand-blue)]/15 blur-2xl" />
             <div className="mb-3">
               <span className="px-3 py-1.5 rounded-full bg-white/5 border border-[color:var(--brand-blue)]/30 text-[11px] font-bold uppercase tracking-[0.2em] text-[color:var(--brand-blue-bright)] whitespace-nowrap">
@@ -133,7 +127,7 @@ export function ServiceArea() {
             <p className="mt-3 text-center text-xs text-white/30 tracking-wider uppercase">
               Blue Mound, TX · Serving the entire DFW Metroplex
             </p>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

@@ -17,7 +17,7 @@ export function About() {
       />
       <div className="relative max-w-7xl mx-auto grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
         <motion.div
-          initial="hidden"
+          initial={false}
           whileInView="show"
           viewport={{ once: true, amount: 0.15 }}
           variants={staggerContainer}
@@ -93,7 +93,7 @@ export function About() {
         </motion.div>
 
         <motion.div
-          initial="hidden"
+          initial={false}
           whileInView="show"
           viewport={{ once: true, amount: 0.2 }}
           variants={staggerContainer}

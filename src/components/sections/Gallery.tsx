@@ -10,7 +10,7 @@ export function Gallery() {
     <section className="relative py-14 sm:py-20 px-4 sm:px-6 bg-[var(--bg-primary)] overflow-hidden">
       <div className="relative max-w-7xl mx-auto">
         <motion.div
-          initial="hidden"
+          initial={false}
           whileInView="show"
           viewport={{ once: true, amount: 0.2 }}
           variants={staggerContainer}
@@ -36,7 +36,7 @@ export function Gallery() {
         </motion.div>
 
         <motion.div
-          initial="hidden"
+          initial={false}
           whileInView="show"
           viewport={{ once: true, amount: 0.1 }}
           variants={staggerContainer}

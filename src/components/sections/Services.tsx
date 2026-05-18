@@ -18,7 +18,7 @@ export function Services() {
       />
       <div className="relative max-w-7xl mx-auto">
         <motion.div
-          initial="hidden"
+          initial={false}
           whileInView="show"
           viewport={{ once: true, amount: 0.15 }}
           variants={staggerContainer}
@@ -48,7 +48,7 @@ export function Services() {
         </motion.div>
 
         <motion.div
-          initial="hidden"
+          initial={false}
           whileInView="show"
           viewport={{ once: true, amount: 0.05 }}
           variants={staggerContainer}
@@ -84,11 +84,7 @@ export function Services() {
           ))}
         </motion.div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+        <div
           className="mt-10 sm:mt-12 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 p-5 sm:p-6 rounded bg-gradient-to-br from-[var(--bg-elevated)] to-white border border-[var(--border-subtle)]"
         >
           <p className="text-[color:var(--text-primary)] font-bold text-sm sm:text-base">
@@ -103,7 +99,7 @@ export function Services() {
             <PhoneIcon className="w-4 h-4" />
             Call {PHONE_DISPLAY}
           </motion.a>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

@@ -12,7 +12,7 @@ export function Financing() {
       <div aria-hidden="true" className="absolute top-0 left-1/2 -translate-x-1/2 w-[120%] h-px bg-gradient-to-r from-transparent via-[color:var(--brand-blue)]/30 to-transparent" />
       <div className="relative max-w-5xl mx-auto">
         <motion.div
-          initial="hidden"
+          initial={false}
           whileInView="show"
           viewport={{ once: true, amount: 0.15 }}
           variants={staggerContainer}
@@ -33,7 +33,7 @@ export function Financing() {
         </motion.div>
 
         <motion.div
-          initial="hidden"
+          initial={false}
           whileInView="show"
           viewport={{ once: true, amount: 0.2 }}
           variants={staggerContainer}
@@ -58,18 +58,12 @@ export function Financing() {
           </motion.div>
         </motion.div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ delay: 0.3 }}
-          className="text-center mt-8 sm:mt-10"
-        >
+        <div className="text-center mt-8 sm:mt-10">
           <a href={PHONE_HREF} className="btn-cta px-7 py-3.5 rounded text-base inline-flex items-center gap-2">
             <PhoneIcon className="w-4 h-4" />
             Ask About Financing
           </a>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

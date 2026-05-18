@@ -58,7 +58,7 @@ export function Contact() {
       />
       <div className="relative max-w-7xl mx-auto grid lg:grid-cols-12 gap-10 lg:gap-12">
         <motion.div
-          initial="hidden"
+          initial={false}
           whileInView="show"
           viewport={{ once: true, amount: 0.15 }}
           variants={staggerContainer}
@@ -127,13 +127,7 @@ export function Contact() {
           </motion.ul>
         </motion.div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 28 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="lg:col-span-7"
-        >
+        <div className="lg:col-span-7">
           <AnimatePresence mode="wait">
             {status === "success" ? (
               <motion.div
@@ -283,7 +277,7 @@ export function Contact() {
               </motion.form>
             )}
           </AnimatePresence>
-        </motion.div>
+        </div>
       </div>
     </section>
   );
