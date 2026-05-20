@@ -296,6 +296,13 @@ export default async function RootLayout({
  return (
  <html lang="en">
  <head>
+ {/* Google tag (gtag.js) */}
+ <script async src="https://www.googletagmanager.com/gtag/js?id=G-SSKP6X0DSV" />
+ <script
+  dangerouslySetInnerHTML={{
+  __html: `window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());gtag('config', 'G-SSKP6X0DSV');`,
+  }}
+ />
  <link rel="preconnect" href="https://maps.googleapis.com" />
  <link rel="preconnect" href="https://maps.gstatic.com" crossOrigin="anonymous" />
  <script
