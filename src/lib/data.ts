@@ -36,10 +36,10 @@ export const SERVICES = [
     items: ["Water softeners", "Whole-home filters", "RO drinking systems", "Maintenance plans"],
   },
   {
-    title: "Re-Pipes & New Construction",
+    title: "Re-Pipes",
     blurb:
-      "Old galvanized lines, polybutylene replacements, full new-construction rough-ins. Code-compliant work that lasts decades.",
-    items: ["Whole-home re-pipes", "Polybutylene swap", "New construction", "Pressure regulators"],
+      "Old galvanized lines, polybutylene replacements, full whole-home re-pipes. Code-compliant work backed by up to a 15-year warranty.",
+    items: ["Whole-home re-pipes", "Polybutylene swap", "Sewer re-lines", "Pressure regulators"],
   },
   {
     title: "Emergency Service",
@@ -91,7 +91,7 @@ export const MARQUEE_TAGS = [
   "Texas Tough",
   "DFW Wide",
   "24/7 Emergency",
-  "1-Year Workmanship Guarantee",
+  "Up to 15-Year Warranty",
 ];
 
 export const TESTIMONIALS: {
@@ -182,7 +182,7 @@ export const SERVICE_CATEGORIES = [
   "Slab leak",
   "Gas line",
   "Water softener or filtration",
-  "Re-pipe or new construction",
+  "Re-pipe",
   "Emergency / no water / burst pipe",
   "Not sure, just need some advice",
   "Other (specify below)",
