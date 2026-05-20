@@ -49,7 +49,7 @@ const securityHeaders = [
       "font-src 'self' https://fonts.gstatic.com data:",
       "img-src 'self' data: blob: https:",
       "media-src 'self' https:",
-      "connect-src 'self' https://vitals.vercel-insights.com https://va.vercel-scripts.com",
+      "connect-src 'self' https://vitals.vercel-insights.com https://va.vercel-scripts.com https://maps.googleapis.com https://maps.gstatic.com",
       "frame-src 'self' https://calendar.google.com https://www.google.com https://maps.google.com https://buy.stripe.com https://js.stripe.com",
       "frame-ancestors 'self' https://blokblokstudio.com https://www.blokblokstudio.com https://*.vercel.app",
       "form-action 'self' https://buy.stripe.com",
@@ -83,8 +83,8 @@ const nextConfig: NextConfig = {
   // Image optimization — only allow our own assets + known-good CDNs
   images: {
     remotePatterns: [],
-    // Modern formats for smaller payloads and faster LCP (SEO)
     formats: ["image/avif", "image/webp"],
+    imageSizes: [16, 32, 48, 64, 96, 128, 256, 384, 512],
   },
 };
 

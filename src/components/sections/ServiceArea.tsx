@@ -1,13 +1,35 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { fadeUp, staggerContainer } from "@/lib/animations";
 import { SERVICE_AREA } from "@/lib/data";
 import { PHONE_DISPLAY, PHONE_HREF } from "@/config/site";
 import { PhoneIcon } from "@/components/icons";
 
+const MAP_SRC =
+  "https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d435000!2d-97.064!3d32.82!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sus!4v1";
+
 export function ServiceArea() {
   const prefersReducedMotion = useReducedMotion();
+  const mapRef = useRef<HTMLDivElement>(null);
+  const [mapSrc, setMapSrc] = useState<string | undefined>(undefined);
+
+  useEffect(() => {
+    const el = mapRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setMapSrc(MAP_SRC);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "300px" }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
   const stats = [
     { value: `${SERVICE_AREA.length}+`, label: "Cities Served" },
     { value: "DFW", label: "Metroplex-Wide" },
@@ -98,18 +120,19 @@ export function ServiceArea() {
               </span>
             </div>
 
-            <div className="relative rounded-2xl overflow-hidden border border-white/10 shadow-[0_0_0_1px_rgba(33,150,243,0.2),0_32px_64px_rgba(0,0,0,0.6)]" style={{ height: "clamp(260px, 55vw, 480px)" }}>
-              <iframe
-                src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d435000!2d-97.064!3d32.82!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sus!4v1"
-                width="100%"
-                height="100%"
-                style={{ border: 0, filter: "invert(92%) hue-rotate(180deg) saturate(0.9) brightness(0.85)", pointerEvents: "none" }}
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                title="Map of Bronco Plumbing DFW service area"
-                aria-hidden="true"
-                tabIndex={-1}
-              />
+            <div ref={mapRef} className="relative rounded-2xl overflow-hidden border border-white/10 shadow-[0_0_0_1px_rgba(33,150,243,0.2),0_32px_64px_rgba(0,0,0,0.6)]" style={{ height: "clamp(260px, 55vw, 480px)" }}>
+              {mapSrc && (
+                <iframe
+                  src={mapSrc}
+                  width="100%"
+                  height="100%"
+                  style={{ border: 0, filter: "invert(92%) hue-rotate(180deg) saturate(0.9) brightness(0.85)", pointerEvents: "none" }}
+                  referrerPolicy="no-referrer-when-downgrade"
+                  title="Map of Bronco Plumbing DFW service area"
+                  aria-hidden="true"
+                  tabIndex={-1}
+                />
+              )}
               <div aria-hidden="true" className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[color:var(--brand-black)] to-transparent pointer-events-none z-10" />
               <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[color:var(--brand-black)] to-transparent pointer-events-none z-10" />
               <div aria-hidden="true" className="absolute inset-y-0 left-0 w-14 bg-gradient-to-r from-[color:var(--brand-black)] to-transparent pointer-events-none z-10" />

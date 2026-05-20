@@ -153,8 +153,8 @@ export function Hero() {
 
         <motion.div style={{ y: yLogo }} className="lg:col-span-5 relative order-1 lg:order-2">
           <motion.div
-            initial={{ opacity: 0, y: 30, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
+            initial={{ y: 30, scale: 0.96 }}
+            animate={{ y: 0, scale: 1 }}
             transition={{ duration: 1, ease: [0.22, 1, 0.36, 1], delay: 0.25 }}
             className="relative max-w-[280px] sm:max-w-sm md:max-w-md mx-auto"
           >
@@ -171,6 +171,7 @@ export function Hero() {
                 width={208}
                 height={208}
                 className="object-contain w-full h-full"
+                sizes="(max-width: 640px) 128px, (max-width: 768px) 176px, 208px"
                 priority
               />
             </div>
@@ -182,7 +183,7 @@ export function Hero() {
                 width={1200}
                 height={1600}
                 className="w-full h-auto object-cover"
-                sizes="(max-width: 1024px) 80vw, 40vw"
+                sizes="(max-width: 640px) 280px, (max-width: 768px) 384px, 448px"
                 priority
               />
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black via-black/70 to-transparent p-4 sm:p-6">

@@ -54,7 +54,7 @@ export function Gallery() {
                 src={item.src}
                 alt={item.alt}
                 fill
-                sizes="(max-width: 768px) 50vw, 25vw"
+                sizes="(max-width: 640px) calc(50vw - 20px), (max-width: 768px) calc(50vw - 24px), calc(25vw - 20px)"
                 className="object-cover transition-transform duration-500 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300" />
