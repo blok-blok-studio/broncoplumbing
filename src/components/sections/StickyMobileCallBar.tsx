@@ -8,7 +8,7 @@ export function StickyMobileCallBar() {
         <a
           href={PHONE_HREF}
           className="flex-1 flex items-center justify-center gap-2 py-3.5 px-3 text-white font-display uppercase tracking-wider text-[13px] cursor-pointer active:opacity-80 transition-opacity"
-          aria-label={`Call Bronco Plumbing at ${PHONE_DISPLAY}`}
+          aria-label={`Call ${PHONE_DISPLAY}`}
         >
           <PhoneIcon className="w-4 h-4 shrink-0" />
           <span className="truncate">Call {PHONE_DISPLAY}</span>

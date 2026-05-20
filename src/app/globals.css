@@ -155,7 +155,7 @@ h1.font-display, h2.font-display {
 }
 
 .btn-cta {
-  background: var(--brand-blue);
+  background: var(--brand-blue-deep);
   color: var(--text-on-blue);
   font-family: var(--font-display), Impact, sans-serif;
   font-weight: 600;
@@ -169,7 +169,7 @@ h1.font-display, h2.font-display {
 
 @media (hover: hover) {
   .btn-cta:hover {
-    background: var(--brand-blue-bright);
+    background: var(--brand-blue);
     transform: translateY(-1px);
     box-shadow: 0 12px 32px rgba(33, 150, 243, 0.45);
   }

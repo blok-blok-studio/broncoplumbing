@@ -84,8 +84,8 @@ export function Testimonials() {
           variants={staggerContainer}
           className="max-w-3xl mb-10 sm:mb-14"
         >
-          <motion.p variants={fadeUp} className="text-[11px] sm:text-xs font-bold tracking-[0.25em] uppercase text-[color:var(--brand-blue)] mb-3 sm:mb-4 inline-flex items-center gap-2">
-            <span className="w-8 h-px bg-[color:var(--brand-blue)]" />
+          <motion.p variants={fadeUp} className="text-[11px] sm:text-xs font-bold tracking-[0.25em] uppercase text-[color:var(--brand-blue-deep)] mb-3 sm:mb-4 inline-flex items-center gap-2">
+            <span className="w-8 h-px bg-[color:var(--brand-blue-deep)]" />
             What Folks Are Saying
           </motion.p>
           <motion.h2 variants={fadeUp} className="font-display text-3xl sm:text-5xl lg:text-6xl text-[color:var(--text-primary)] mb-4 sm:mb-5">
@@ -178,8 +178,10 @@ export function Testimonials() {
                   key={i}
                   onClick={() => goTo(pageStart, pageStart > current ? 1 : -1)}
                   aria-label={`Go to reviews ${pageStart + 1}–${Math.min(pageStart + CARDS_DESKTOP, total)}`}
-                  className={`rounded-full transition-all cursor-pointer ${active ? "w-6 h-2 bg-[color:var(--brand-blue)]" : "w-2 h-2 bg-[var(--border-subtle)] hover:bg-[color:var(--brand-blue)]/50"}`}
-                />
+                  className="inline-flex items-center justify-center min-w-[24px] min-h-[24px] cursor-pointer"
+                >
+                  <span className={`rounded-full block transition-all ${active ? "w-5 h-2 bg-[color:var(--brand-blue)]" : "w-2 h-2 bg-[var(--border-subtle)]"}`} />
+                </button>
               );
             })}
           </div>

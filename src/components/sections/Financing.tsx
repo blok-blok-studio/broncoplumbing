@@ -18,10 +18,10 @@ export function Financing() {
           variants={staggerContainer}
           className="text-center mb-10 sm:mb-14"
         >
-          <motion.p variants={fadeUp} className="text-[11px] sm:text-xs font-bold tracking-[0.25em] uppercase text-[color:var(--brand-blue)] mb-3 sm:mb-4 inline-flex items-center gap-2">
-            <span className="w-8 h-px bg-[color:var(--brand-blue)]" />
+          <motion.p variants={fadeUp} className="text-[11px] sm:text-xs font-bold tracking-[0.25em] uppercase text-[color:var(--brand-blue-deep)] mb-3 sm:mb-4 inline-flex items-center gap-2">
+            <span className="w-8 h-px bg-[color:var(--brand-blue-deep)]" />
             Financing Available
-            <span className="w-8 h-px bg-[color:var(--brand-blue)]" />
+            <span className="w-8 h-px bg-[color:var(--brand-blue-deep)]" />
           </motion.p>
           <motion.h2 variants={fadeUp} className="font-display text-3xl sm:text-5xl text-[color:var(--text-primary)] mb-4">
             Big jobs don&apos;t have to wait.

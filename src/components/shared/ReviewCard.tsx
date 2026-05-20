@@ -13,7 +13,7 @@ export function ReviewCard({ t }: { t: Review }) {
     <article className="card-service p-6 sm:p-7 relative overflow-hidden flex flex-col h-full">
       <div aria-hidden="true" className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-[color:var(--brand-blue)]/8 to-transparent" />
       <div className="relative flex flex-col flex-1">
-        <div className="flex items-center gap-1 mb-4" aria-label={`${t.rating} out of 5 stars`}>
+        <div role="img" className="flex items-center gap-1 mb-4" aria-label={`${t.rating} out of 5 stars`}>
           {Array.from({ length: 5 }).map((_, idx) => (
             <StarIcon key={idx} className={`w-4 h-4 ${idx < t.rating ? "text-[color:var(--brand-blue-bright)]" : "text-[color:var(--border-subtle)]"}`} />
           ))}

@@ -173,6 +173,7 @@ export function Hero() {
                 className="object-contain w-full h-full"
                 sizes="(max-width: 640px) 128px, (max-width: 768px) 176px, 208px"
                 priority
+                fetchPriority="high"
               />
             </div>
 
