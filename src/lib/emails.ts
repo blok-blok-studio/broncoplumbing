@@ -342,7 +342,7 @@ export function howBroncoWorksEmail(firstName: string, unsubscribeUrl: string): 
  <li>I come look at the actual problem. No phone diagnoses.</li>
  <li>You get a written estimate before any work starts. No surprises on the invoice.</li>
  <li>I do the job. Same plumber who quoted it.</li>
- <li>Workmanship guaranteed for a year.</li>
+ <li>Workmanship guaranteed — up to 15 years on re-pipes and sewer work.</li>
  </ol>
  <p style="line-height: 1.7; margin: 0 0 16px;">
  No call centers. No high-pressure upsells. No "we found something else
@@ -371,7 +371,7 @@ You've gotten a few tips from me now. If you ever need a plumber out in the DFW 
 2. I come look at the actual problem. No phone diagnoses.
 3. You get a written estimate before any work starts. No surprises on the invoice.
 4. I do the job. Same plumber who quoted it.
-5. Workmanship guaranteed for a year.
+5. Workmanship guaranteed — up to 15 years on re-pipes and sewer work.
 
 No call centers. No high-pressure upsells. No "we found something else while we were under there" routine. Just honest plumbing.
 

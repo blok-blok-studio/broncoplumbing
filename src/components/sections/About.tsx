@@ -125,7 +125,7 @@ export function About() {
               { num: "6 Yrs", label: "Industry experience" },
               { num: "2,500+", label: "DFW homes served" },
               { num: "24/7", label: "Phone answered" },
-              { num: "1-Yr", label: "Workmanship guarantee" },
+              { num: "Up to 15-Yr", label: "Warranty" },
             ].map((stat) => (
               <motion.div
                 key={stat.label}
