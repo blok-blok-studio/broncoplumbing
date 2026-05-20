@@ -57,7 +57,7 @@ export function Footer() {
               <li>Drain cleaning · sewer line</li>
               <li>Slab leak detection</li>
               <li>Gas lines · water softeners</li>
-              <li>Re-pipes · new construction</li>
+              <li>Re-pipes · up to 15-yr warranty</li>
             </ul>
           </div>
         </div>
