@@ -20,16 +20,23 @@ const BRAND_DARK = "#0a0a0a";
 
 export type EmailContent = { html: string; text: string };
 
+// Shared dark header with the Bronco logo. PNG (not the site's webp) for
+// email-client compatibility — Outlook and older clients don't render webp.
+// Square 480px source rendered at 96px gives a crisp retina mark.
+function headerHtml() {
+ return `<div style="background:${BRAND_DARK}; padding: 20px 32px; border-bottom: 4px solid ${BRAND_COLOR}; text-align:center;">
+ <a href="${SITE_URL}" style="text-decoration:none; display:inline-block;">
+ <img src="${SITE_URL}/logo-email.png" alt="${BUSINESS_NAME}" width="96" height="96" style="display:block; border:0; outline:none; text-decoration:none; width:96px; height:96px;" />
+ </a>
+ </div>`;
+}
+
 function layoutHtml(content: string, unsubscribeUrl: string) {
  return `<!doctype html>
 <html lang="en">
  <body style="margin:0; padding:0; background:#f5f7fa;">
  <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 580px; margin: 0 auto; background:#ffffff;">
- <div style="background:${BRAND_DARK}; padding: 24px 32px; border-bottom: 4px solid ${BRAND_COLOR};">
- <a href="${SITE_URL}" style="color:#ffffff; text-decoration:none; font-weight:800; letter-spacing:0.04em; font-size:18px;">
- BRONCO <span style="color:${BRAND_COLOR};">PLUMBING</span>
- </a>
- </div>
+ ${headerHtml()}
  <div style="padding: 32px; color:#222;">
  ${content}
  </div>
@@ -394,11 +401,7 @@ export function contactConfirmationEmail(firstName: string): EmailContent {
 <html lang="en">
  <body style="margin:0; padding:0; background:#f5f7fa;">
  <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 580px; margin: 0 auto; background:#ffffff;">
- <div style="background:${BRAND_DARK}; padding: 24px 32px; border-bottom: 4px solid ${BRAND_COLOR};">
- <a href="${SITE_URL}" style="color:#ffffff; text-decoration:none; font-weight:800; letter-spacing:0.04em; font-size:18px;">
- BRONCO <span style="color:${BRAND_COLOR};">PLUMBING</span>
- </a>
- </div>
+ ${headerHtml()}
  <div style="padding: 32px; color:#222;">
  <h1 style="font-size: 24px; color:${BRAND_DARK}; margin: 0 0 16px;">Got it, ${firstName}.</h1>
  <p style="line-height: 1.7; margin: 0 0 16px;">
