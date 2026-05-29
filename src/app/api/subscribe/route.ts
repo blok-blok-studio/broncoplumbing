@@ -1,5 +1,14 @@
+import { Resend } from "resend";
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { SEQUENCE } from "@/lib/emails";
+import { buildUnsubscribeUrl } from "@/lib/unsubscribe";
+
+function getResend() {
+  const key = process.env.RESEND_API_KEY;
+  if (!key) return null;
+  return new Resend(key);
+}
 
 // ─────────── CONSTANTS ───────────
 // Hard caps to prevent DoS / DB bloat. Tune if needed.
@@ -121,12 +130,17 @@ export async function POST(request: Request) {
     // 6. Persist (optional — if DATABASE_URL isn't set we still treat the
     // signup as a success, log it, and skip the welcome email. Lets the
     // form work in demo / preview before backend wiring is finished.)
+    //
+    // upsert so a repeat signup never errors on the unique email and a
+    // previously-unsubscribed person is re-activated. We don't touch
+    // sequenceStep on update — that preserves where an existing subscriber
+    // is in the drip so they don't get the welcome email again.
     let subscriber: { id: string; sequenceStep: number } | null = null;
     if (process.env.DATABASE_URL) {
       try {
         subscriber = await prisma.subscriber.upsert({
           where: { email },
-          update: { name },
+          update: { name, unsubscribed: false },
           create: { email, name, sequenceStep: 0 },
         });
       } catch (dbError) {
@@ -137,6 +151,51 @@ export async function POST(request: Request) {
     if (!subscriber) {
       console.warn(`[SUBSCRIBE_PENDING_PERSIST] DB not available. Captured signup: ${name} <${email}>`);
       return NextResponse.json({ success: true, preview: true });
+    }
+
+    // 7. Fire the welcome email (sequence step 1) on first signup.
+    // Only when sequenceStep is still 0 — guards against re-sending to people
+    // already in the drip. The cron job (steps 2-5) keys off sequenceStep,
+    // so advancing to 1 here is what actually lets the rest of the sequence run.
+    if (subscriber.sequenceStep === 0) {
+      const resend = getResend();
+      if (!resend) {
+        // No Resend key configured — the signup is saved, but we can't send.
+        // Leave sequenceStep at 0 so the welcome goes out once email is wired up.
+        console.warn(`[SUBSCRIBE_EMAIL_SKIP] Resend not configured — saved ${name} <${email}>, welcome email pending.`);
+        return NextResponse.json({ success: true, preview: true });
+      }
+
+      const fromEmail = process.env.RESEND_FROM_EMAIL || "onboarding@resend.dev";
+      const replyToEmail = process.env.RESEND_REPLY_TO || "Coltrstaley@gmail.com";
+      const firstName = name.split(" ")[0];
+      const welcome = SEQUENCE[0]; // step 1
+      const unsubscribeUrl = buildUnsubscribeUrl(email);
+      const { html, text } = welcome.template(firstName, unsubscribeUrl);
+
+      try {
+        await resend.emails.send({
+          from: `Bronco Plumbing <${fromEmail}>`,
+          replyTo: replyToEmail,
+          to: email,
+          subject: welcome.subject,
+          html,
+          text,
+          headers: {
+            "List-Unsubscribe": `<${unsubscribeUrl}>, <mailto:${replyToEmail}?subject=unsubscribe>`,
+            "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
+          },
+        });
+
+        await prisma.subscriber.update({
+          where: { id: subscriber.id },
+          data: { sequenceStep: 1, lastEmailAt: new Date() },
+        });
+      } catch (emailErr) {
+        // Don't fail the signup — they're saved in the DB. The welcome stays
+        // pending at step 0 and can be retried.
+        console.error(`[SUBSCRIBE_EMAIL_FAIL] Saved ${email} but welcome email failed:`, emailErr);
+      }
     }
 
     return NextResponse.json({ success: true });
