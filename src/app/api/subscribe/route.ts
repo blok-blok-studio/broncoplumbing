@@ -133,8 +133,8 @@ export async function POST(request: Request) {
     //
     // upsert so a repeat signup never errors on the unique email and a
     // previously-unsubscribed person is re-activated. We don't touch
-    // sequenceStep on update — that preserves where an existing subscriber
-    // is in the drip so they don't get the welcome email again.
+    // sequenceStep on update — once it's past 0 the welcome has already been
+    // sent, so a repeat signup won't trigger a second welcome.
     let subscriber: { id: string; sequenceStep: number } | null = null;
     if (process.env.DATABASE_URL) {
       try {
@@ -153,10 +153,10 @@ export async function POST(request: Request) {
       return NextResponse.json({ success: true, preview: true });
     }
 
-    // 7. Fire the welcome email (sequence step 1) on first signup.
-    // Only when sequenceStep is still 0 — guards against re-sending to people
-    // already in the drip. The cron job (steps 2-5) keys off sequenceStep,
-    // so advancing to 1 here is what actually lets the rest of the sequence run.
+    // 7. Fire the welcome email on first signup — this is the ONLY email the
+    // newsletter sends. There is no drip / follow-up sequence. Only when
+    // sequenceStep is still 0, so a repeat signup never gets a second welcome.
+    // Advancing to 1 below just marks "welcome sent".
     if (subscriber.sequenceStep === 0) {
       const resend = getResend();
       if (!resend) {
