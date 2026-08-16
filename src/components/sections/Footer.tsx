@@ -67,6 +67,7 @@ export function Footer() {
           <div className="flex items-center gap-4">
             <p>Licensed & insured in Texas</p>
             <a href="/privacy" className="hover:text-white/70 transition-colors">Privacy Policy</a>
+            <a href="https://www.blokblokstudio.com" target="_blank" rel="noopener" className="hover:text-white/70 transition-colors">Site by Blok Blok Studio</a>
           </div>
         </div>
       </div>
