@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useCallback } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { PHONE_DISPLAY, PHONE_HREF } from "@/config/site";
@@ -82,6 +83,13 @@ export function Header() {
               <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[color:var(--brand-blue-bright)] group-hover:w-full transition-all duration-300" />
             </a>
           ))}
+          <Link
+            href="/blog"
+            className="relative hover:text-white transition-colors cursor-pointer group"
+          >
+            Blog
+            <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[color:var(--brand-blue-bright)] group-hover:w-full transition-all duration-300" />
+          </Link>
         </nav>
 
         <motion.a

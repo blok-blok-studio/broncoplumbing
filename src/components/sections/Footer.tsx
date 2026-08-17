@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { PHONE_DISPLAY, PHONE_HREF, FB_URL, IG_URL, OWNER_EMAIL } from "@/config/site";
 import { FacebookIcon, InstagramIcon } from "@/components/icons";
 
@@ -66,6 +67,7 @@ export function Footer() {
           <p>© {new Date().getFullYear()} Bronco Plumbing · Owned & operated by Colton Staley</p>
           <div className="flex items-center gap-4">
             <p>Licensed & insured in Texas</p>
+            <Link href="/blog" className="hover:text-white/70 transition-colors">Blog</Link>
             <a href="/privacy" className="hover:text-white/70 transition-colors">Privacy Policy</a>
             <a href="https://www.blokblokstudio.com" target="_blank" rel="noopener" className="hover:text-white/70 transition-colors">Site by Blok Blok Studio</a>
           </div>
