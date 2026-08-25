@@ -198,6 +198,25 @@ h1.font-display, h2.font-display {
   border-color: rgba(255, 255, 255, 0.5);
 }
 
+/* Ghost button for light surfaces. btn-ghost assumes a dark background. */
+.btn-outline {
+  background: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  font-family: var(--font-display), Impact, sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: all 200ms ease;
+  cursor: pointer;
+  border-radius: 999px;
+}
+
+.btn-outline:hover {
+  border-color: var(--brand-blue);
+  color: var(--brand-blue);
+}
+
 .card-service {
   background: var(--surface-card);
   border: 1px solid var(--border-subtle);

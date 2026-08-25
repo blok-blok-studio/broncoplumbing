@@ -23,14 +23,17 @@ model Subscriber {
 }
 
 model Contact {
-  id        String   @id @default(cuid())
-  name      String
-  email     String
-  phone     String?
-  category  String
-  address   String?
-  timing    String?
-  message   String
-  ip        String?
-  createdAt DateTime @default(now())
+  id         String   @id @default(cuid())
+  name       String
+  email      String
+  phone      String?
+  category   String
+  address    String?
+  timing     String?
+  message    String
+  ip         String?
+  // A2P 10DLC / TCPA consent record. False unless the submitter actively
+  // checked the box; createdAt doubles as the timestamp consent was given.
+  smsConsent Boolean  @default(false)
+  createdAt  DateTime @default(now())
 }

@@ -67,7 +67,7 @@ export function Newsletter() {
             <span className="text-chrome">Texas homeowners.</span>
           </motion.h2>
           <motion.p variants={fadeUp} className="text-white/70 text-base sm:text-lg leading-relaxed mb-7 sm:mb-8 max-w-xl mx-auto">
-            Seasonal advice from Colton. Pre-freeze prep, water-heater maintenance, when to DIY and when to call. No
+            Seasonal advice from our team. Pre-freeze prep, water-heater maintenance, when to DIY and when to call. No
             spam, no upsells, just the stuff that saves you money.
           </motion.p>
 

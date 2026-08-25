@@ -3,6 +3,7 @@ import { Oswald, Lato } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { SERVICE_AREA } from "@/lib/data";
+import { GOOGLE_ADS_ID } from "@/lib/tracking";
 import "./globals.css";
 
 const oswald = Oswald({
@@ -35,7 +36,7 @@ export const metadata: Metadata = {
  template: "%s | Bronco Plumbing",
  },
  description:
- "Owner-operated plumbing for the DFW Metroplex. Residential repair, water heaters, drain and sewer service, slab leaks, gas lines, and whole-home re-pipes. Honest pricing, fast response, the job done right the first time.",
+ "Licensed plumbing for the DFW Metroplex. Residential repair, water heaters, drain and sewer service, slab leaks, gas lines, and whole-home re-pipes. Honest pricing, fast response, the job done right the first time.",
  keywords: [
   "plumber dfw",
   "plumber fort worth",
@@ -91,7 +92,7 @@ export const metadata: Metadata = {
  siteName: "Bronco Plumbing",
  title: "Bronco Plumbing | DFW Plumber, Blue Mound TX",
  description:
- "Owner-operated plumbing serving the DFW Metroplex. Residential repair, water heaters, drain and sewer, re-pipes. Call (682) 540-5053.",
+ "Licensed plumbing serving the DFW Metroplex. Residential repair, water heaters, drain and sewer, re-pipes. Call (682) 540-5053.",
  images: [
  {
  url: "/og",
@@ -106,7 +107,7 @@ export const metadata: Metadata = {
  card: "summary_large_image",
  title: "Bronco Plumbing | DFW Plumber",
  description:
- "Owner-operated plumbing for the DFW Metroplex. Honest pricing, fast response, the job done right the first time.",
+ "Licensed plumbing for the DFW Metroplex. Honest pricing, fast response, the job done right the first time.",
  images: ["/og"],
  },
  alternates: {
@@ -153,7 +154,7 @@ function buildJsonLd(rating: { rating: number; count: number } | null) {
  name: "Bronco Plumbing",
  alternateName: "Bronco Plumbing DFW",
  description:
- "Owner-operated plumbing serving the entire DFW Metroplex. Residential plumbing repair, water heater installation, drain and sewer service, slab leak detection, gas line work, and whole-home re-pipes.",
+ "Licensed plumbing company serving the entire DFW Metroplex. Residential plumbing repair, water heater installation, drain and sewer service, slab leak detection, gas line work, and whole-home re-pipes.",
  url: siteUrl,
  image: `${siteUrl}/og`,
  logo: `${siteUrl}/logo.webp`,
@@ -211,7 +212,7 @@ function buildJsonLd(rating: { rating: number; count: number } | null) {
  "@type": "Person",
  "@id": `${siteUrl}/#owner`,
  name: "Colton Staley",
- jobTitle: "Owner & Master Plumber",
+ jobTitle: "Founder",
  worksFor: { "@type": "LocalBusiness", "@id": `${siteUrl}/#business` },
  },
  {
@@ -221,68 +222,6 @@ function buildJsonLd(rating: { rating: number; count: number } | null) {
  name: "Bronco Plumbing",
  publisher: { "@type": "LocalBusiness", "@id": `${siteUrl}/#business` },
  inLanguage: "en-US",
- },
- {
- "@type": "FAQPage",
- "@id": `${siteUrl}/#faq`,
- mainEntity: [
- {
- "@type": "Question",
- name: "What areas of DFW does Bronco Plumbing serve?",
- acceptedAnswer: {
- "@type": "Answer",
- text: "We serve the entire DFW Metroplex including Fort Worth, Dallas, Arlington, Blue Mound, Saginaw, Haslet, Keller, Watauga, and the surrounding cities. Call (682) 540-5053 to confirm your address.",
- },
- },
- {
- "@type": "Question",
- name: "Do you offer free estimates?",
- acceptedAnswer: {
- "@type": "Answer",
- text: "Yes. We give upfront, written estimates before any work starts so you know exactly what the job costs.",
- },
- },
- {
- "@type": "Question",
- name: "Is Bronco Plumbing licensed and insured?",
- acceptedAnswer: {
- "@type": "Answer",
- text: "Yes. Bronco Plumbing is fully licensed and insured in the state of Texas.",
- },
- },
- {
- "@type": "Question",
- name: "Do you handle emergency plumbing calls?",
- acceptedAnswer: {
- "@type": "Answer",
- text: "Burst pipes, no hot water, sewer back-ups. Call (682) 540-5053 and we'll get to you fast. Owner-operated means your call goes straight to the plumber.",
- },
- },
- {
- "@type": "Question",
- name: "Do you install tankless water heaters?",
- acceptedAnswer: {
- "@type": "Answer",
- text: "Yes. We install tank and tankless water heaters from all major brands and can help you decide which is right for your home and family size.",
- },
- },
- {
- "@type": "Question",
- name: "Do you offer financing?",
- acceptedAnswer: {
- "@type": "Answer",
- text: "Yes. We offer financing through Service Finance and Hearth Financial for larger jobs like re-pipes, water heater replacements, and slab leak repairs. Ask us for details when you get your estimate.",
- },
- },
- {
- "@type": "Question",
- name: "How fast can you get out here?",
- acceptedAnswer: {
- "@type": "Answer",
- text: "Most DFW calls get same-day or next-day service. Emergencies jump the line. The fastest way to get a real ETA is to pick up the phone.",
- },
- },
- ],
  },
  ],
  };
@@ -300,7 +239,9 @@ export default async function RootLayout({
  <script async src="https://www.googletagmanager.com/gtag/js?id=G-SSKP6X0DSV" />
  <script
   dangerouslySetInnerHTML={{
-  __html: `window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());gtag('config', 'G-SSKP6X0DSV');`,
+  __html: `window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());gtag('config', 'G-SSKP6X0DSV');${
+   GOOGLE_ADS_ID ? `gtag('config', '${GOOGLE_ADS_ID}');` : ""
+  }`,
   }}
  />
  <link rel="preconnect" href="https://maps.googleapis.com" />

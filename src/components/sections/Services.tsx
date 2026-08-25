@@ -2,9 +2,10 @@
 
 import { motion } from "framer-motion";
 import { fadeUp, staggerContainer } from "@/lib/animations";
+import Link from "next/link";
 import { SERVICES } from "@/lib/data";
 import { PHONE_DISPLAY, PHONE_HREF } from "@/config/site";
-import { PhoneIcon, CheckIcon } from "@/components/icons";
+import { PhoneIcon, CheckIcon, ArrowRightIcon } from "@/components/icons";
 
 export function Services() {
   return (
@@ -80,6 +81,15 @@ export function Services() {
                   </li>
                 ))}
               </ul>
+              {service.href && (
+                <Link
+                  href={service.href}
+                  className="relative mt-4 inline-flex items-center gap-2 text-xs font-display uppercase tracking-wider text-[color:var(--brand-blue)] hover:gap-3 transition-all cursor-pointer"
+                >
+                  See details
+                  <ArrowRightIcon className="w-3.5 h-3.5" />
+                </Link>
+              )}
             </motion.article>
           ))}
         </motion.div>

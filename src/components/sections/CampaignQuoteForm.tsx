@@ -1,0 +1,217 @@
+"use client";
+
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { motion } from "framer-motion";
+import { PHONE_DISPLAY, PHONE_HREF } from "@/config/site";
+import { TIMING_OPTIONS } from "@/lib/data";
+import { rememberLeadSource, trackCallConversion } from "@/lib/tracking";
+import { ArrowRightIcon, PhoneIcon } from "@/components/icons";
+
+/**
+ * Quote form for paid-campaign landing pages.
+ *
+ * Differs from the homepage Contact form in two ways that matter for ads:
+ * the service category is fixed to the campaign rather than chosen, and a
+ * successful submit routes to /thank-you so the Google Ads conversion has a
+ * real endpoint to fire on. Shorter field list on purpose, since every extra
+ * field on a paid landing page costs completions.
+ */
+export function CampaignQuoteForm({
+  category,
+  serviceName,
+  source,
+}: {
+  category: string;
+  serviceName: string;
+  source: string;
+}) {
+  const router = useRouter();
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
+  const [address, setAddress] = useState("");
+  const [timing, setTiming] = useState("");
+  const [message, setMessage] = useState("");
+  const [smsConsent, setSmsConsent] = useState(false);
+  const [status, setStatus] = useState<"idle" | "loading" | "error">("idle");
+  const [errorMsg, setErrorMsg] = useState("");
+
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setStatus("loading");
+    setErrorMsg("");
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, phone, category, address, timing, message, smsConsent }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setStatus("error");
+        setErrorMsg(data.error || "Something went wrong. Try again?");
+        return;
+      }
+      // The conversion fires on /thank-you, not here, so a failed submit can
+      // never be counted as a lead.
+      rememberLeadSource(source);
+      router.push("/thank-you");
+    } catch {
+      setStatus("error");
+      setErrorMsg("Network hiccup. Try again, or give us a call.");
+    }
+  }
+
+  return (
+    <form onSubmit={handleSubmit} className="card-service p-5 sm:p-7 space-y-4">
+      <div>
+        <p className="text-[11px] font-bold tracking-[0.25em] uppercase text-[color:var(--brand-blue-deep)] mb-1">
+          Free Estimate
+        </p>
+        <h3 className="font-display text-2xl sm:text-3xl uppercase text-[color:var(--text-primary)] leading-tight">
+          Get a price on your {serviceName.toLowerCase()}
+        </h3>
+        <p className="text-sm text-[color:var(--text-secondary)] mt-2 leading-relaxed">
+          Send this over and our team will call you back with an arrival window. In an
+          active emergency, calling is faster.
+        </p>
+      </div>
+
+      <div className="grid sm:grid-cols-2 gap-4">
+        <div>
+          <label htmlFor="lp-name" className="block text-sm font-bold mb-1.5 text-[color:var(--text-primary)]">
+            Name <span className="text-[color:var(--brand-blue)]">*</span>
+          </label>
+          <input
+            id="lp-name" type="text" required minLength={2} maxLength={100}
+            value={name} onChange={(e) => setName(e.target.value)}
+            className="input-base" disabled={status === "loading"} autoComplete="name"
+          />
+        </div>
+        <div>
+          <label htmlFor="lp-phone" className="block text-sm font-bold mb-1.5 text-[color:var(--text-primary)]">
+            Phone <span className="text-[color:var(--brand-blue)]">*</span>
+          </label>
+          <input
+            id="lp-phone" type="tel" required maxLength={32}
+            value={phone} onChange={(e) => setPhone(e.target.value)}
+            placeholder="(817) 555-0123" className="input-base"
+            disabled={status === "loading"} autoComplete="tel" inputMode="tel"
+          />
+        </div>
+      </div>
+
+      <div>
+        <label htmlFor="lp-email" className="block text-sm font-bold mb-1.5 text-[color:var(--text-primary)]">
+          Email <span className="text-[color:var(--brand-blue)]">*</span>
+        </label>
+        <input
+          id="lp-email" type="email" required maxLength={254}
+          value={email} onChange={(e) => setEmail(e.target.value)}
+          className="input-base" disabled={status === "loading"}
+          autoComplete="email" inputMode="email"
+        />
+      </div>
+
+      <div className="grid sm:grid-cols-2 gap-4">
+        <div>
+          <label htmlFor="lp-address" className="block text-sm font-bold mb-1.5 text-[color:var(--text-primary)]">
+            Service address <span className="text-[color:var(--text-muted)] font-normal">(or city)</span>
+          </label>
+          <input
+            id="lp-address" type="text" maxLength={200}
+            value={address} onChange={(e) => setAddress(e.target.value)}
+            placeholder="123 Main St, Fort Worth" className="input-base"
+            disabled={status === "loading"} autoComplete="street-address"
+          />
+        </div>
+        <div>
+          <label htmlFor="lp-timing" className="block text-sm font-bold mb-1.5 text-[color:var(--text-primary)]">
+            How soon?
+          </label>
+          <select
+            id="lp-timing" value={timing}
+            onChange={(e) => setTiming(e.target.value)}
+            className="input-base" disabled={status === "loading"}
+          >
+            <option value="">No preference</option>
+            {TIMING_OPTIONS.map((t) => <option key={t} value={t}>{t}</option>)}
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <label htmlFor="lp-message" className="block text-sm font-bold mb-1.5 text-[color:var(--text-primary)]">
+          What is going on? <span className="text-[color:var(--brand-blue)]">*</span>
+        </label>
+        <textarea
+          id="lp-message" required minLength={5} maxLength={1000} rows={4}
+          value={message} onChange={(e) => setMessage(e.target.value)}
+          placeholder="When did it start, which drains are affected, anything we should know before we show up."
+          className="input-base resize-none" disabled={status === "loading"}
+        />
+      </div>
+
+      {/* SMS consent. A2P 10DLC requires an unchecked-by-default box, a
+          description of the messages, frequency, rates, HELP/STOP, and links to
+          Terms and Privacy. Do not pre-check this. */}
+      <div className="rounded-xl border border-[color:var(--border-subtle)] bg-[color:var(--bg-elevated)] p-4 sm:p-5">
+        <label htmlFor="lp-sms-consent" className="flex items-start gap-3 cursor-pointer">
+          <input
+            id="lp-sms-consent" type="checkbox" name="smsConsent"
+            checked={smsConsent} onChange={(e) => setSmsConsent(e.target.checked)}
+            disabled={status === "loading"}
+            className="mt-0.5 w-4 h-4 shrink-0 accent-[color:var(--brand-blue)] cursor-pointer"
+          />
+          <span className="text-sm font-bold text-[color:var(--text-primary)] leading-snug">
+            Yes, text me updates about my service request.
+          </span>
+        </label>
+        <div className="mt-3 pl-7 space-y-1.5 text-xs text-[color:var(--text-muted)] leading-relaxed">
+          <p>
+            Bronco Plumbing will send appointment confirmations, technician arrival
+            notices, and links to your quote and invoice.
+          </p>
+          <p>
+            <span className="font-bold text-[color:var(--text-secondary)]">Message frequency:</span>{" "}
+            Varies by job.{" "}
+            <span className="font-bold text-[color:var(--text-secondary)]">Standard rates:</span>{" "}
+            Message and data rates may apply depending on your mobile plan.{" "}
+            <span className="font-bold text-[color:var(--text-secondary)]">Help &amp; stop:</span>{" "}
+            Reply HELP for help or STOP to cancel at any time.
+          </p>
+          <p>
+            Consent is not required to book service. See our{" "}
+            <a href="/terms" className="text-[color:var(--brand-blue)] font-bold hover:underline">Terms of Service</a>
+            {" "}and{" "}
+            <a href="/privacy" className="text-[color:var(--brand-blue)] font-bold hover:underline">Privacy Policy</a>.
+          </p>
+        </div>
+      </div>
+
+      <div className="flex flex-col sm:flex-row gap-3">
+        <motion.button
+          type="submit" disabled={status === "loading"}
+          whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}
+          className="btn-cta flex-1 px-7 py-4 text-base inline-flex items-center justify-center gap-3 disabled:opacity-60 disabled:cursor-not-allowed"
+        >
+          {status === "loading" ? "Sending…" : "Request my estimate"}
+          {status !== "loading" && <ArrowRightIcon className="w-4 h-4" />}
+        </motion.button>
+        <a
+          href={PHONE_HREF}
+          onClick={() => trackCallConversion(`${source}:form`)}
+          className="btn-outline px-6 py-4 rounded text-base inline-flex items-center justify-center gap-2 sm:w-auto"
+        >
+          <PhoneIcon className="w-4 h-4" />
+          {PHONE_DISPLAY}
+        </a>
+      </div>
+
+      {status === "error" && (
+        <p className="text-sm text-red-600" role="alert" aria-live="assertive">{errorMsg}</p>
+      )}
+    </form>
+  );
+}

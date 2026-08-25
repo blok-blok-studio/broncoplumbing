@@ -98,7 +98,7 @@ export function welcomeEmail(firstName: string, unsubscribeUrl: string): EmailCo
  `
  <h1 style="font-size: 24px; color:${BRAND_DARK}; margin: 0 0 16px;">Hey ${firstName}, welcome aboard.</h1>
  <p style="line-height: 1.7; margin: 0 0 16px;">
- I'm Colton Staley, owner of Bronco Plumbing. Thanks for jumping on the
+ This is the team at Bronco Plumbing. Thanks for jumping on the
  tips list. The goal here is simple: help DFW homeowners avoid the kind
  of plumbing problems that turn into expensive plumbing problems.
  </p>
@@ -122,11 +122,11 @@ export function welcomeEmail(firstName: string, unsubscribeUrl: string): EmailCo
  </p>
  </div>
  <p style="line-height: 1.7; margin: 0 0 16px;">
- Got a plumbing problem brewing? Just call. Owner answers.
+ Got a plumbing problem brewing? Just call. We answer 24/7.
  </p>
  ${buttonHtml(`Call ${PHONE_DISPLAY}`, PHONE_HREF)}
  <p style="line-height: 1.7; margin: 0;">
-Colton<br />
+The Bronco Plumbing Team<br />
  <strong>Bronco Plumbing</strong>
  </p>
  `,
@@ -136,7 +136,7 @@ Colton<br />
  const text = layoutText(
  `Hey ${firstName}, welcome aboard.
 
-I'm Colton Staley, owner of Bronco Plumbing. Thanks for jumping on the tips list. The goal here is simple: help DFW homeowners avoid the kind of plumbing problems that turn into expensive plumbing problems.
+This is the team at Bronco Plumbing. Thanks for jumping on the tips list. The goal here is simple: help DFW homeowners avoid the kind of plumbing problems that turn into expensive plumbing problems.
 
 You'll get a short note from me every few weeks, seasonal stuff, what to check before a Texas freeze, water-heater warning signs, when it's worth a DIY and when to just call. No fluff, no upsells.
 
@@ -145,11 +145,11 @@ Here's tip #1 to get started:
 > Know where your home's main water shut-off valve is, before you need it.
 Usually it's near the front of the house where the water line comes in, or in the garage. Walk over and find it now. When a pipe bursts at 2am, you'll thank yourself.
 
-Got a plumbing problem brewing? Just call. Owner answers.
+Got a plumbing problem brewing? Just call. We answer 24/7.
 
 Call ${PHONE_DISPLAY}: ${PHONE_HREF}
 
- Colton
+ The Bronco Plumbing Team
 Bronco Plumbing`,
  unsubscribeUrl
  );
@@ -177,8 +177,8 @@ export function contactConfirmationEmail(firstName: string): EmailContent {
  ${buttonHtml(`Call ${PHONE_DISPLAY}`, PHONE_HREF)}
  <p style="line-height: 1.7; margin: 0;">
  Talk soon,<br />
- <strong>Colton Staley</strong><br />
- Owner, Bronco Plumbing
+ <strong>The Bronco Plumbing Team</strong><br />
+ Blue Mound, TX
  </p>
  </div>
  <div style="padding: 24px 32px; background:#f5f7fa; border-top: 1px solid #e6e9ec;">
@@ -202,8 +202,8 @@ If it's an emergency (burst pipe, no water, sewer back-up), please just call dir
 Call ${PHONE_DISPLAY}: ${PHONE_HREF}
 
 Talk soon,
-Colton Staley
-Owner, Bronco Plumbing
+The Bronco Plumbing Team
+Blue Mound, TX
 
 ---
 ${BUSINESS_NAME}

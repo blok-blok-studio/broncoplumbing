@@ -1,4 +1,9 @@
-export const SERVICES = [
+export const SERVICES: {
+  title: string;
+  blurb: string;
+  items: string[];
+  href?: string;
+}[] = [
   {
     title: "Residential Repair",
     blurb:
@@ -16,6 +21,8 @@ export const SERVICES = [
     blurb:
       "Slow drains, sewer back-ups, root intrusion. Camera inspection so we know exactly what we're dealing with before quoting any work.",
     items: ["Drain cleaning", "Hydro-jetting", "Sewer camera inspection", "Sewer line repair"],
+    // Services with a dedicated page link to it from the card.
+    href: "/services/sewer-repair",
   },
   {
     title: "Slab Leaks",
@@ -44,15 +51,15 @@ export const SERVICES = [
   {
     title: "Emergency Service",
     blurb:
-      "Burst pipe at 2am? No water? Sewer back-up flooding the laundry room? Call. Owner answers and we get a truck rolling.",
+      "Burst pipe at 2am? No water? Sewer back-up flooding the laundry room? Call. A licensed tech gets dispatched, day or night.",
     items: ["Burst pipes", "No-water calls", "Sewer back-ups", "After-hours availability"],
   },
 ];
 
 export const TRUST_POINTS = [
   {
-    title: "Owner-Operated",
-    body: "Your call goes straight to Colton. The person who quotes the job is the same person who does the work.",
+    title: "One Standard",
+    body: "Every technician who works on your home is held to the same standard, so the job you get does not depend on who we send.",
   },
   {
     title: "Licensed & Insured",
@@ -64,7 +71,7 @@ export const TRUST_POINTS = [
   },
   {
     title: "Fast Response",
-    body: "DFW-wide service with same-day availability for most calls. Burst pipes and no-water emergencies jump the line.",
+    body: "DFW-wide dispatch with same-day availability for most calls. Burst pipes and no-water emergencies jump the line.",
   },
 ];
 
@@ -85,7 +92,7 @@ export const SERVICE_AREA = [
 
 export const MARQUEE_TAGS = [
   "Same-Day Service",
-  "Owner On Every Call",
+  "Vetted Technicians",
   "Licensed & Insured",
   "Upfront Pricing",
   "Texas Tough",
@@ -212,7 +219,7 @@ export const FAQS = [
   },
   {
     q: "Do you handle emergencies?",
-    a: "Yep. Burst pipes, no hot water, sewer back-ups, gas leaks. Call (682) 540-5053 day or night. Owner answers, we get a truck rolling fast.",
+    a: "Yes. Burst pipes, no hot water, sewer back-ups, gas leaks. Call (682) 540-5053 day or night and we get a truck rolling fast.",
   },
   {
     q: "Tank water heater or tankless? Which is right for me?",
@@ -231,7 +238,7 @@ export const FAQS = [
 export const GALLERY = [
   {
     src: "/work-water-heater-diagnostic.webp",
-    alt: "Colton Staley inspecting a water heater connection for Bronco Plumbing in DFW",
+    alt: "Bronco Plumbing technician inspecting a water heater connection in DFW",
     label: "Water Heater Diagnostic",
   },
   {
@@ -246,7 +253,7 @@ export const GALLERY = [
   },
   {
     src: "/work-slab-leak.webp",
-    alt: "Colton Staley performing slab leak repair at a DFW residence for Bronco Plumbing",
+    alt: "Bronco Plumbing technician performing slab leak repair at a DFW residence",
     label: "Slab Leak Repair",
   },
 ];
