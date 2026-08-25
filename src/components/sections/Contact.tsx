@@ -16,6 +16,7 @@ export function Contact() {
   const [address, setAddress] = useState("");
   const [timing, setTiming] = useState("");
   const [message, setMessage] = useState("");
+  const [smsConsent, setSmsConsent] = useState(false);
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [errorMsg, setErrorMsg] = useState("");
 
@@ -30,7 +31,7 @@ export function Contact() {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, phone, category: finalCategory, address, timing, message }),
+        body: JSON.stringify({ name, email, phone, category: finalCategory, address, timing, message, smsConsent }),
       });
       const data = await res.json();
       if (!res.ok) {
@@ -40,7 +41,7 @@ export function Contact() {
       }
       setStatus("success");
       setName(""); setEmail(""); setPhone(""); setCategory("");
-      setOtherCategory(""); setAddress(""); setTiming(""); setMessage("");
+      setOtherCategory(""); setAddress(""); setTiming(""); setMessage(""); setSmsConsent(false);
     } catch {
       setStatus("error");
       setErrorMsg("Network hiccup. Try again?");
@@ -259,6 +260,42 @@ export function Contact() {
                     placeholder="What's going on, when did it start, anything we should know before showing up. The more detail, the better the estimate."
                     className="input-base resize-none" disabled={status === "loading"}
                   />
+                </div>
+                {/* SMS consent. A2P 10DLC requires an unchecked-by-default box, a
+                    description of the messages, frequency, rates, HELP/STOP, and
+                    links to Terms and Privacy. Do not pre-check this. */}
+                <div className="rounded-xl border border-[color:var(--border-subtle)] bg-[color:var(--bg-elevated)] p-4 sm:p-5">
+                  <label htmlFor="contact-sms-consent" className="flex items-start gap-3 cursor-pointer">
+                    <input
+                      id="contact-sms-consent" type="checkbox" name="smsConsent"
+                      checked={smsConsent} onChange={(e) => setSmsConsent(e.target.checked)}
+                      disabled={status === "loading"}
+                      className="mt-0.5 w-4 h-4 shrink-0 accent-[color:var(--brand-blue)] cursor-pointer"
+                    />
+                    <span className="text-sm font-bold text-[color:var(--text-primary)] leading-snug">
+                      Yes, text me updates about my service request.
+                    </span>
+                  </label>
+                  <div className="mt-3 pl-7 space-y-1.5 text-xs text-[color:var(--text-muted)] leading-relaxed">
+                    <p>
+                      Bronco Plumbing will send appointment confirmations, technician arrival
+                      notices, and links to your quote and invoice.
+                    </p>
+                    <p>
+                      <span className="font-bold text-[color:var(--text-secondary)]">Message frequency:</span>{" "}
+                      Varies by job.{" "}
+                      <span className="font-bold text-[color:var(--text-secondary)]">Standard rates:</span>{" "}
+                      Message and data rates may apply depending on your mobile plan.{" "}
+                      <span className="font-bold text-[color:var(--text-secondary)]">Help &amp; stop:</span>{" "}
+                      Reply HELP for help or STOP to cancel at any time.
+                    </p>
+                    <p>
+                      Consent is not required to book service. See our{" "}
+                      <a href="/terms" className="text-[color:var(--brand-blue)] font-bold hover:underline">Terms of Service</a>
+                      {" "}and{" "}
+                      <a href="/privacy" className="text-[color:var(--brand-blue)] font-bold hover:underline">Privacy Policy</a>.
+                    </p>
+                  </div>
                 </div>
                 <motion.button
                   type="submit" disabled={status === "loading"}
