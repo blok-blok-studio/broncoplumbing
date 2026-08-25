@@ -1,0 +1,119 @@
+# Project status
+
+Last updated: 2026-08-26
+
+Snapshot of where the site stands, what is outstanding, and the things that
+are easy to get wrong. Update this when the situation changes.
+
+## Deadline
+
+Google Ads campaign one goes live **Sept 1**. Campaign is presented to Colton
+on **Aug 30 or 31** for review. Terms agreed on the Aug 25 call: $500 one-off
+setup (reduced from $1,500) plus 15% of ad spend, $3,000/month spend, so $450
+a month. First charge at the end of September.
+
+## The one blocker
+
+**No Google Ads account exists yet.** Signed in as chase.haynez@gmail.com the
+account picker is empty. Until it exists there is nothing to enable enhanced
+conversions on and no conversion labels to read.
+
+Sequence to unblock:
+
+1. Create the Google Ads account.
+2. Create two conversion actions:
+   - Website, "Submit lead form"
+   - Phone calls, "Clicks to your number on your website"
+3. On the lead form action, turn on **Enhanced conversions** and accept the
+   customer data terms. Without this the enhanced conversions code is ignored.
+4. Set three env vars in Vercel, then redeploy:
+
+   ```
+   NEXT_PUBLIC_GOOGLE_ADS_ID=AW-...
+   NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL=...
+   NEXT_PUBLIC_GOOGLE_ADS_CALL_LABEL=...
+   ```
+
+Everything on the site side is built and inert until those are set.
+
+## Live and done
+
+- Premium brand shift. Visitor-facing copy is company-first, Colton stays as
+  founder in About and in schema. Real Google reviews naming him are untouched.
+- `/services/sewer-repair`, structured as one problem then its four repairs,
+  written around why sewer lines fail in North Texas specifically. No prices.
+- `/thank-you`, noindex, fires the lead conversion only after a real submission.
+- Google Ads lead and call conversions, enhanced conversions on email and
+  phone, and site-wide `cta_click` tracking on every link and button.
+- Database working, under Prisma migrations, `0_init` baselined 2026-08-26.
+- Privacy policy and terms rewritten to match what the site actually does.
+- Two separate SMS consents captured and stored.
+
+## Deliberate decisions, do not "fix" these
+
+- **Hero photo stays** until Colton sends the wrapped-van fleet shot. Agreed on
+  the call: change everything except that image. Caption already reads
+  "Bronco Plumbing / Serving DFW".
+- **No prices on the sewer page.** The ranges that were there came from market
+  research, not Colton's numbers. They come back only once he confirms them.
+- **No email address anywhere on the site**, including /privacy and /terms.
+  Phone is the contact method. Notification email to Colton is unaffected,
+  that is `RESEND_REPLY_TO`.
+- **The sewer page is reachable only from its service card** on the homepage.
+  Not in the navbar, not in the footer. That was asked for explicitly.
+- **`prisma migrate deploy` is not in the build.** It broke a production deploy
+  with P1001 because Prisma's migration engine cannot reliably reach
+  db.prisma.io from a Vercel build container. Apply migrations first, then
+  deploy. See `prisma/migrations/README.md`.
+- **No em dashes anywhere**, including comments and log lines.
+- **Enhanced conversions is email plus phone.** The A2P promise is scoped to
+  selling, renting, or sharing for marketing, which stays true because this is
+  a one-way hash used only to attribute an enquiry. Keep the code, the privacy
+  policy and the SMS terms in step if this changes.
+
+## SMS consent
+
+Two separate permissions, because TCPA treats them differently.
+
+- `smsConsent`: service messages about a job. Covered by the existing Twilio
+  campaign, which is registered for Bronco Ops customer care.
+- `smsMarketingConsent`: promotional outreach. Being collected now so there is
+  a legitimately opted-in list when the outreach campaign is built. Consent
+  cannot be obtained retroactively, which is why collection started before the
+  campaign exists.
+- `consentVersion` records which disclosure wording the person saw. If the
+  wording in `src/lib/consent.ts` changes, **bump `CONSENT_VERSION`**. A TCPA
+  defense rests on showing what someone agreed to, not just that they agreed.
+
+When the outreach campaign is built: register it as a **separate** A2P
+campaign, and only text rows where `smsMarketingConsent = true`.
+
+## Outstanding, not blocking
+
+- Wrapped-van fleet photo from Colton, for the hero.
+- Colton's sewer service write-up: title, detailed paragraph, price, rough
+  completion time. Asked for on the Aug 25 call. Feeds the ad copy, and matters
+  more now the page carries no numbers.
+- **Review flow decision.** Colton asked for a satisfaction gate that sends
+  only happy customers to the Google review link. That is review gating, it
+  violates Google's policies, and it risks the Business Profile that currently
+  drives his leads. Compliant alternative achieving the same thing: everyone
+  gets the link, a low rating triggers an immediate alert to Colton so he can
+  reach them first. Undecided.
+- SMS consent lives in the website database. Technicians text from Bronco Ops,
+  which has its own database and cannot see it. That split is the remaining gap
+  in the consent paper trail.
+- Bronco Ops items from the call, all in `~/Projects/broncodemo`, not this repo:
+  review flow, Stripe hosted checkout, Twilio automation.
+
+## Things worth knowing
+
+- The production database credential silently died around Aug 16 and was not
+  noticed until Aug 25. Contact and Subscriber were both empty, so nothing was
+  lost, but the form had never once persisted a lead. If writes ever look wrong
+  again, check the credential before anything else.
+- The contact route retries an insert without the consent columns if Postgres
+  rejects them, so a schema lag degrades instead of dropping a lead. It is a
+  backstop, not a substitute for running the migration.
+- `.env.production.local` holds live production secrets. Gitignored. Delete it
+  if you would rather not keep it on disk.
