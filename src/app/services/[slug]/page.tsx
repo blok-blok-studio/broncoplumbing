@@ -213,53 +213,125 @@ export default async function ServiceLandingPage({
         </div>
       </section>
 
-      {/* Process */}
+      {/* THE PROBLEM: why sewer lines fail in this specific soil */}
       <section className="py-14 sm:py-20 px-4 sm:px-6 bg-[color:var(--brand-black)] text-white">
         <div className="max-w-7xl mx-auto">
           <div className="max-w-3xl mb-10 sm:mb-12">
             <p className="text-[11px] sm:text-xs font-bold tracking-[0.25em] uppercase text-[color:var(--brand-blue-bright)] mb-3 inline-flex items-center gap-2">
               <span className="w-8 h-px bg-[color:var(--brand-blue-bright)]" />
-              How the job runs
+              {campaign.problem.eyebrow}
             </p>
-            <h2 className="font-display text-3xl sm:text-5xl">
-              <span className="text-chrome">No price</span>{" "}
-              <span className="bg-gradient-to-r from-[color:var(--brand-blue)] to-[color:var(--brand-blue-bright)] bg-clip-text text-transparent">
+            <h2 className="font-display text-3xl sm:text-5xl mb-5">
+              <span className="block text-chrome">{campaign.problem.headline}</span>
+              <span className="block bg-gradient-to-r from-[color:var(--brand-blue)] to-[color:var(--brand-blue-bright)] bg-clip-text text-transparent">
+                {campaign.problem.headlineAccent}
+              </span>
+            </h2>
+            <p className="text-base sm:text-lg text-white/70 leading-relaxed">
+              {campaign.problem.intro}
+            </p>
+          </div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+            {campaign.problem.causes.map((c) => (
+              <article key={c.title} className="card-service-dark p-5 sm:p-6">
+                <h3 className="font-display text-lg uppercase mb-2 leading-tight text-[color:var(--brand-blue-bright)]">
+                  {c.title}
+                </h3>
+                <p className="text-sm text-white/70 leading-relaxed">{c.body}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* DIAGNOSIS: how the problem gets identified */}
+      <section className="py-14 sm:py-20 px-4 sm:px-6 bg-[var(--bg-elevated)] border-t border-[var(--border-subtle)]">
+        <div className="max-w-7xl mx-auto">
+          <div className="max-w-3xl mb-10 sm:mb-12">
+            <p className="text-[11px] sm:text-xs font-bold tracking-[0.25em] uppercase text-[color:var(--brand-blue-deep)] mb-3 inline-flex items-center gap-2">
+              <span className="w-8 h-px bg-[color:var(--brand-blue-deep)]" />
+              Finding It
+            </p>
+            <h2 className="font-display text-3xl sm:text-5xl text-[color:var(--text-primary)]">
+              No price
+              <br />
+              <span className="bg-gradient-to-r from-[color:var(--brand-blue-deep)] to-[color:var(--brand-blue-bright)] bg-clip-text text-transparent">
                 before the camera.
               </span>
             </h2>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-            {campaign.process.map((p) => (
-              <article key={p.step} className="card-service-dark p-5 sm:p-6">
-                <div className="font-display text-4xl sm:text-5xl text-[color:var(--brand-blue-bright)] mb-3">
-                  {p.step}
+            {campaign.diagnosis.map((d) => (
+              <article key={d.step} className="card-service p-5 sm:p-6">
+                <div className="font-display text-4xl sm:text-5xl text-[color:var(--brand-blue)]/40 mb-3">
+                  {d.step}
                 </div>
-                <h3 className="font-display text-lg uppercase mb-2 leading-tight">{p.title}</h3>
-                <p className="text-sm text-white/70 leading-relaxed">{p.body}</p>
+                <h3 className="font-display text-lg uppercase mb-2 leading-tight text-[color:var(--text-primary)]">
+                  {d.title}
+                </h3>
+                <p className="text-sm text-[color:var(--text-secondary)] leading-relaxed">{d.body}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* THE SOLUTIONS: what fixes it, and when each one applies */}
+      <section className="py-14 sm:py-20 px-4 sm:px-6 bg-[var(--bg-primary)]">
+        <div className="max-w-7xl mx-auto">
+          <div className="max-w-3xl mb-10 sm:mb-12">
+            <p className="text-[11px] sm:text-xs font-bold tracking-[0.25em] uppercase text-[color:var(--brand-blue-deep)] mb-3 inline-flex items-center gap-2">
+              <span className="w-8 h-px bg-[color:var(--brand-blue-deep)]" />
+              The Fix
+            </p>
+            <h2 className="font-display text-3xl sm:text-5xl text-[color:var(--text-primary)]">
+              Four ways to fix it.
+              <br />
+              <span className="bg-gradient-to-r from-[color:var(--brand-blue-deep)] to-[color:var(--brand-blue-bright)] bg-clip-text text-transparent">
+                The line picks which.
+              </span>
+            </h2>
+          </div>
+
+          <div className="grid sm:grid-cols-2 gap-4 sm:gap-5">
+            {campaign.solutions.map((sol) => (
+              <article key={sol.name} className="card-service p-5 sm:p-7 flex flex-col">
+                <div className="flex items-start justify-between gap-3 mb-2">
+                  <h3 className="font-display text-xl sm:text-2xl uppercase text-[color:var(--text-primary)] leading-tight">
+                    {sol.name}
+                  </h3>
+                  {sol.trenchless && (
+                    <span className="shrink-0 text-[10px] font-bold uppercase tracking-wider text-[color:var(--brand-blue)] border border-[color:var(--brand-blue)]/40 rounded-full px-2.5 py-1">
+                      No digging
+                    </span>
+                  )}
+                </div>
+                <p className="text-xs font-bold uppercase tracking-wider text-[color:var(--text-muted)] mb-3">
+                  Best for: {sol.bestFor}
+                </p>
+                <p className="text-sm text-[color:var(--text-secondary)] leading-relaxed mb-4 flex-1">
+                  {sol.body}
+                </p>
+                <p className="font-display text-base text-[color:var(--brand-blue)] uppercase tracking-wide mt-auto pt-4 border-t border-[var(--border-subtle)]">
+                  {sol.range}
+                </p>
               </article>
             ))}
           </div>
 
-          <div className="mt-10 sm:mt-12 border-t border-white/10 pt-8">
-            <p className="text-xs font-bold tracking-[0.2em] uppercase text-white/50 mb-4">
-              Also handled on this line
+          <div className="mt-8 p-5 sm:p-7 rounded bg-gradient-to-br from-[var(--bg-elevated)] to-white border border-[var(--border-subtle)]">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[color:var(--brand-blue-deep)] mb-2">
+              Straight talk on price
             </p>
-            <ul className="flex flex-wrap gap-2">
-              {campaign.alsoHandles.map((item) => (
-                <li
-                  key={item}
-                  className="text-sm text-white/75 border border-white/15 rounded-full px-4 py-2"
-                >
-                  {item}
-                </li>
-              ))}
-            </ul>
+            <p className="text-sm sm:text-base text-[color:var(--text-secondary)] leading-relaxed">
+              {campaign.costNote}
+            </p>
           </div>
         </div>
       </section>
 
       {/* Reviews */}
-      <section className="py-14 sm:py-20 px-4 sm:px-6 bg-[var(--bg-primary)]">
+      <section className="py-14 sm:py-20 px-4 sm:px-6 bg-[var(--bg-elevated)] border-t border-[var(--border-subtle)]">
         <div className="max-w-7xl mx-auto">
           <div className="max-w-3xl mb-10">
             <p className="text-[11px] sm:text-xs font-bold tracking-[0.25em] uppercase text-[color:var(--brand-blue-deep)] mb-3 inline-flex items-center gap-2">
@@ -283,7 +355,7 @@ export default async function ServiceLandingPage({
       </section>
 
       {/* FAQ */}
-      <section className="py-14 sm:py-20 px-4 sm:px-6 bg-[var(--bg-elevated)] border-t border-[var(--border-subtle)]">
+      <section className="py-14 sm:py-20 px-4 sm:px-6 bg-[var(--bg-primary)]">
         <div className="max-w-4xl mx-auto">
           <h2 className="font-display text-3xl sm:text-5xl text-[color:var(--text-primary)] mb-8 sm:mb-10">
             Questions we get

@@ -1,16 +1,17 @@
-"use client";
-
 import { PHONE_HREF } from "@/config/site";
-import { trackCallConversion } from "@/lib/tracking";
 
 /**
- * Phone link that reports the tap to Google Ads before handing off to the
- * dialler.
+ * Phone link that attributes its tap to a specific place in the funnel.
  *
- * Used on the paid-campaign pages, where an untracked call is a conversion the
- * campaign never learns about. Nothing here blocks navigation: gtag's beacon
- * transport survives the page going away, so the tel: handoff is unaffected
- * whether or not the tag is configured.
+ * Deliberately has no onClick. The conversion is fired by the site-wide
+ * ClickTracking listener, which catches every tel: link on the site through
+ * one delegated handler. This component's only job is to declare where the tap
+ * happened, via data-call-source, so the event carries useful attribution.
+ *
+ * Keeping all firing in one place means there is exactly one code path for a
+ * call conversion, so a link can neither be missed nor counted twice.
+ *
+ * A server component: nothing here needs the client bundle.
  */
 export function CallLink({
   source,
@@ -28,7 +29,7 @@ export function CallLink({
       href={PHONE_HREF}
       className={className}
       aria-label={ariaLabel}
-      onClick={() => trackCallConversion(source)}
+      data-call-source={source}
     >
       {children}
     </a>
