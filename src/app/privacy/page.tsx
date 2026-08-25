@@ -56,6 +56,36 @@ const sections = [
     ],
   },
   {
+    id: "sms",
+    title: "Text Messages (SMS)",
+    content: [
+      {
+        sub: "What we send",
+        body: "If you give us your mobile number and agree to text updates, Bronco Plumbing sends you service messages about your job: appointment confirmations, scheduling changes, a notice when your technician is on the way, and links to your quote and invoice. You can reply to any of them to reach us directly.",
+      },
+      {
+        sub: "How you opt in",
+        body: "You opt in either by checking the text-updates box on our contact form, or by telling us yes when we ask for your number over the phone. The box is never pre-checked, and consent is never required to book service.",
+      },
+      {
+        sub: "Message frequency",
+        body: "Message frequency varies by job. A typical service call involves a handful of messages between the time you book and the time the invoice is paid. We do not send recurring marketing blasts.",
+      },
+      {
+        sub: "Rates",
+        body: "Message and data rates may apply, depending on your mobile plan. Bronco Plumbing does not charge you for text messages.",
+      },
+      {
+        sub: "Opting out",
+        body: "Reply STOP to any message to cancel. We stop texting that number right away and continue by phone instead. Reply HELP for help, or call the number at the bottom of this page. Reply START if you opted out and want messages again.",
+      },
+      {
+        sub: "Numbers are never shared",
+        body: "Mobile numbers and SMS consent are never sold, rented, or shared with third parties or affiliates for marketing purposes. Your number is used only by Bronco Plumbing to service your job, and is handled only by Twilio, the messaging provider that delivers our texts.",
+      },
+    ],
+  },
+  {
     id: "storage",
     title: "Data Storage & Security",
     content: [

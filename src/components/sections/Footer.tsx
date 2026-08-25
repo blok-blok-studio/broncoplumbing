@@ -69,6 +69,7 @@ export function Footer() {
             <p>Licensed & insured in Texas</p>
             <Link href="/blog" className="hover:text-white/70 transition-colors">Blog</Link>
             <a href="/privacy" className="hover:text-white/70 transition-colors">Privacy Policy</a>
+            <a href="/terms" className="hover:text-white/70 transition-colors">Terms</a>
             <a href="https://www.blokblokstudio.com" target="_blank" rel="noopener" className="hover:text-white/70 transition-colors">Site by Blok Blok Studio</a>
           </div>
         </div>

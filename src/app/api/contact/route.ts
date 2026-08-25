@@ -116,6 +116,9 @@ export async function POST(request: Request) {
     const address = sanitizeString(raw.address, MAX_ADDRESS_LENGTH);
     const timing = sanitizeString(raw.timing, MAX_TIMING_LENGTH);
     const message = sanitizeString(raw.message, MAX_MESSAGE_LENGTH);
+    // A2P 10DLC consent record. Only an explicit true counts as opt-in — a
+    // missing or truthy-ish value must never be read as consent.
+    const smsConsent = raw.smsConsent === true;
 
     if (!name || name.length < 2) {
       return NextResponse.json({ error: "Name is required" }, { status: 400 });
@@ -179,6 +182,7 @@ export async function POST(request: Request) {
       `  Name: ${name}`,
       `  Email: ${email}`,
       `  Phone: ${phone || "(not provided)"}`,
+      `  Texts OK: ${smsConsent && phone ? "YES — opted in on the web form" : "NO — do not text, call only"}`,
       ``,
       `JOB`,
       `  Category: ${category}`,
