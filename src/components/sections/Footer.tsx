@@ -59,13 +59,17 @@ export function Footer() {
         </div>
 
         <div className="border-t border-white/5 mt-8 sm:mt-10 pt-5 sm:pt-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-3 text-xs text-white/40">
-          <p>© {new Date().getFullYear()} Bronco Plumbing · Blue Mound, TX</p>
-          <div className="flex items-center gap-4">
-            <p>Licensed & insured in Texas</p>
-            <Link href="/blog" className="hover:text-white/70 transition-colors">Blog</Link>
-            <a href="/privacy" className="hover:text-white/70 transition-colors">Privacy Policy</a>
-            <a href="/terms" className="hover:text-white/70 transition-colors">Terms</a>
-            <a href="https://www.blokblokstudio.com" target="_blank" rel="noopener" className="hover:text-white/70 transition-colors">Site by Blok Blok Studio</a>
+          <p className="whitespace-nowrap">© {new Date().getFullYear()} Bronco Plumbing · Blue Mound, TX</p>
+          {/* flex-wrap plus whitespace-nowrap on each item: the row wraps
+              between links instead of breaking "Privacy Policy" or "Site by
+              Blok Blok Studio" across two lines, which looked ragged on
+              narrow screens. */}
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <p className="whitespace-nowrap">Licensed &amp; insured in Texas</p>
+            <Link href="/blog" className="whitespace-nowrap hover:text-white/70 transition-colors">Blog</Link>
+            <a href="/privacy" className="whitespace-nowrap hover:text-white/70 transition-colors">Privacy Policy</a>
+            <a href="/terms" className="whitespace-nowrap hover:text-white/70 transition-colors">Terms</a>
+            <a href="https://www.blokblokstudio.com" target="_blank" rel="noopener" className="whitespace-nowrap hover:text-white/70 transition-colors">Site by Blok Blok Studio</a>
           </div>
         </div>
       </div>
