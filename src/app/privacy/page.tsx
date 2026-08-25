@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { OWNER_EMAIL as CONTACT_EMAIL, PHONE_DISPLAY, PHONE_HREF } from "@/config/site";
+import { PHONE_DISPLAY, PHONE_HREF } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -113,7 +113,7 @@ const sections = [
       },
       {
         sub: "Access or deletion",
-        body: `You may request a copy of the data we hold about you, or ask us to delete it, at any time. Email ${CONTACT_EMAIL} with the subject line "Data Request" and we will respond within 5 business days.`,
+        body: `You may request a copy of the data we hold about you, or ask us to delete it, at any time. Call ${PHONE_DISPLAY} and tell us you are making a data request. We will respond within 5 business days.`,
       },
       {
         sub: "Corrections",
@@ -264,14 +264,8 @@ export default function PrivacyPage() {
               </p>
               <div className="flex flex-col sm:flex-row gap-3">
                 <a
-                  href={`mailto:${CONTACT_EMAIL}`}
-                  className="btn-cta px-6 py-3.5 rounded text-sm inline-flex items-center justify-center gap-2"
-                >
-                  {CONTACT_EMAIL}
-                </a>
-                <a
                   href={PHONE_HREF}
-                  className="btn-ghost px-6 py-3.5 rounded text-sm inline-flex items-center justify-center gap-2"
+                  className="btn-cta px-6 py-3.5 rounded text-sm inline-flex items-center justify-center gap-2"
                 >
                   {PHONE_DISPLAY}
                 </a>

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { OWNER_EMAIL as CONTACT_EMAIL, PHONE_DISPLAY, PHONE_HREF } from "@/config/site";
+import { PHONE_DISPLAY, PHONE_HREF } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "Terms of Service",
@@ -77,7 +77,7 @@ const sections = [
       },
       {
         sub: "Getting help",
-        body: `Reply HELP to any message, call ${PHONE_DISPLAY}, or email ${CONTACT_EMAIL}. Carriers are not liable for delayed or undelivered messages.`,
+        body: `Reply HELP to any message or call ${PHONE_DISPLAY}. Carriers are not liable for delayed or undelivered messages.`,
       },
       {
         sub: "Supported carriers",
@@ -254,14 +254,8 @@ export default function TermsPage() {
               </p>
               <div className="flex flex-col sm:flex-row gap-3">
                 <a
-                  href={`mailto:${CONTACT_EMAIL}`}
-                  className="btn-cta px-6 py-3.5 rounded text-sm inline-flex items-center justify-center gap-2"
-                >
-                  {CONTACT_EMAIL}
-                </a>
-                <a
                   href={PHONE_HREF}
-                  className="btn-ghost px-6 py-3.5 rounded text-sm inline-flex items-center justify-center gap-2"
+                  className="btn-cta px-6 py-3.5 rounded text-sm inline-flex items-center justify-center gap-2"
                 >
                   {PHONE_DISPLAY}
                 </a>
