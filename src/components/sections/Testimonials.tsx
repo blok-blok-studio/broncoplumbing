@@ -177,7 +177,7 @@ export function Testimonials() {
                 <button
                   key={i}
                   onClick={() => goTo(pageStart, pageStart > current ? 1 : -1)}
-                  aria-label={`Go to reviews ${pageStart + 1}–${Math.min(pageStart + CARDS_DESKTOP, total)}`}
+                  aria-label={`Go to reviews ${pageStart + 1} to ${Math.min(pageStart + CARDS_DESKTOP, total)}`}
                   className="inline-flex items-center justify-center min-w-[24px] min-h-[24px] cursor-pointer"
                 >
                   <span className={`rounded-full block transition-all ${active ? "w-5 h-2 bg-[color:var(--brand-blue)]" : "w-2 h-2 bg-[var(--border-subtle)]"}`} />

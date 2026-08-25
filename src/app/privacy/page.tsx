@@ -33,7 +33,7 @@ const sections = [
       },
       {
         sub: "Analytics",
-        body: "We use Vercel Analytics, a privacy-first analytics service. It collects anonymized data about page visits — no cookies, no cross-site tracking, no personally identifiable information.",
+        body: "We use Vercel Analytics, a privacy-first analytics service. It collects anonymized data about page visits. No cookies, no cross-site tracking, no personally identifiable information.",
       },
     ],
   },
@@ -259,8 +259,8 @@ export default function PrivacyPage() {
                 Talk to Colton directly.
               </h3>
               <p className="text-white/60 leading-relaxed mb-6 max-w-lg">
-                Privacy policies should never be a barrier. If you have any question about your
-                data — or just want it deleted — reach out.
+                Privacy policies should never be a barrier. If you have a question about your
+                data, or you just want it deleted, reach out.
               </p>
               <div className="flex flex-col sm:flex-row gap-3">
                 <a

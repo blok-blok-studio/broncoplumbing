@@ -2,7 +2,7 @@ import type { Variants } from "framer-motion";
 
 /**
  * Hidden state uses opacity 0.35 (not 0) and y: 32 so that if JS hydration
- * is delayed on mobile, content still renders visibly — just slightly
+ * is delayed on mobile, content still renders visibly, just slightly
  * faded and shifted. When the IntersectionObserver fires, the animation
  * snaps to the show state. No "flash of invisible content."
  */

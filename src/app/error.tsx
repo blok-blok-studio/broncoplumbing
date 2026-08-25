@@ -34,7 +34,7 @@ export default function Error({
           <span className="text-chrome">Burst.</span>
         </h1>
         <p className="text-white/70 mt-6 leading-relaxed">
-          An unexpected error occurred. Try refreshing — if it keeps happening,
+          Something went wrong on our end. Try refreshing. If it keeps happening,
           give us a call.
         </p>
         <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center">

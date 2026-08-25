@@ -71,7 +71,7 @@ function getClientIp(request: Request): string {
 // ─────────── HANDLER ───────────
 export async function POST(request: Request) {
   try {
-    // 1. Origin check — reject cross-site form submissions.
+    // 1. Origin check, rejecting cross-site form submissions.
     const origin = request.headers.get("origin");
     const allowedOrigins = [
       "https://broncoplumbingdfw.com",
@@ -127,13 +127,13 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Valid email is required" }, { status: 400 });
     }
 
-    // 6. Persist (optional — if DATABASE_URL isn't set we still treat the
+    // 6. Persist (optional: if DATABASE_URL isn't set we still treat the
     // signup as a success, log it, and skip the welcome email. Lets the
     // form work in demo / preview before backend wiring is finished.)
     //
     // upsert so a repeat signup never errors on the unique email and a
     // previously-unsubscribed person is re-activated. We don't touch
-    // sequenceStep on update — once it's past 0 the welcome has already been
+    // sequenceStep on update, since once it's past 0 the welcome has already been
     // sent, so a repeat signup won't trigger a second welcome.
     let subscriber: { id: string; sequenceStep: number } | null = null;
     if (process.env.DATABASE_URL) {
@@ -153,16 +153,16 @@ export async function POST(request: Request) {
       return NextResponse.json({ success: true, preview: true });
     }
 
-    // 7. Fire the welcome email on first signup — this is the ONLY email the
+    // 7. Fire the welcome email on first signup. This is the ONLY email the
     // newsletter sends. There is no drip / follow-up sequence. Only when
     // sequenceStep is still 0, so a repeat signup never gets a second welcome.
     // Advancing to 1 below just marks "welcome sent".
     if (subscriber.sequenceStep === 0) {
       const resend = getResend();
       if (!resend) {
-        // No Resend key configured — the signup is saved, but we can't send.
+        // No Resend key configured, so the signup is saved, but we can't send.
         // Leave sequenceStep at 0 so the welcome goes out once email is wired up.
-        console.warn(`[SUBSCRIBE_EMAIL_SKIP] Resend not configured — saved ${name} <${email}>, welcome email pending.`);
+        console.warn(`[SUBSCRIBE_EMAIL_SKIP] Resend not configured. Saved ${name} <${email}>, welcome email pending.`);
         return NextResponse.json({ success: true, preview: true });
       }
 
@@ -192,7 +192,7 @@ export async function POST(request: Request) {
           data: { sequenceStep: 1, lastEmailAt: new Date() },
         });
       } catch (emailErr) {
-        // Don't fail the signup — they're saved in the DB. The welcome stays
+        // Don't fail the signup, they're saved in the DB. The welcome stays
         // pending at step 0 and can be retried.
         console.error(`[SUBSCRIBE_EMAIL_FAIL] Saved ${email} but welcome email failed:`, emailErr);
       }
@@ -200,7 +200,7 @@ export async function POST(request: Request) {
 
     return NextResponse.json({ success: true });
   } catch (error) {
-    // Log server-side only — don't leak details to client
+    // Log server-side only so we don't leak details to client
     console.error("Subscribe error:", error);
     return NextResponse.json({ error: "Failed to subscribe" }, { status: 500 });
   }

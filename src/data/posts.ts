@@ -1,5 +1,5 @@
 /**
- * Blog posts — drives /blog, the sitemap, llms.txt, and BlogPosting
+ * Blog posts. Drives /blog, the sitemap, llms.txt, and BlogPosting
  * structured data. Answer-first, visibly dated content aimed at DFW
  * homeowners searching for plumbing help.
  *
@@ -14,7 +14,7 @@ export type Post = {
   seoTitle: string;
   /** Under 160 characters. */
   seoDescription: string;
-  /** ISO date — rendered visibly and in schema */
+  /** ISO date, rendered visibly and in schema */
   datePublished: string;
   dateModified?: string;
   excerpt: string;

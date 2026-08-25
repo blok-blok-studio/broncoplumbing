@@ -136,7 +136,7 @@ export async function POST(request: Request) {
     const address = sanitizeString(raw.address, MAX_ADDRESS_LENGTH);
     const timing = sanitizeString(raw.timing, MAX_TIMING_LENGTH);
     const message = sanitizeString(raw.message, MAX_MESSAGE_LENGTH);
-    // A2P 10DLC consent record. Only an explicit true counts as opt-in — a
+    // A2P 10DLC consent record. Only an explicit true counts as opt-in. A
     // missing or truthy-ish value must never be read as consent.
     const smsConsent = raw.smsConsent === true;
 
@@ -194,7 +194,7 @@ export async function POST(request: Request) {
 
     const resend = getResend();
     if (!resend) {
-      console.warn(`[CONTACT_EMAIL_SKIP] Resend not configured — submission saved to DB. Name: ${name}, Email: ${email}`);
+      console.warn(`[CONTACT_EMAIL_SKIP] Resend not configured. Submission saved to DB. Name: ${name}, Email: ${email}`);
       return NextResponse.json({ success: true, preview: true });
     }
 
@@ -205,12 +205,12 @@ export async function POST(request: Request) {
       from: `Bronco Plumbing <${fromEmail}>`,
       replyTo: replyToEmail,
       to: email,
-      subject: "Got your request — Bronco Plumbing will be in touch",
+      subject: "Got your request. Bronco Plumbing will be in touch",
       html,
       text,
     });
 
-    // 7. Notify Colton — structured for fast triage on his phone
+    // 7. Notify Colton, structured for fast triage on his phone
     const subjectCategory = category.length > 50 ? category.slice(0, 47) + "..." : category;
     const adminText = [
       `New quote request from ${name}`,
@@ -219,7 +219,7 @@ export async function POST(request: Request) {
       `  Name: ${name}`,
       `  Email: ${email}`,
       `  Phone: ${phone || "(not provided)"}`,
-      `  Texts OK: ${smsConsent && phone ? "YES — opted in on the web form" : "NO — do not text, call only"}`,
+      `  Texts OK: ${smsConsent && phone ? "YES, opted in on the web form" : "NO, do not text. Call only"}`,
       ``,
       `JOB`,
       `  Category: ${category}`,
@@ -236,7 +236,7 @@ export async function POST(request: Request) {
       from: `Bronco Plumbing Site <${fromEmail}>`,
       replyTo: email,
       to: replyToEmail,
-      subject: `New quote request: ${subjectCategory} — ${name}`,
+      subject: `New quote request: ${subjectCategory} from ${name}`,
       text: adminText,
     });
 

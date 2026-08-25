@@ -3,7 +3,7 @@ import { SERVICES, SERVICE_AREA } from "@/lib/data";
 import { posts } from "@/data/posts";
 
 /**
- * llms.txt — Markdown site summary for LLM consumers (llmstxt.org spec).
+ * llms.txt. Markdown site summary for LLM consumers (llmstxt.org spec).
  * Kept in sync with site data: services from src/lib/data.ts, articles from
  * src/data/posts.ts. robots.txt already welcomes AI crawlers; this gives
  * them a clean, current summary to cite.

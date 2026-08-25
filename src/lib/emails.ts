@@ -21,7 +21,7 @@ const BRAND_DARK = "#0a0a0a";
 export type EmailContent = { html: string; text: string };
 
 // Shared dark header with the Bronco logo. PNG (not the site's webp) for
-// email-client compatibility — Outlook and older clients don't render webp.
+// email-client compatibility. Outlook and older clients don't render webp.
 // Square 480px source rendered at 96px gives a crisp retina mark.
 function headerHtml() {
  return `<div style="background:${BRAND_DARK}; padding: 20px 32px; border-bottom: 4px solid ${BRAND_COLOR}; text-align:center;">
@@ -214,7 +214,7 @@ ${SITE_URL}`;
 }
 
 /* ── Sequence config ──
- * Welcome email only. The newsletter sends a single welcome on signup — no
+ * Welcome email only. The newsletter sends a single welcome on signup, no
  * drip follow-ups. SEQUENCE stays an array so the subscribe route's SEQUENCE[0]
  * lookup is unchanged, but there is no cron and no steps 2+. */
 export const SEQUENCE = [

@@ -17,7 +17,7 @@ async function unsubscribeEmail(email: string): Promise<{ ok: boolean; message: 
   try {
     const subscriber = await prisma.subscriber.findUnique({ where: { email } });
     if (!subscriber) {
-      // Return 200 anyway — don't leak which addresses are in the list
+      // Return 200 anyway so we don't leak which addresses are in the list
       return { ok: true, message: "Unsubscribed." };
     }
 
@@ -65,7 +65,7 @@ function validate(request: Request): { email: string } | { error: string; status
   return { email };
 }
 
-// Simple styled HTML confirmation page — doesn't depend on the React app,
+// Simple styled HTML confirmation page that doesn't depend on the React app,
 // so the CSP is irrelevant here.
 function renderPage(title: string, body: string) {
   return `<!doctype html>
@@ -74,7 +74,7 @@ function renderPage(title: string, body: string) {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex, nofollow" />
-    <title>${title} — Bronco Plumbing</title>
+    <title>${title} | Bronco Plumbing</title>
     <style>
       body { margin: 0; min-height: 100vh; background: #0C0C0C; color: #F0EDE6;
              font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;

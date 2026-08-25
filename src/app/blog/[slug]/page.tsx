@@ -155,7 +155,7 @@ export default async function BlogPostPage({ params }: Props) {
       <article className="bg-[color:var(--bg-primary)]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
 
-          {/* Answer-first summary — direct, self-contained, cite-ready */}
+          {/* Answer-first summary: direct, self-contained, cite-ready */}
           <div className="mb-12 sm:mb-16 p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-[color:var(--bg-elevated)] to-white border border-[color:var(--border-subtle)]">
             <p className="text-[11px] font-bold tracking-[0.25em] uppercase text-[color:var(--brand-blue)] mb-3">
               The Short Answer

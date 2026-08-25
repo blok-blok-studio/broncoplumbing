@@ -3,7 +3,7 @@ import crypto from "node:crypto";
 /**
  * HMAC-signed unsubscribe tokens.
  *
- * We don't store tokens in the DB — instead we sign `email` with a server
+ * We don't store tokens in the DB. Instead we sign `email` with a server
  * secret and verify the signature on click. This means the link is stable
  * per-email (no DB write needed on send) and cannot be forged without
  * knowing the secret.
@@ -18,13 +18,13 @@ function getSecret(): string {
   const secret =
     process.env.UNSUBSCRIBE_SECRET ||
     process.env.CRON_SECRET ||
-    // Dev-only fallback — will throw on prod-like envs so we never accidentally
+    // Dev-only fallback that will throw on prod-like envs so we never accidentally
     // ship with an unguessable-but-hardcoded secret.
     (process.env.NODE_ENV === "production" ? "" : "dev-secret-not-for-prod");
 
   if (!secret) {
     throw new Error(
-      "Neither UNSUBSCRIBE_SECRET nor CRON_SECRET is configured — unsubscribe tokens cannot be signed"
+      "Neither UNSUBSCRIBE_SECRET nor CRON_SECRET is configured. Unsubscribe tokens cannot be signed"
     );
   }
   return secret;

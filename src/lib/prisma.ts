@@ -8,7 +8,7 @@ const globalForPrisma = globalThis as unknown as {
 function createPrismaClient() {
   const connectionString = process.env.DATABASE_URL;
   if (!connectionString) {
-    // No DB configured — return a client with a dummy adapter
+    // No DB configured, so return a client with a dummy adapter
     // Queries will fail but builds won't crash
     const adapter = new PrismaPg({ connectionString: "postgresql://localhost:5432/dummy" });
     return new PrismaClient({ adapter });
