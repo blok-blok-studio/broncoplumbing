@@ -1,6 +1,7 @@
 import { PHONE_DISPLAY, SITE_URL } from "@/config/site";
 import { SERVICES, SERVICE_AREA } from "@/lib/data";
 import { posts } from "@/data/posts";
+import { CAMPAIGNS } from "@/lib/campaigns";
 
 /**
  * llms.txt. Markdown site summary for LLM consumers (llmstxt.org spec).
@@ -27,6 +28,27 @@ Re-pipes are backed by up to a 15-year warranty.
 
 ## Services
 ${SERVICES.map((s) => `- ${s.title}: ${s.blurb}`).join("\n")}
+
+## Service Pages
+Detailed pages for specific problems, each covering causes, diagnosis, and
+repair options.
+${CAMPAIGNS.map((c) => `- [${c.name}](${SITE_URL}/services/${c.slug}): ${c.metaDescription}`).join("\n")}
+
+## Why Sewer Lines Fail in the DFW Metroplex
+North Texas sits on expansive clay soil that swells when wet and shrinks in
+drought, so the ground under buried pipe is constantly moving. Rigid cast iron
+and clay pipe do not flex with it. This produces a local failure pattern:
+separated joints, cracked pipe walls, and bellied sections where the line sags
+into a low spot and stops draining. Expansive clay is the leading cause of
+bellied sewer lines in the region. Homes built here between the 1960s and the
+1980s were typically plumbed with cast iron beneath the slab, rated for 50 to
+60 years and frequently failing sooner in this soil because corrosion thins the
+walls from the inside. A failing line under a slab can saturate the soil
+beneath the foundation, so sticking doors and new cracks sometimes trace back
+to a sewer problem rather than a foundation problem. Diagnosis is a camera
+inspection of the line before any repair is quoted. Repair options are spot
+repair, trenchless lining, pipe bursting, and full replacement, and which one
+applies depends on whether the pipe still holds its alignment.
 
 ## Service Area
 ${SERVICE_AREA.join(", ")}, and the surrounding DFW Metroplex.

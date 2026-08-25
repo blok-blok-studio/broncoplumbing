@@ -37,7 +37,7 @@ export const metadata: Metadata = {
  template: "%s | Bronco Plumbing",
  },
  description:
- "Licensed plumbing for the DFW Metroplex. Residential repair, water heaters, drain and sewer service, slab leaks, gas lines, and whole-home re-pipes. Honest pricing, fast response, the job done right the first time.",
+ "Licensed plumbing for the DFW Metroplex. Water heaters, drain and sewer, slab leaks, gas lines, and whole-home re-pipes. Honest pricing, fast response.",
  keywords: [
   "plumber dfw",
   "plumber fort worth",

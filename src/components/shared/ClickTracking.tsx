@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect } from "react";
-import { usePathname } from "next/navigation";
 import { trackCallConversion } from "@/lib/tracking";
 
 /**
@@ -20,8 +19,6 @@ import { trackCallConversion } from "@/lib/tracking";
  * on exactly the CTAs the paid campaign depends on.
  */
 export function ClickTracking() {
-  const pathname = usePathname();
-
   useEffect(() => {
     function onClick(e: MouseEvent) {
       const target = e.target as Element | null;
@@ -30,12 +27,18 @@ export function ClickTracking() {
 
       const label = readLabel(el);
       const href = el.getAttribute("href") ?? "";
+      // Read the path at click time rather than through usePathname. That hook
+      // in a root-layout client component forces a Suspense boundary during SSR
+      // which the client tree does not match, and the resulting hydration
+      // mismatch makes React discard and re-render the page. Reading location
+      // here is also simply more accurate: it is always the current path.
+      const page = window.location.pathname;
 
       if (window.gtag) {
         window.gtag("event", "cta_click", {
           label,
           href,
-          page: pathname,
+          page,
           element: el.tagName.toLowerCase(),
         });
       }
@@ -45,13 +48,15 @@ export function ClickTracking() {
       // CallLink declares where it sits via data-call-source; anything else
       // falls back to the page it was clicked on.
       if (href.startsWith("tel:")) {
-        trackCallConversion(el.getAttribute("data-call-source") || `site:${pathname}`);
+        trackCallConversion(el.getAttribute("data-call-source") || `site:${page}`);
       }
     }
 
     document.addEventListener("click", onClick, { capture: true });
     return () => document.removeEventListener("click", onClick, { capture: true });
-  }, [pathname]);
+    // No dependencies: the listener lives on document and reads the current
+    // path per click, so it never needs re-attaching on navigation.
+  }, []);
 
   return null;
 }

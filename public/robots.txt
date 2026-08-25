@@ -1,4 +1,4 @@
-# robots.txt — Bronco Plumbing
+# robots.txt for Bronco Plumbing
 # Welcoming both traditional search and modern AI assistants.
 
 User-agent: *
