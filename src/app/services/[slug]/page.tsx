@@ -309,24 +309,13 @@ export default async function ServiceLandingPage({
                 <p className="text-xs font-bold uppercase tracking-wider text-[color:var(--text-muted)] mb-3">
                   Best for: {sol.bestFor}
                 </p>
-                <p className="text-sm text-[color:var(--text-secondary)] leading-relaxed mb-4 flex-1">
+                <p className="text-sm text-[color:var(--text-secondary)] leading-relaxed">
                   {sol.body}
-                </p>
-                <p className="font-display text-base text-[color:var(--brand-blue)] uppercase tracking-wide mt-auto pt-4 border-t border-[var(--border-subtle)]">
-                  {sol.range}
                 </p>
               </article>
             ))}
           </div>
 
-          <div className="mt-8 p-5 sm:p-7 rounded bg-gradient-to-br from-[var(--bg-elevated)] to-white border border-[var(--border-subtle)]">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[color:var(--brand-blue-deep)] mb-2">
-              Straight talk on price
-            </p>
-            <p className="text-sm sm:text-base text-[color:var(--text-secondary)] leading-relaxed">
-              {campaign.costNote}
-            </p>
-          </div>
         </div>
       </section>
 

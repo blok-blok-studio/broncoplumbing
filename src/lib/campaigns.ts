@@ -47,12 +47,8 @@ export type Campaign = {
     name: string;
     bestFor: string;
     body: string;
-    range: string;
     trenchless: boolean;
   }[];
-
-  /** Honest framing on pricing. Ranges only, since the line decides the job. */
-  costNote: string;
 
   faqs: { q: string; a: string }[];
 };
@@ -164,39 +160,33 @@ export const CAMPAIGNS: Campaign[] = [
         name: "Spot repair",
         bestFor: "One failed section, rest of the line sound",
         body: "We excavate only over the fault and replace that section. The cheapest fix by a wide margin, and the camera inspection is what tells us it is enough.",
-        range: "Typically $3,000 and up",
         trenchless: false,
       },
       {
         name: "Trenchless pipe lining",
         bestFor: "Cracks and root intrusion, pipe still in alignment",
         body: "A resin liner is pulled through the existing pipe and cured in place, forming a new pipe inside the old one. Done through the cleanout, so the yard, driveway, and landscaping stay where they are.",
-        range: "Roughly $150 to $200 per foot",
         trenchless: true,
       },
       {
         name: "Pipe bursting",
         bestFor: "Collapsed or badly deteriorated line, path still usable",
         body: "A bursting head is pulled through the old pipe, breaking it outward while drawing new pipe in behind it. Full replacement without trenching the whole run.",
-        range: "Roughly $150 to $200 per foot",
         trenchless: true,
       },
       {
         name: "Full replacement",
         bestFor: "Bellied line, or cast iron past saving",
         body: "A belly has to be re-graded, which means getting to the pipe. Same for cast iron that has corroded along its length. More disruptive, and sometimes the only honest answer.",
-        range: "Commonly $8,000 to $30,000",
         trenchless: false,
       },
     ],
 
-    costNote:
-      "Sewer work in DFW runs anywhere from about $7,000 to $48,000 depending on depth, length, and what is above the line. That spread is why we will not quote a number over the phone. Where a line can be repaired trenchless, it usually lands 10 to 25 percent under open-trench work and saves most homeowners a few thousand dollars, but the camera decides that, not the estimate.",
 
     faqs: [
       {
         q: "How much does sewer line repair cost in DFW?",
-        a: "Anywhere from roughly $3,000 for a spot repair to $30,000 or more for a full replacement under a driveway. Depth, length, and whether the line can be re-lined instead of dug up are what move the number. We camera the line first and hand you a written price rather than guessing on the phone.",
+        a: "It depends entirely on what the camera finds. A spot repair on one failed section and a full replacement under a driveway are different jobs at very different prices, and depth, length, and whether the line can be re-lined all move the number. We inspect first, then hand you a written price. Anyone quoting a sewer line over the phone is guessing.",
       },
       {
         q: "Do I have to dig up my whole yard?",
