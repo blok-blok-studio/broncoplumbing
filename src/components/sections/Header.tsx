@@ -68,9 +68,13 @@ export function Header() {
               priority
             />
           </motion.div>
+          {/* Always the full name. This used to collapse to "B PLUMBING" below
+              400px, which covered iPhone SE, mini, 14 and 15 and most Android,
+              so the majority of mobile visitors saw an abbreviation instead of
+              the brand. Measured at 320, 360 and 375: the full name fits with
+              no overflow. */}
           <span className="font-display text-base sm:text-xl tracking-wide whitespace-nowrap truncate">
-            <span className="text-chrome hidden xs:inline">BRONCO </span>
-            <span className="text-chrome xs:hidden">B </span>
+            <span className="text-chrome">BRONCO </span>
             <span className="text-[color:var(--brand-blue-bright)]">PLUMBING</span>
           </span>
         </a>
