@@ -149,6 +149,7 @@ export async function POST(request: Request) {
           timing: timing || null,
           message,
           ip,
+          smsConsent,
         },
       });
     } catch (dbErr) {
