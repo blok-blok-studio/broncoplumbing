@@ -82,13 +82,22 @@ export function Services() {
                 ))}
               </ul>
               {service.href && (
-                <Link
-                  href={service.href}
-                  className="relative mt-4 inline-flex items-center gap-2 text-xs font-display uppercase tracking-wider text-[color:var(--brand-blue)] hover:gap-3 transition-all cursor-pointer"
-                >
-                  See details
-                  <ArrowRightIcon className="w-3.5 h-3.5" />
-                </Link>
+                <>
+                  {/* Covers the whole card so any part of it is the link, while
+                      the visible cue only appears on hover or keyboard focus. */}
+                  <Link
+                    href={service.href}
+                    aria-label={`${service.title}: see details`}
+                    className="absolute inset-0 z-10 cursor-pointer rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--brand-blue)]"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="relative mt-4 inline-flex items-center gap-2 text-xs font-display uppercase tracking-wider text-[color:var(--brand-blue)] opacity-0 -translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:translate-y-0 transition-all duration-300"
+                  >
+                    See details
+                    <ArrowRightIcon className="w-3.5 h-3.5" />
+                  </span>
+                </>
               )}
             </motion.article>
           ))}

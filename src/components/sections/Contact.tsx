@@ -3,9 +3,9 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { fadeUp, staggerContainer } from "@/lib/animations";
-import { PHONE_DISPLAY, PHONE_HREF, OWNER_EMAIL } from "@/config/site";
+import { PHONE_DISPLAY, PHONE_HREF } from "@/config/site";
 import { SERVICE_CATEGORIES, TIMING_OPTIONS } from "@/lib/data";
-import { PhoneIcon, MapIcon, ClockIcon, ChatIcon, ArrowRightIcon, CheckCircleIcon } from "@/components/icons";
+import { PhoneIcon, MapIcon, ClockIcon, ArrowRightIcon, CheckCircleIcon } from "@/components/icons";
 
 export function Contact() {
   const [name, setName] = useState("");
@@ -113,17 +113,6 @@ export function Contact() {
                 <div className="font-display text-xl sm:text-2xl text-[color:var(--text-primary)]">Available 24/7</div>
                 <div className="text-xs sm:text-sm text-[color:var(--text-muted)]">Any day, any hour</div>
               </div>
-            </motion.li>
-            <motion.li variants={fadeUp}>
-              <a href={`mailto:${OWNER_EMAIL}`} className="flex items-center gap-4 group cursor-pointer">
-                <ChatIcon className="w-5 h-5 sm:w-7 sm:h-7 text-[color:var(--brand-blue)] group-hover:scale-110 transition-transform shrink-0" />
-                <div>
-                  <div className="text-[10px] sm:text-xs uppercase tracking-wider text-[color:var(--text-muted)] font-bold">Email</div>
-                  <div className="font-display text-lg sm:text-xl text-[color:var(--text-primary)] group-hover:text-[color:var(--brand-blue)] transition-colors">
-                    {OWNER_EMAIL}
-                  </div>
-                </div>
-              </a>
             </motion.li>
           </motion.ul>
         </motion.div>

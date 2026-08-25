@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { PHONE_DISPLAY, PHONE_HREF, FB_URL, IG_URL, OWNER_EMAIL } from "@/config/site";
+import { PHONE_DISPLAY, PHONE_HREF, FB_URL, IG_URL } from "@/config/site";
 import { FacebookIcon, InstagramIcon } from "@/components/icons";
 
 export function Footer() {
@@ -33,11 +33,6 @@ export function Footer() {
               <li className="text-white/60">Blue Mound, TX</li>
               <li className="text-white/60">Available 24/7</li>
               <li>
-                <a href={`mailto:${OWNER_EMAIL}`} className="hover:text-[color:var(--brand-blue-bright)] transition-colors cursor-pointer">
-                  {OWNER_EMAIL}
-                </a>
-              </li>
-              <li>
                 <a href={FB_URL} target="_blank" rel="noopener noreferrer" className="hover:text-[color:var(--brand-blue-bright)] transition-colors inline-flex items-center gap-2 cursor-pointer">
                   <FacebookIcon className="w-4 h-4" /> Facebook
                 </a>
@@ -67,7 +62,6 @@ export function Footer() {
           <p>© {new Date().getFullYear()} Bronco Plumbing · Blue Mound, TX</p>
           <div className="flex items-center gap-4">
             <p>Licensed & insured in Texas</p>
-            <Link href="/services/sewer-repair" className="hover:text-white/70 transition-colors">Sewer Line Repair</Link>
             <Link href="/blog" className="hover:text-white/70 transition-colors">Blog</Link>
             <a href="/privacy" className="hover:text-white/70 transition-colors">Privacy Policy</a>
             <a href="/terms" className="hover:text-white/70 transition-colors">Terms</a>

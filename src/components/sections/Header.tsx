@@ -92,13 +92,6 @@ export function Header() {
             </a>
           ))}
           <Link
-            href="/services/sewer-repair"
-            className="relative hover:text-white transition-colors cursor-pointer group"
-          >
-            Sewer Repair
-            <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[color:var(--brand-blue-bright)] group-hover:w-full transition-all duration-300" />
-          </Link>
-          <Link
             href="/blog"
             className="relative hover:text-white transition-colors cursor-pointer group"
           >
