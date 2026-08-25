@@ -4,6 +4,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { SERVICE_AREA } from "@/lib/data";
 import { GOOGLE_ADS_ID } from "@/lib/tracking";
+import { ClickTracking } from "@/components/shared/ClickTracking";
 import "./globals.css";
 
 const oswald = Oswald({
@@ -261,6 +262,7 @@ export default async function RootLayout({
  >
  Skip to main content
  </a>
+ <ClickTracking />
  <main id="main">{children}</main>
  <Analytics />
  <SpeedInsights />
