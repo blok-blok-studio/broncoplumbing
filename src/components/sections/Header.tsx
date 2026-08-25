@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback } from "react";
+import { usePathname } from "next/navigation";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { PHONE_DISPLAY, PHONE_HREF } from "@/config/site";
 import { PhoneIcon } from "@/components/icons";
@@ -32,6 +33,11 @@ export function Header() {
   const bgOpacity = useTransform(scrollY, [0, 80], [0.7, 0.95]);
   const backgroundColor = useTransform(bgOpacity, (v) => `rgba(10, 10, 10, ${v})`);
   const scrollTo = useSmoothScroll();
+  // The section anchors only exist on the homepage. Anywhere else (the campaign
+  // landing pages, /thank-you, /blog) they have to navigate home first, or the
+  // nav silently does nothing.
+  const pathname = usePathname();
+  const isHome = pathname === "/";
 
   return (
     <motion.header
@@ -40,8 +46,9 @@ export function Header() {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-3">
         <a
-          href="#top"
+          href={isHome ? "#top" : "/"}
           onClick={(e) => {
+            if (!isHome) return;
             e.preventDefault();
             window.scrollTo({ top: 0, behavior: "smooth" });
           }}
@@ -72,8 +79,9 @@ export function Header() {
           {NAV_LINKS.map((link) => (
             <a
               key={link.id}
-              href={`#${link.id}`}
+              href={isHome ? `#${link.id}` : `/#${link.id}`}
               onClick={(e) => {
+                if (!isHome) return;
                 e.preventDefault();
                 scrollTo(link.id);
               }}
@@ -83,6 +91,13 @@ export function Header() {
               <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[color:var(--brand-blue-bright)] group-hover:w-full transition-all duration-300" />
             </a>
           ))}
+          <Link
+            href="/services/sewer-repair"
+            className="relative hover:text-white transition-colors cursor-pointer group"
+          >
+            Sewer Repair
+            <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[color:var(--brand-blue-bright)] group-hover:w-full transition-all duration-300" />
+          </Link>
           <Link
             href="/blog"
             className="relative hover:text-white transition-colors cursor-pointer group"

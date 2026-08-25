@@ -64,6 +64,16 @@ function getResend() {
   return new Resend(key);
 }
 
+/**
+ * True when Postgres rejected the write because a column in the Prisma schema
+ * does not exist yet. Prisma surfaces this as P2022, and as a raw 42703 when
+ * the failure happens below the query engine.
+ */
+function isUnknownColumnError(err: unknown): boolean {
+  const e = err as { code?: string; meta?: { column?: string } } | null;
+  return e?.code === "P2022" || e?.code === "42703";
+}
+
 export async function POST(request: Request) {
   try {
     // 1. Origin check
@@ -148,22 +158,38 @@ export async function POST(request: Request) {
     const firstName = name.split(" ")[0];
 
     // Persist to DB regardless of email config so leads are never lost
+    const contactData = {
+      name,
+      email,
+      phone: phone || null,
+      category,
+      address: address || null,
+      timing: timing || null,
+      message,
+      ip,
+    };
     try {
-      await prisma.contact.create({
-        data: {
-          name,
-          email,
-          phone: phone || null,
-          category,
-          address: address || null,
-          timing: timing || null,
-          message,
-          ip,
-          smsConsent,
-        },
-      });
+      await prisma.contact.create({ data: { ...contactData, smsConsent } });
     } catch (dbErr) {
-      console.error("[CONTACT_DB_ERROR]", dbErr);
+      // The schema can be ahead of the database: this app has no migration
+      // step in its build, so a deploy that adds a column lands before the
+      // column does. Without this retry every lead in that window is written
+      // nowhere while the caller still sees a success. Consent is recorded in
+      // the log line so it is not lost either.
+      if (isUnknownColumnError(dbErr)) {
+        console.error(
+          `[CONTACT_DB_SCHEMA_LAG] Contact.smsConsent missing from the database. ` +
+            `Saved without it. Consent was ${smsConsent}. ` +
+            `Run prisma/sql/2026-08-25-add-contact-sms-consent.sql to fix.`,
+        );
+        try {
+          await prisma.contact.create({ data: contactData });
+        } catch (retryErr) {
+          console.error("[CONTACT_DB_ERROR]", retryErr);
+        }
+      } else {
+        console.error("[CONTACT_DB_ERROR]", dbErr);
+      }
     }
 
     const resend = getResend();
