@@ -57,7 +57,7 @@ export function CampaignQuoteForm({
       // never be counted as a lead. Both of these are staged first: the source
       // proves the visit followed a submission, and the identity feeds enhanced
       // conversions when the tag fires on the next page.
-      setLeadIdentity({ email, phone });
+      setLeadIdentity({ email });
       rememberLeadSource(source);
       router.push("/thank-you");
     } catch {

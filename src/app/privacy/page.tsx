@@ -33,7 +33,11 @@ const sections = [
       },
       {
         sub: "Analytics",
-        body: "We use Vercel Analytics, a privacy-first analytics service. It collects anonymized data about page visits. No cookies, no cross-site tracking, no personally identifiable information.",
+        body: "We use Vercel Analytics, which collects anonymized data about page visits without cookies. We also use Google Analytics, which does set cookies and records how visitors move through the site so we can see which pages help people and which do not.",
+      },
+      {
+        sub: "Advertising measurement",
+        body: "When we run Google Ads, we measure which ads lead to real enquiries. If you submit our quote form after arriving from an ad, we send Google a scrambled, one-way version of your email address so it can match your enquiry to the ad you clicked. Google cannot read your address from it, we send nothing else, and we do not send your phone number. This is measurement, not marketing: it tells us an ad worked, it does not add you to any advertising list.",
       },
     ],
   },
@@ -51,7 +55,7 @@ const sections = [
       },
       {
         sub: "No selling, no sharing",
-        body: "We do not sell, rent, or share your personal information with any third party for marketing purposes. Period.",
+        body: "We do not sell or rent your personal information, and we do not hand it to anyone to market to you. The only thing that leaves us is described under Advertising measurement above: a scrambled version of your email address, sent to Google purely so we can tell which ad brought you here.",
       },
     ],
   },
@@ -127,7 +131,11 @@ const sections = [
     content: [
       {
         sub: "Our use",
-        body: "Bronco Plumbing does not use advertising cookies, tracking pixels, or third-party analytics cookies. Vercel Analytics operates without cookies.",
+        body: "Vercel Analytics runs without cookies. Google Analytics sets cookies to recognise a returning visit and work out where our traffic comes from. While a Google Ads campaign is running, Google also sets a cookie that connects an ad click to an enquiry so we can tell which ads are worth paying for.",
+      },
+      {
+        sub: "Turning them off",
+        body: "You can block or delete cookies in your browser settings at any time, and browsers with tracking protection will already be blocking some of these. Nothing on this site stops working if you do. The quote form and the phone number work either way.",
       },
       {
         sub: "Third-party embeds",
