@@ -1,52 +1,68 @@
 /**
- * Conversion tracking for paid campaigns.
+ * Google Ads conversion tracking for the paid campaign pages.
  *
- * Both IDs are read from env and every helper no-ops when its ID is unset, so
- * the pages ship and run correctly before the Google Ads account and the Meta
- * pixel exist. Fill the env vars in when the campaign is built and the tags
- * start firing with no code change.
+ * Every ID is read from env and each helper no-ops when its ID is unset, so
+ * the pages ship and run correctly before the Google Ads account exists. Fill
+ * the env vars in when the campaign is built and the tags start firing with no
+ * code change.
  *
  *   NEXT_PUBLIC_GOOGLE_ADS_ID          e.g. AW-123456789
- *   NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL  the conversion action's label
- *   NEXT_PUBLIC_META_PIXEL_ID          e.g. 1234567890
+ *   NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL  conversion label for a form submission
+ *   NEXT_PUBLIC_GOOGLE_ADS_CALL_LABEL  conversion label for a phone-number tap
  */
 
 export const GOOGLE_ADS_ID = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID ?? "";
 export const GOOGLE_ADS_LEAD_LABEL = process.env.NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL ?? "";
-export const META_PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID ?? "";
+export const GOOGLE_ADS_CALL_LABEL = process.env.NEXT_PUBLIC_GOOGLE_ADS_CALL_LABEL ?? "";
 
 type Gtag = (...args: unknown[]) => void;
-type Fbq = (...args: unknown[]) => void;
 
 declare global {
   interface Window {
     gtag?: Gtag;
-    fbq?: Fbq;
   }
 }
 
+function sendConversion(label: string, transactionId: string) {
+  if (!window.gtag || !GOOGLE_ADS_ID || !label) return;
+  window.gtag("event", "conversion", {
+    send_to: `${GOOGLE_ADS_ID}/${label}`,
+    transaction_id: transactionId,
+  });
+}
+
 /**
- * Fires the lead conversion on both networks. Safe to call more than once per
- * page view; Google de-duplicates on the transaction id we pass.
+ * Form-submission conversion. Fired from /thank-you, which is only reachable
+ * after the API accepts a submission.
  */
 export function trackLeadConversion(source: string) {
   if (typeof window === "undefined") return;
 
-  if (window.gtag && GOOGLE_ADS_ID && GOOGLE_ADS_LEAD_LABEL) {
-    window.gtag("event", "conversion", {
-      send_to: `${GOOGLE_ADS_ID}/${GOOGLE_ADS_LEAD_LABEL}`,
-      // Stable per page view so a refresh of /thank-you is not counted twice.
-      transaction_id: getPageViewId(),
-    });
-  }
+  // Stable per page view so a refresh of /thank-you is not counted twice.
+  sendConversion(GOOGLE_ADS_LEAD_LABEL, getPageViewId());
 
-  // GA4 always gets the lead event, independent of whether Ads is configured.
   if (window.gtag) {
     window.gtag("event", "generate_lead", { source });
   }
+}
 
-  if (window.fbq && META_PIXEL_ID) {
-    window.fbq("track", "Lead", { source });
+/**
+ * Phone-tap conversion.
+ *
+ * Most plumbing leads call rather than fill in a form, so without this the
+ * campaign reports a fraction of the conversions it actually produced and the
+ * bidding optimises against bad data. Counted as an intent signal: it fires on
+ * the tap, which is the last thing the page can observe. Whether the call
+ * connected is a Google Ads call-reporting question, not a website one.
+ */
+export function trackCallConversion(source: string) {
+  if (typeof window === "undefined") return;
+
+  // Per-tap id: two taps are two intents and both should count.
+  sendConversion(GOOGLE_ADS_CALL_LABEL, `call-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`);
+
+  if (window.gtag) {
+    window.gtag("event", "phone_tap", { source });
   }
 }
 

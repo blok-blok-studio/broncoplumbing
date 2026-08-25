@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { PHONE_DISPLAY, PHONE_HREF } from "@/config/site";
 import { TIMING_OPTIONS } from "@/lib/data";
-import { rememberLeadSource } from "@/lib/tracking";
+import { rememberLeadSource, trackCallConversion } from "@/lib/tracking";
 import { ArrowRightIcon, PhoneIcon } from "@/components/icons";
 
 /**
@@ -201,6 +201,7 @@ export function CampaignQuoteForm({
         </motion.button>
         <a
           href={PHONE_HREF}
+          onClick={() => trackCallConversion(`${source}:form`)}
           className="btn-outline px-6 py-4 rounded text-base inline-flex items-center justify-center gap-2 sm:w-auto"
         >
           <PhoneIcon className="w-4 h-4" />

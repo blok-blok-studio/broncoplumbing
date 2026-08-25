@@ -3,12 +3,13 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CAMPAIGNS, getCampaign } from "@/lib/campaigns";
 import { SERVICE_AREA, TESTIMONIALS } from "@/lib/data";
-import { PHONE_DISPLAY, PHONE_HREF, SITE_URL, BUSINESS_NAME } from "@/config/site";
+import { PHONE_DISPLAY, SITE_URL, BUSINESS_NAME } from "@/config/site";
 import { Header } from "@/components/sections/Header";
 import { Footer } from "@/components/sections/Footer";
 import { StickyMobileCallBar } from "@/components/sections/StickyMobileCallBar";
 import { CampaignQuoteForm } from "@/components/sections/CampaignQuoteForm";
 import { ReviewCard } from "@/components/shared/ReviewCard";
+import { CallLink } from "@/components/shared/CallLink";
 import { PhoneIcon, CheckIcon, ArrowRightIcon } from "@/components/icons";
 
 export function generateStaticParams() {
@@ -147,13 +148,13 @@ export default async function ServiceLandingPage({
             </p>
 
             <div className="flex flex-col sm:flex-row gap-3 mb-8">
-              <a
-                href={PHONE_HREF}
+              <CallLink
+                source={`ppc:${campaign.slug}:hero`}
                 className="btn-cta px-6 py-4 rounded text-base inline-flex items-center justify-center gap-3"
               >
                 <PhoneIcon className="w-5 h-5" />
                 Call {PHONE_DISPLAY}
-              </a>
+              </CallLink>
               <a
                 href="#quote"
                 className="btn-ghost px-6 py-4 rounded text-base inline-flex items-center justify-center gap-3"
@@ -323,13 +324,13 @@ export default async function ServiceLandingPage({
             Serving {SERVICE_AREA.slice(0, 6).join(", ")}, and the rest of the DFW Metroplex.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <a
-              href={PHONE_HREF}
+            <CallLink
+              source={`ppc:${campaign.slug}:footer`}
               className="btn-cta px-7 py-4 rounded text-base inline-flex items-center justify-center gap-3"
             >
               <PhoneIcon className="w-5 h-5" />
               Call {PHONE_DISPLAY}
-            </a>
+            </CallLink>
             <a
               href="#quote"
               className="btn-ghost px-7 py-4 rounded text-base inline-flex items-center justify-center gap-3"
@@ -342,7 +343,7 @@ export default async function ServiceLandingPage({
       </section>
 
       <Footer />
-      <StickyMobileCallBar />
+      <StickyMobileCallBar source={`ppc:${campaign.slug}`} />
     </>
   );
 }

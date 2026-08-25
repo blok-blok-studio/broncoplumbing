@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { PHONE_DISPLAY, PHONE_HREF, SITE_URL } from "@/config/site";
+import { PHONE_DISPLAY, SITE_URL } from "@/config/site";
 import { Header } from "@/components/sections/Header";
 import { Footer } from "@/components/sections/Footer";
 import { PhoneIcon, CheckCircleIcon } from "@/components/icons";
+import { CallLink } from "@/components/shared/CallLink";
 import { ConversionBeacon } from "./ConversionBeacon";
 
 export const metadata: Metadata = {
@@ -41,13 +42,13 @@ export default function ThankYouPage() {
           </p>
 
           <div className="flex flex-col sm:flex-row gap-3 justify-center mb-10">
-            <a
-              href={PHONE_HREF}
+            <CallLink
+              source="thank-you"
               className="btn-cta px-7 py-4 rounded text-base inline-flex items-center justify-center gap-3"
             >
               <PhoneIcon className="w-5 h-5" />
               Call {PHONE_DISPLAY}
-            </a>
+            </CallLink>
             <Link
               href="/"
               className="btn-ghost px-7 py-4 rounded text-base inline-flex items-center justify-center gap-3"
