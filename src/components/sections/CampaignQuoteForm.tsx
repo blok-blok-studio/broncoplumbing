@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { PHONE_DISPLAY, PHONE_HREF } from "@/config/site";
 import { TIMING_OPTIONS } from "@/lib/data";
-import { rememberLeadSource } from "@/lib/tracking";
+import { rememberLeadSource, setLeadIdentity } from "@/lib/tracking";
 import { ArrowRightIcon, PhoneIcon } from "@/components/icons";
 
 /**
@@ -54,7 +54,10 @@ export function CampaignQuoteForm({
         return;
       }
       // The conversion fires on /thank-you, not here, so a failed submit can
-      // never be counted as a lead.
+      // never be counted as a lead. Both of these are staged first: the source
+      // proves the visit followed a submission, and the identity feeds enhanced
+      // conversions when the tag fires on the next page.
+      setLeadIdentity({ email, phone });
       rememberLeadSource(source);
       router.push("/thank-you");
     } catch {

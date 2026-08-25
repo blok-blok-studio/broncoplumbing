@@ -17,6 +17,49 @@ export const GOOGLE_ADS_CALL_LABEL = process.env.NEXT_PUBLIC_GOOGLE_ADS_CALL_LAB
 
 type Gtag = (...args: unknown[]) => void;
 
+/**
+ * Enhanced conversions. Google matches a conversion to the ad click using
+ * first-party data the customer already gave us on the form, which recovers
+ * conversions that cookie-based matching alone misses.
+ *
+ * gtag does the SHA256 hashing itself, so raw values are passed here and never
+ * leave the browser unhashed. Google requires normalization first: trimmed,
+ * lowercased email, and phone in E.164.
+ *
+ * Requires "Enhanced conversions" to be turned on for the conversion action in
+ * the Google Ads account. Without that it is simply ignored.
+ */
+export type LeadIdentity = { email: string; phone: string };
+
+function normalizeEmail(email: string): string {
+  return email.trim().toLowerCase();
+}
+
+/** US numbers to E.164. Returns "" when the input is not a usable US number. */
+function normalizePhoneE164(phone: string): string {
+  const digits = phone.replace(/\D/g, "");
+  if (digits.length === 10) return `+1${digits}`;
+  if (digits.length === 11 && digits.startsWith("1")) return `+${digits}`;
+  return "";
+}
+
+/**
+ * Stages the customer's details on the gtag instance. gtag keeps this in memory
+ * for the session, so the conversion that fires after a client-side route
+ * change to /thank-you still picks it up, and we never put personal data into
+ * storage ourselves.
+ */
+export function setLeadIdentity({ email, phone }: LeadIdentity) {
+  if (typeof window === "undefined" || !window.gtag) return;
+  const userData: Record<string, string> = {};
+  const e = normalizeEmail(email);
+  const p = normalizePhoneE164(phone);
+  if (e) userData.email = e;
+  if (p) userData.phone_number = p;
+  if (!Object.keys(userData).length) return;
+  window.gtag("set", "user_data", userData);
+}
+
 declare global {
   interface Window {
     gtag?: Gtag;
@@ -66,7 +109,12 @@ export function trackCallConversion(source: string) {
   }
 }
 
-/** Records which campaign page a lead came from, for the thank-you page. */
+/**
+ * Records which campaign page a lead came from, and doubles as proof that a
+ * submission actually happened. /thank-you is a plain URL, so without this a
+ * bookmark, a shared link, or a crawler hitting it would report a lead that
+ * never existed and teach Smart Bidding on fiction.
+ */
 const SOURCE_KEY = "bronco:lead_source";
 
 export function rememberLeadSource(source: string) {
@@ -74,16 +122,25 @@ export function rememberLeadSource(source: string) {
   try {
     sessionStorage.setItem(SOURCE_KEY, source);
   } catch {
-    // Private mode or blocked storage. The thank-you page falls back to "unknown".
+    // Private mode or blocked storage. consumeLeadSource returns null and the
+    // conversion is skipped, which is the safe direction to fail in.
   }
 }
 
-export function readLeadSource(): string {
-  if (typeof window === "undefined") return "unknown";
+/**
+ * Returns the source once and clears it, so a refresh or a back-then-forward
+ * through /thank-you cannot report the same lead twice. Null means this visit
+ * did not follow a submission.
+ */
+export function consumeLeadSource(): string | null {
+  if (typeof window === "undefined") return null;
   try {
-    return sessionStorage.getItem(SOURCE_KEY) || "unknown";
+    const v = sessionStorage.getItem(SOURCE_KEY);
+    if (!v) return null;
+    sessionStorage.removeItem(SOURCE_KEY);
+    return v;
   } catch {
-    return "unknown";
+    return null;
   }
 }
 

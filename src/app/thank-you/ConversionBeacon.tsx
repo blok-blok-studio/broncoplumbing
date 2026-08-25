@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { trackLeadConversion, readLeadSource } from "@/lib/tracking";
+import { trackLeadConversion, consumeLeadSource } from "@/lib/tracking";
 
 /**
  * Fires the lead conversion once, on mount.
@@ -18,7 +18,10 @@ export function ConversionBeacon() {
     // transaction_id regardless, but the GA4 event is not.
     if (fired.current) return;
     fired.current = true;
-    trackLeadConversion(readLeadSource());
+    // Only a visit that followed an accepted submission counts.
+    const source = consumeLeadSource();
+    if (!source) return;
+    trackLeadConversion(source);
   }, []);
 
   return null;
