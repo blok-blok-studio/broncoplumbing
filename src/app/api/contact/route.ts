@@ -72,9 +72,19 @@ export async function POST(request: Request) {
       "https://broncoplumbingdfw.com",
       "https://www.broncoplumbingdfw.com",
       "https://broncoplumbing.vercel.app",
-      "http://localhost:3000",
     ];
-    if (!origin || !allowedOrigins.includes(origin)) {
+    // Vercel preview deployments get a generated hostname per branch, so the
+    // form would 403 on every preview without this. Production stays limited
+    // to the list above.
+    if (process.env.VERCEL_ENV === "preview" && process.env.VERCEL_URL) {
+      allowedOrigins.push(`https://${process.env.VERCEL_URL}`);
+    }
+    const isAllowed =
+      !!origin &&
+      (allowedOrigins.includes(origin) ||
+        // Local dev runs on whatever port is free.
+        (process.env.NODE_ENV !== "production" && /^http:\/\/localhost:\d+$/.test(origin)));
+    if (!isAllowed) {
       return NextResponse.json({ error: "Forbidden" }, { status: 403 });
     }
 

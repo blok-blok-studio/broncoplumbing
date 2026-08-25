@@ -3,9 +3,9 @@
 import { CheckIcon } from "@/components/icons";
 
 const ITEMS = [
-  { label: "Owner-Operated", sub: "Colton answers" },
+  { label: "Vetted Technicians", sub: "Licensed & background-checked" },
   { label: "Licensed in TX", sub: "Insured & bonded" },
-  { label: "Family-Owned", sub: "Based in Blue Mound" },
+  { label: "DFW Based", sub: "Blue Mound, Texas" },
   { label: "Same-Day Service", sub: "Most DFW calls" },
 ];
 

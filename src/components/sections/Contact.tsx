@@ -83,7 +83,7 @@ export function Contact() {
             </span>
           </motion.h2>
           <motion.p variants={fadeUp} className="text-[color:var(--text-secondary)] leading-relaxed mb-7 sm:mb-8 text-base sm:text-lg">
-            The more you can share, the faster Colton can give you a real estimate. For emergencies, just call. Phone is fastest.
+            The more you can share, the faster our team can give you a real estimate. For emergencies, just call. Phone is fastest.
           </motion.p>
 
           <motion.ul variants={staggerContainer} className="space-y-4">
@@ -143,7 +143,7 @@ export function Contact() {
                 <CheckCircleIcon className="w-12 h-12 text-[color:var(--brand-blue)] mx-auto mb-4" />
                 <h3 className="font-display text-2xl sm:text-3xl uppercase mb-2 text-[color:var(--text-primary)]">Message sent.</h3>
                 <p className="text-[color:var(--text-secondary)] text-sm sm:text-base">
-                  Colton will be in touch within 24 hours. Need it sooner?
+                  We will be in touch within 24 hours. Need it sooner?
                   <br />
                   <a href={PHONE_HREF} className="text-[color:var(--brand-blue)] font-bold hover:underline">
                     Call {PHONE_DISPLAY}
@@ -302,7 +302,7 @@ export function Contact() {
                   whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}
                   className="btn-cta w-full sm:w-auto px-7 sm:px-8 py-4 text-base inline-flex items-center justify-center gap-3 disabled:opacity-60 disabled:cursor-not-allowed"
                 >
-                  {status === "loading" ? "Sending…" : "Send to Colton"}
+                  {status === "loading" ? "Sending…" : "Send request"}
                   {status !== "loading" && <ArrowRightIcon className="w-4 h-4" />}
                 </motion.button>
                 {status === "error" && (

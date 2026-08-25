@@ -35,7 +35,7 @@ export default function Error({
         </h1>
         <p className="text-white/70 mt-6 leading-relaxed">
           An unexpected error occurred. Try refreshing — if it keeps happening,
-          give Colton a call.
+          give us a call.
         </p>
         <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
           <button

@@ -16,10 +16,32 @@ import { Contact } from "@/components/sections/Contact";
 import { Footer } from "@/components/sections/Footer";
 import { StickyMobileCallBar } from "@/components/sections/StickyMobileCallBar";
 import { SectionBridge } from "@/components/shared/SectionBridge";
+import { FAQS } from "@/lib/data";
+import { SITE_URL } from "@/config/site";
+
+/**
+ * FAQPage schema lives here rather than in the root layout so that each route
+ * carries at most one. The campaign landing pages publish their own, and two
+ * FAQPage entities on a single URL is a conflict Google resolves arbitrarily.
+ */
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": `${SITE_URL}/#faq`,
+  mainEntity: FAQS.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
+};
 
 export default function Home() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
       <ScrollProgress />
       <Header />
       <Hero />

@@ -28,16 +28,16 @@ export function About() {
             className="text-[11px] sm:text-xs font-bold tracking-[0.25em] uppercase text-[color:var(--brand-blue-deep)] mb-3 sm:mb-4 inline-flex items-center gap-2"
           >
             <span className="w-8 h-px bg-[color:var(--brand-blue-deep)]" />
-            Meet the Owner
+            About Bronco
           </motion.p>
           <motion.h2
             variants={fadeUp}
             className="font-display text-3xl sm:text-5xl lg:text-6xl text-[color:var(--text-primary)] mb-5 sm:mb-6"
           >
-            Colton Staley.
+            Built to be
             <br />
             <span className="bg-gradient-to-r from-[color:var(--brand-blue-deep)] to-[color:var(--brand-blue-bright)] bg-clip-text text-transparent">
-              Plumber first.
+              the last call.
             </span>
           </motion.h2>
           <motion.div
@@ -45,15 +45,14 @@ export function About() {
             className="space-y-4 text-base sm:text-lg text-[color:var(--text-secondary)] leading-relaxed"
           >
             <p>
-              Starting Bronco Plumbing was something Colton had been thinking about for a long time. After 6 years and
-              2,500+ homes across DFW, he wanted to build a company that treated people honestly, showed up when it said
-              it would, and actually took pride in the work. Being from this area, it means a lot to serve the same
-              communities he grew up around.
+              Bronco Plumbing was founded by Colton Staley after six years and 2,500+ homes across the Metroplex, on a
+              simple idea: build the plumbing company he would want showing up at his own house. Honest about what is
+              wrong, on time, and proud enough of the work to put a warranty behind it.
             </p>
             <p>
-              Bronco exists to give homeowners a plumber they can call without feeling pressured or taken advantage of.
-              Every call goes to Colton. Every job gets the same attention &mdash; whether it&apos;s a $150 faucet repair
-              or a $15,000 re-pipe.
+              That standard is now the company standard. Every technician who wears the Bronco name is licensed and held
+              to it, and every job gets the same attention whether it is a $150 faucet repair or a $15,000 re-pipe.
+              We are based in Blue Mound and we serve the whole DFW Metroplex.
             </p>
           </motion.div>
 
@@ -65,7 +64,7 @@ export function About() {
               className="btn-cta px-6 py-3.5 rounded text-base inline-flex items-center gap-2 w-full sm:w-auto justify-center sm:justify-start"
             >
               <PhoneIcon className="w-4 h-4" />
-              Talk to Colton
+              Talk to our team
             </motion.a>
             <motion.a
               href={FB_URL}
@@ -115,14 +114,16 @@ export function About() {
               </p>
               <div className="mt-4 sm:mt-5 flex items-center gap-3 text-xs sm:text-sm">
                 <span className="w-8 h-px bg-[color:var(--brand-blue-bright)]" />
-                <span className="uppercase tracking-[0.2em] font-bold text-white/80">Colton Staley</span>
+                <span className="uppercase tracking-[0.2em] font-bold text-white/80">
+                  Colton Staley &middot; Founder
+                </span>
               </div>
             </div>
           </motion.div>
 
           <motion.div variants={staggerContainer} className="grid grid-cols-2 gap-3">
             {[
-              { num: "6 Yrs", label: "Industry experience" },
+              { num: "6+ Yrs", label: "In DFW homes" },
               { num: "2,500+", label: "DFW homes served" },
               { num: "24/7", label: "Phone answered" },
               { num: "Up to 15-Yr", label: "Warranty" },

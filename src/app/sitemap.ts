@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { posts } from "@/data/posts";
+import { CAMPAIGNS } from "@/lib/campaigns";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://www.broncoplumbingdfw.com";
@@ -21,6 +22,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
         `${baseUrl}/work-slab-leak.webp`,
       ],
     },
+    // Campaign landing pages. /thank-you is deliberately absent: it is noindex
+    // and only reachable by submitting a form.
+    ...CAMPAIGNS.map((c) => ({
+      url: `${baseUrl}/services/${c.slug}`,
+      lastModified,
+      changeFrequency: "monthly" as const,
+      priority: 0.9,
+    })),
     {
       url: `${baseUrl}/blog`,
       lastModified,

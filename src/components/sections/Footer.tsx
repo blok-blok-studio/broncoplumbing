@@ -18,7 +18,7 @@ export function Footer() {
               </span>
             </div>
             <p className="text-sm text-white/60 leading-relaxed max-w-xs">
-              Owner-operated plumbing for the DFW Metroplex. Honest pricing, real fixes, Texas-tough work.
+              Licensed plumbing for the DFW Metroplex. Honest pricing, real fixes, Texas-tough work.
             </p>
           </div>
 
@@ -64,7 +64,7 @@ export function Footer() {
         </div>
 
         <div className="border-t border-white/5 mt-8 sm:mt-10 pt-5 sm:pt-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-3 text-xs text-white/40">
-          <p>© {new Date().getFullYear()} Bronco Plumbing · Owned & operated by Colton Staley</p>
+          <p>© {new Date().getFullYear()} Bronco Plumbing · Blue Mound, TX</p>
           <div className="flex items-center gap-4">
             <p>Licensed & insured in Texas</p>
             <Link href="/blog" className="hover:text-white/70 transition-colors">Blog</Link>

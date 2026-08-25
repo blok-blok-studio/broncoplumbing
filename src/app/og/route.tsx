@@ -125,7 +125,7 @@ export async function GET(request: Request) {
               textTransform: "uppercase",
             }}
           >
-            Owner-Operated · DFW Metroplex · Blue Mound TX
+            Licensed &amp; Insured · DFW Metroplex · Blue Mound TX
           </div>
         </div>
 

@@ -57,12 +57,12 @@ export function Why() {
             Why Bronco
           </motion.p>
           <motion.h2 variants={fadeUp} className="font-display text-3xl sm:text-5xl lg:text-6xl mb-4 sm:mb-5">
-            <span className="text-chrome">No call centers.</span>
+            <span className="text-chrome">No runaround.</span>
             <br />
             <span>No surprise charges.</span>
             <br />
             <span className="bg-gradient-to-r from-[color:var(--brand-blue)] to-[color:var(--brand-blue-bright)] bg-clip-text text-transparent">
-              Just the plumber.
+              Just the work.
             </span>
           </motion.h2>
         </motion.div>

@@ -116,8 +116,8 @@ export function Hero() {
           </motion.h1>
 
           <motion.p variants={fadeUp} className="text-base sm:text-lg md:text-xl text-white/75 max-w-xl leading-relaxed mb-6 sm:mb-8">
-            Owner-operated plumbing for Dallas and Fort Worth homeowners. Honest estimates, clean work, and the kind of
-            fix that holds up. Backed personally by Colton Staley.
+            Licensed plumbing for Dallas and Fort Worth homeowners. Honest estimates, clean work, and the kind of fix
+            that holds up. Backed by a written warranty, not a handshake.
           </motion.p>
 
           <motion.div variants={fadeUp} className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
@@ -142,7 +142,7 @@ export function Hero() {
           </motion.div>
 
           <motion.ul variants={fadeUp} className="mt-8 sm:mt-10 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-2xl">
-            {["Owner on every call", "Licensed & insured", "Upfront pricing", "Same-day service"].map((item) => (
+            {["Vetted technicians", "Licensed & insured", "Upfront pricing", "Same-day service"].map((item) => (
               <li key={item} className="flex items-start gap-2 text-xs sm:text-sm text-white/70">
                 <CheckIcon className="w-4 h-4 mt-0.5 text-[color:var(--brand-blue-bright)] shrink-0" />
                 <span>{item}</span>
@@ -189,10 +189,10 @@ export function Hero() {
               />
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black via-black/70 to-transparent p-4 sm:p-6">
                 <p className="font-display text-base sm:text-xl text-white uppercase tracking-wide leading-tight">
-                  Colton Staley
+                  Bronco Plumbing
                 </p>
                 <p className="text-[10px] sm:text-sm text-[color:var(--brand-blue-bright)] uppercase tracking-[0.2em] font-bold mt-1">
-                  Owner · DFW
+                  Serving DFW
                 </p>
               </div>
             </div>
