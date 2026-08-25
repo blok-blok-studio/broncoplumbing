@@ -37,7 +37,7 @@ const sections = [
       },
       {
         sub: "Advertising measurement",
-        body: "When we run Google Ads, we measure which ads lead to real enquiries. If you submit our quote form after arriving from an ad, we send Google a scrambled, one-way version of your email address so it can match your enquiry to the ad you clicked. Google cannot read your address from it, we send nothing else, and we do not send your phone number. This is measurement, not marketing: it tells us an ad worked, it does not add you to any advertising list.",
+        body: "When we run Google Ads, we measure which ads lead to real enquiries. If you submit our quote form after arriving from an ad, we send Google a scrambled, one-way version of your email address and phone number so it can match your enquiry to the ad you clicked. Scrambled means Google receives a fingerprint it cannot reverse: it can check whether the fingerprint matches someone who clicked an ad, and it cannot read your actual details from it. This is measurement, not marketing. It tells us an ad worked. It does not add you to any advertising list, and nobody receives your details to market to you.",
       },
     ],
   },
@@ -84,8 +84,12 @@ const sections = [
         body: "Reply STOP to any message to cancel. We stop texting that number right away and continue by phone instead. Reply HELP for help, or call the number at the bottom of this page. Reply START if you opted out and want messages again.",
       },
       {
+        sub: "Two separate permissions",
+        body: "Texts about your job and texts that promote something are different, and we ask for them separately. Ticking the box for service updates does not sign you up for offers, and you can agree to one, both, or neither. Neither is required to book work or get a quote, and either can be stopped by replying STOP.",
+      },
+      {
         sub: "Numbers are never shared",
-        body: "Mobile numbers and SMS consent are never sold, rented, or shared with third parties or affiliates for marketing purposes. Your number is used only by Bronco Plumbing to service your job, and is handled only by Twilio, the messaging provider that delivers our texts.",
+        body: "Mobile numbers and SMS consent are never sold, rented, or shared with third parties or affiliates for marketing purposes. Nobody buys your number from us and nobody else texts you. Your number is used by Bronco Plumbing to service your job, is handled by Twilio, the messaging provider that delivers our texts, and, if you arrived from one of our ads, is sent to Google only as the scrambled fingerprint described under Advertising measurement above, which is used to count that enquiry and nothing else.",
       },
     ],
   },

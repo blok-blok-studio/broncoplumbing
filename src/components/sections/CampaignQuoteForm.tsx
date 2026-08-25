@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { PHONE_DISPLAY, PHONE_HREF } from "@/config/site";
 import { TIMING_OPTIONS } from "@/lib/data";
+import { CONSENT_VERSION, SERVICE_SMS_CONSENT, MARKETING_SMS_CONSENT, SMS_TERMS_LINE, NOT_A_CONDITION_LINE } from "@/lib/consent";
 import { rememberLeadSource, setLeadIdentity } from "@/lib/tracking";
 import { ArrowRightIcon, PhoneIcon } from "@/components/icons";
 
@@ -34,6 +35,7 @@ export function CampaignQuoteForm({
   const [timing, setTiming] = useState("");
   const [message, setMessage] = useState("");
   const [smsConsent, setSmsConsent] = useState(false);
+  const [smsMarketingConsent, setSmsMarketingConsent] = useState(false);
   const [status, setStatus] = useState<"idle" | "loading" | "error">("idle");
   const [errorMsg, setErrorMsg] = useState("");
 
@@ -45,7 +47,7 @@ export function CampaignQuoteForm({
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, phone, category, address, timing, message, smsConsent }),
+        body: JSON.stringify({ name, email, phone, category, address, timing, message, smsConsent, smsMarketingConsent, consentVersion: CONSENT_VERSION }),
       });
       const data = await res.json();
       if (!res.ok) {
@@ -57,7 +59,7 @@ export function CampaignQuoteForm({
       // never be counted as a lead. Both of these are staged first: the source
       // proves the visit followed a submission, and the identity feeds enhanced
       // conversions when the tag fires on the next page.
-      setLeadIdentity({ email });
+      setLeadIdentity({ email, phone });
       rememberLeadSource(source);
       router.push("/thank-you");
     } catch {
@@ -155,37 +157,49 @@ export function CampaignQuoteForm({
           className="input-base resize-none" disabled={status === "loading"}
         />
       </div>
+      {/* Two separate consents. TCPA treats service messages and marketing
+          messages differently: marketing needs its own affirmative act, its
+          own disclosure, and can never be a condition of service. Neither box
+          is pre-checked, and one is never inferred from the other. */}
+      <div className="rounded-xl border border-[color:var(--border-subtle)] bg-[color:var(--bg-elevated)] p-4 sm:p-5 space-y-4">
+        <div>
+          <label htmlFor="lp-sms-consent" className="flex items-start gap-3 cursor-pointer">
+            <input
+              id="lp-sms-consent" type="checkbox" name="smsConsent"
+              checked={smsConsent} onChange={(e) => setSmsConsent(e.target.checked)}
+              disabled={status === "loading"}
+              className="mt-0.5 w-4 h-4 shrink-0 accent-[color:var(--brand-blue)] cursor-pointer"
+            />
+            <span className="text-sm font-bold text-[color:var(--text-primary)] leading-snug">
+              {SERVICE_SMS_CONSENT.label}
+            </span>
+          </label>
+          <p className="mt-2 pl-7 text-xs text-[color:var(--text-muted)] leading-relaxed">
+            {SERVICE_SMS_CONSENT.detail}
+          </p>
+        </div>
 
-      {/* SMS consent. A2P 10DLC requires an unchecked-by-default box, a
-          description of the messages, frequency, rates, HELP/STOP, and links to
-          Terms and Privacy. Do not pre-check this. */}
-      <div className="rounded-xl border border-[color:var(--border-subtle)] bg-[color:var(--bg-elevated)] p-4 sm:p-5">
-        <label htmlFor="lp-sms-consent" className="flex items-start gap-3 cursor-pointer">
-          <input
-            id="lp-sms-consent" type="checkbox" name="smsConsent"
-            checked={smsConsent} onChange={(e) => setSmsConsent(e.target.checked)}
-            disabled={status === "loading"}
-            className="mt-0.5 w-4 h-4 shrink-0 accent-[color:var(--brand-blue)] cursor-pointer"
-          />
-          <span className="text-sm font-bold text-[color:var(--text-primary)] leading-snug">
-            Yes, text me updates about my service request.
-          </span>
-        </label>
-        <div className="mt-3 pl-7 space-y-1.5 text-xs text-[color:var(--text-muted)] leading-relaxed">
-          <p>
-            Bronco Plumbing will send appointment confirmations, technician arrival
-            notices, and links to your quote and invoice.
+        <div className="border-t border-[color:var(--border-subtle)] pt-4">
+          <label htmlFor="lp-sms-marketing" className="flex items-start gap-3 cursor-pointer">
+            <input
+              id="lp-sms-marketing" type="checkbox" name="smsMarketingConsent"
+              checked={smsMarketingConsent} onChange={(e) => setSmsMarketingConsent(e.target.checked)}
+              disabled={status === "loading"}
+              className="mt-0.5 w-4 h-4 shrink-0 accent-[color:var(--brand-blue)] cursor-pointer"
+            />
+            <span className="text-sm font-bold text-[color:var(--text-primary)] leading-snug">
+              {MARKETING_SMS_CONSENT.label}
+            </span>
+          </label>
+          <p className="mt-2 pl-7 text-xs text-[color:var(--text-muted)] leading-relaxed">
+            {MARKETING_SMS_CONSENT.detail}
           </p>
+        </div>
+
+        <div className="border-t border-[color:var(--border-subtle)] pt-4 pl-7 space-y-1.5 text-xs text-[color:var(--text-muted)] leading-relaxed">
+          <p>{SMS_TERMS_LINE}</p>
           <p>
-            <span className="font-bold text-[color:var(--text-secondary)]">Message frequency:</span>{" "}
-            Varies by job.{" "}
-            <span className="font-bold text-[color:var(--text-secondary)]">Standard rates:</span>{" "}
-            Message and data rates may apply depending on your mobile plan.{" "}
-            <span className="font-bold text-[color:var(--text-secondary)]">Help &amp; stop:</span>{" "}
-            Reply HELP for help or STOP to cancel at any time.
-          </p>
-          <p>
-            Consent is not required to book service. See our{" "}
+            {NOT_A_CONDITION_LINE} See our{" "}
             <a href="/terms" className="text-[color:var(--brand-blue)] font-bold hover:underline">Terms of Service</a>
             {" "}and{" "}
             <a href="/privacy" className="text-[color:var(--brand-blue)] font-bold hover:underline">Privacy Policy</a>.
