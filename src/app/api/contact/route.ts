@@ -136,9 +136,20 @@ export async function POST(request: Request) {
     const address = sanitizeString(raw.address, MAX_ADDRESS_LENGTH);
     const timing = sanitizeString(raw.timing, MAX_TIMING_LENGTH);
     const message = sanitizeString(raw.message, MAX_MESSAGE_LENGTH);
-    // A2P 10DLC consent record. Only an explicit true counts as opt-in. A
-    // missing or truthy-ish value must never be read as consent.
+    // Consent records. Only an explicit true counts as opt-in: a missing or
+    // truthy-ish value must never be read as consent.
+    //
+    // These are two separate permissions under TCPA and are stored separately.
+    // smsConsent covers service messages about the job. smsMarketingConsent
+    // covers promotional outreach and needs its own affirmative act. Marketing
+    // is never inferred from service consent, and no existing customer
+    // relationship substitutes for it.
     const smsConsent = raw.smsConsent === true;
+    const smsMarketingConsent = raw.smsMarketingConsent === true;
+    // Which disclosure wording they saw. A TCPA defense rests on showing what
+    // was agreed to, and the page wording changes over time.
+    const consentVersion =
+      typeof raw.consentVersion === "string" ? raw.consentVersion.slice(0, 32) : null;
 
     if (!name || name.length < 2) {
       return NextResponse.json({ error: "Name is required" }, { status: 400 });
@@ -169,7 +180,9 @@ export async function POST(request: Request) {
       ip,
     };
     try {
-      await prisma.contact.create({ data: { ...contactData, smsConsent } });
+      await prisma.contact.create({
+        data: { ...contactData, smsConsent, smsMarketingConsent, consentVersion },
+      });
     } catch (dbErr) {
       // The schema can be ahead of the database: this app has no migration
       // step in its build, so a deploy that adds a column lands before the
@@ -177,10 +190,12 @@ export async function POST(request: Request) {
       // nowhere while the caller still sees a success. Consent is recorded in
       // the log line so it is not lost either.
       if (isUnknownColumnError(dbErr)) {
+        // Consent goes to the log so the record survives even when the
+        // column does not, since a lost opt-in cannot be recreated later.
         console.error(
-          `[CONTACT_DB_SCHEMA_LAG] Contact.smsConsent missing from the database. ` +
-            `Saved without it. Consent was ${smsConsent}. ` +
-            `Run prisma/sql/2026-08-25-add-contact-sms-consent.sql to fix.`,
+          `[CONTACT_DB_SCHEMA_LAG] A consent column is missing from the database. ` +
+            `Saved without it. service=${smsConsent} marketing=${smsMarketingConsent} ` +
+            `version=${consentVersion}. Run the pending migration in prisma/migrations.`,
         );
         try {
           await prisma.contact.create({ data: contactData });
@@ -219,7 +234,8 @@ export async function POST(request: Request) {
       `  Name: ${name}`,
       `  Email: ${email}`,
       `  Phone: ${phone || "(not provided)"}`,
-      `  Texts OK: ${smsConsent && phone ? "YES, opted in on the web form" : "NO, do not text. Call only"}`,
+      `  Service texts: ${smsConsent && phone ? "YES, opted in on the web form" : "NO, do not text. Call only"}`,
+      `  Marketing texts: ${smsMarketingConsent && phone ? "YES, opted in separately" : "NO, service messages only"}`,
       ``,
       `JOB`,
       `  Category: ${category}`,

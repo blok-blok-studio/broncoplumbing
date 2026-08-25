@@ -32,8 +32,26 @@ model Contact {
   timing     String?
   message    String
   ip         String?
-  // A2P 10DLC / TCPA consent record. False unless the submitter actively
-  // checked the box; createdAt doubles as the timestamp consent was given.
-  smsConsent Boolean  @default(false)
+
+  // Two separate consents, because TCPA treats them differently.
+  //
+  // smsConsent covers service messages about a job the customer asked for:
+  // appointment confirmations, arrival notices, the quote and invoice.
+  //
+  // smsMarketingConsent covers promotional outreach: offers, seasonal
+  // reminders, anything selling something. That needs prior express written
+  // consent, a separate affirmative act, and it can never be a condition of
+  // getting service. Never infer one from the other.
+  //
+  // False unless the submitter actively ticked that specific box.
+  smsConsent          Boolean  @default(false)
+  smsMarketingConsent Boolean  @default(false)
+
+  // The exact disclosure text shown when they consented. A TCPA defense turns
+  // on proving what someone agreed to, not merely that they agreed, and the
+  // wording on the page will change over time. createdAt and ip complete the
+  // record: what, when, from where.
+  consentVersion      String?
+
   createdAt  DateTime @default(now())
 }

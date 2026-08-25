@@ -57,15 +57,19 @@ const sections = [
     content: [
       {
         sub: "Program description",
-        body: "Bronco Plumbing sends service messages about your job: appointment confirmations, scheduling changes, a notice when your technician is on the way, and links to your quote and invoice. You can reply to any message to reach us directly.",
+        body: "Bronco Plumbing runs two separate text programs. Service messages are about a job you asked us to do: appointment confirmations, scheduling changes, a notice when your technician is on the way, and links to your quote and invoice. Promotional messages are the other kind: seasonal maintenance reminders and occasional offers. You can reply to any message to reach us directly.",
       },
       {
         sub: "How you opt in",
-        body: "You opt in by checking the text-updates box on our contact form, or by saying yes when we ask for your mobile number on a phone call. The checkbox is never pre-checked. Consent to receive texts is not a condition of booking service.",
+        body: "Each program has its own checkbox on our contact form, and neither is ever pre-checked. Agreeing to service updates does not sign you up for promotional messages, and we will not treat one as permission for the other. You can also opt in to service messages by saying yes when we ask for your mobile number on a call.",
+      },
+      {
+        sub: "Consent is never required",
+        body: "Consent to receive texts of either kind is not a condition of booking service, getting a quote, or any purchase. Decline both and we will simply call you instead.",
       },
       {
         sub: "Message frequency",
-        body: "Message frequency varies by job. A typical service call involves a handful of messages between the time you book and the time the invoice is paid.",
+        body: "Message frequency varies by job. A typical service call involves a handful of messages between the time you book and the time the invoice is paid. If you opted in to promotional messages, expect those only occasionally, a few times a year around seasonal work.",
       },
       {
         sub: "Rates",
@@ -73,7 +77,7 @@ const sections = [
       },
       {
         sub: "Opting out",
-        body: "Reply STOP to any message to cancel at any time. We stop texting that number right away and reach you by phone instead. Reply START if you have opted out and want messages again.",
+        body: "Reply STOP to any message to cancel at any time. We stop texting that number right away and reach you by phone instead. If you want to keep service updates but stop the promotional ones, reply STOP to a promotional message or just tell us, and we will remove you from that list only. Reply START if you have opted out and want messages again.",
       },
       {
         sub: "Getting help",
