@@ -26,21 +26,19 @@ type Gtag = (...args: unknown[]) => void;
  * leave the browser unhashed. Google requires normalization first: trimmed,
  * lowercased email, and phone in E.164.
  *
+ * Email only, deliberately. Google also accepts a phone number, but the SMS
+ * terms and the privacy policy both state that mobile numbers are never shared
+ * with third parties, which A2P 10DLC review looks for. Email is the primary
+ * match key anyway, so the cost of leaving phone out is small and it keeps
+ * that promise unambiguous.
+ *
  * Requires "Enhanced conversions" to be turned on for the conversion action in
  * the Google Ads account. Without that it is simply ignored.
  */
-export type LeadIdentity = { email: string; phone: string };
+export type LeadIdentity = { email: string };
 
 function normalizeEmail(email: string): string {
   return email.trim().toLowerCase();
-}
-
-/** US numbers to E.164. Returns "" when the input is not a usable US number. */
-function normalizePhoneE164(phone: string): string {
-  const digits = phone.replace(/\D/g, "");
-  if (digits.length === 10) return `+1${digits}`;
-  if (digits.length === 11 && digits.startsWith("1")) return `+${digits}`;
-  return "";
 }
 
 /**
@@ -49,15 +47,11 @@ function normalizePhoneE164(phone: string): string {
  * change to /thank-you still picks it up, and we never put personal data into
  * storage ourselves.
  */
-export function setLeadIdentity({ email, phone }: LeadIdentity) {
+export function setLeadIdentity({ email }: LeadIdentity) {
   if (typeof window === "undefined" || !window.gtag) return;
-  const userData: Record<string, string> = {};
   const e = normalizeEmail(email);
-  const p = normalizePhoneE164(phone);
-  if (e) userData.email = e;
-  if (p) userData.phone_number = p;
-  if (!Object.keys(userData).length) return;
-  window.gtag("set", "user_data", userData);
+  if (!e) return;
+  window.gtag("set", "user_data", { email: e });
 }
 
 declare global {
