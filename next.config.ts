@@ -11,7 +11,7 @@ const securityHeaders = [
   // X-Frame-Options removed in favor of CSP frame-ancestors below, which
   // allows specifying multiple permitted origins. The legacy header only
   // supports DENY/SAMEORIGIN and would override frame-ancestors in some
-  // browsers, blocking the BlokBlok Studio portfolio embed.
+  // browsers, blocking the Blok Blok Studio portfolio embed.
   // Prevent MIME sniffing
   {
     key: "X-Content-Type-Options",

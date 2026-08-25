@@ -1,10 +1,10 @@
-# CLAUDE.md — BlokBlok Site Builder
+# Blok Blok Site Builder
 
-This file provides guidance to Claude Code when working on any BlokBlok Studio client website project.
+This file provides guidance to Claude Code when working on any Blok Blok Studio client website project.
 
 ## Who We Are
 
-BlokBlok Studio is a digital agency based in Berlin. Every site we build is a premium, custom website tailored to the client's brand. We do not generate templates. Chase Haynes (CEO) has final approval on all production deployments.
+Blok Blok Studio is a digital agency based in Berlin. Every site we build is a premium, custom website tailored to the client's brand. We do not generate templates. Chase Haynes (CEO) has final approval on all production deployments.
 
 ## Tech Stack
 
@@ -70,9 +70,9 @@ Standard Sanity schemas. SEO meta on every page. Lighthouse 90+ performance, 95+
 - Reusing the same design system across different clients
 
 ### Spacing & Layout (Universal)
-- Full-bleed sections (heroes, banners, image CTAs) must have ZERO outer padding/margin — they span edge to edge
+- Full-bleed sections (heroes, banners, image CTAs) must have ZERO outer padding/margin: they span edge to edge
 - Contained sections (cards, forms, text blocks) use consistent outer padding: `py-8 sm:py-12 px-4 sm:px-6` with inner containers capped at `max-w-7xl mx-auto`
-- Never wrap a full-bleed visual section in a padded container — it creates visible gaps between the content and viewport edges
+- Never wrap a full-bleed visual section in a padded container: it creates visible gaps between the content and viewport edges
 - Adjacent dark-on-dark sections must not have visible seams; use matching backgrounds or gradients to blend
 - Section vertical rhythm: use consistent spacing tokens, never mix arbitrary values between adjacent sections
 
@@ -90,7 +90,7 @@ Standard Sanity schemas. SEO meta on every page. Lighthouse 90+ performance, 95+
 ### Design Philosophy
 - Every project gets a unique, deliberate aesthetic direction
 - Ask: "What will someone remember about this site after closing the tab?"
-- Bold maximalism and refined minimalism both work — the key is intentionality
+- Bold maximalism and refined minimalism both work: the key is intentionality
 - Dominant colors with sharp accents beat evenly-distributed palettes
 - One orchestrated page-load animation beats scattered micro-interactions
 - Break the grid intentionally. Not every section should be centered max-width prose.

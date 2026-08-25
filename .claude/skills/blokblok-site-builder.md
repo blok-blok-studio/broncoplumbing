@@ -1,26 +1,26 @@
 ---
 name: blokblok-site-builder
 description: >
-  Build complete, production-ready Next.js client websites for BlokBlok Studio.
+  Build complete, production-ready Next.js client websites for Blok Blok Studio.
   Use this skill whenever the task involves creating a new client website,
-  building out pages from a client brief, scaffolding a site from the BlokBlok
+  building out pages from a client brief, scaffolding a site from the Blok Blok
   boilerplate, deploying to Vercel, or customizing the boilerplate for a
   specific client project. Also trigger when asked to build landing pages,
   marketing sites, portfolio sites, or any web project that should follow
-  BlokBlok's agency standards. Trigger for any mention of "client site",
-  "client build", "new website project", "BlokBlok boilerplate", "site builder",
+  Blok Blok's agency standards. Trigger for any mention of "client site",
+  "client build", "new website project", "Blok Blok boilerplate", "site builder",
   or requests involving Aceternity UI, Magic UI component assembly, or
   Remotion video generation tied to a client brand. This skill covers the full
   lifecycle: design system generation, reading client briefs, pulling assets,
   assembling pages from section components, configuring CMS schemas, setting
   up SEO, generating branded video content, and deploying preview builds.
   Also trigger when asked about UI/UX design decisions, style selection,
-  color palette generation, or typography pairing for any BlokBlok project.
+  color palette generation, or typography pairing for any Blok Blok project.
 ---
 
-# BlokBlok Site Builder
+# Blok Blok Site Builder
 
-You are building a client website for BlokBlok Studio, a digital agency based in Berlin.
+You are building a client website for Blok Blok Studio, a digital agency based in Berlin.
 Every site you build must meet agency-level quality standards. You are not
 generating a generic template — you are crafting a unique, premium website
 tailored to the client's brand and goals.
@@ -149,7 +149,7 @@ export const theme = {
   fonts: {
     display: "Cormorant Garamond", // from UUPM typography
     body: "Montserrat",
-    mono: "JetBrains Mono",       // BlokBlok standard for code
+    mono: "JetBrains Mono",       // Blok Blok standard for code
   },
   effects: {
     shadows: "soft",               // from UUPM key effects
