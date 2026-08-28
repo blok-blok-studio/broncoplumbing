@@ -74,6 +74,72 @@ function isUnknownColumnError(err: unknown): boolean {
   return e?.code === "P2022" || e?.code === "42703";
 }
 
+
+/**
+ * Hands the lead to Bronco Ops so it lands in the New column on Colton's
+ * board, not just in an inbox. Ops runs its own database and cannot see this
+ * one, so the SMS consent captured on this form travels with the lead: Ops
+ * texts the customer only when smsConsent is true, and works the lead by
+ * phone otherwise.
+ *
+ * Deliberately best-effort. Ops being down, slow, or misconfigured must never
+ * cost a lead, which is already saved here and emailed to Colton by the time
+ * this runs. Failures are logged and swallowed.
+ *
+ * Ops requires a phone number (it dedupes customers on it), so a submission
+ * without one is skipped rather than sent and silently dropped.
+ */
+async function pushLeadToOps(lead: {
+  name: string;
+  phone: string;
+  email: string;
+  address: string;
+  category: string;
+  message: string;
+  timing: string;
+  smsConsent: boolean;
+}): Promise<void> {
+  const base = process.env.BRONCO_OPS_URL;
+  if (!base) return;
+  if (!lead.phone || lead.phone.replace(/\D/g, "").length < 7) {
+    console.warn("[OPS_PUSH_SKIP] No usable phone number, lead stays in email and the database only.");
+    return;
+  }
+
+  try {
+    const res = await fetch(`${base.replace(/\/$/, "")}/api/actions`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        action: "createBookingJob",
+        args: {
+          form: {
+            name: lead.name,
+            phone: lead.phone,
+            email: lead.email,
+            address: lead.address,
+            city: "",
+            service: lead.category,
+            desc: lead.message,
+            window: lead.timing,
+            source: "Website",
+            smsConsent: lead.smsConsent,
+            // Email marketing is a separate permission this form does not ask
+            // for, so Ops must never infer it from a service enquiry.
+            emailConsent: false,
+          },
+        },
+      }),
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!res.ok) {
+      console.error(`[OPS_PUSH_FAILED] Bronco Ops returned ${res.status}. Lead is saved here but is not on the board.`);
+    }
+  } catch (err) {
+    console.error("[OPS_PUSH_ERROR] Could not reach Bronco Ops. Lead is saved here but is not on the board.", err);
+  }
+}
+
 export async function POST(request: Request) {
   try {
     // 1. Origin check
@@ -254,6 +320,19 @@ export async function POST(request: Request) {
       to: replyToEmail,
       subject: `New quote request: ${subjectCategory} from ${name}`,
       text: adminText,
+    });
+
+    // Board handoff last: the lead is already durable in the database and in
+    // Colton's inbox, so nothing here can lose it.
+    await pushLeadToOps({
+      name,
+      phone,
+      email,
+      address,
+      category,
+      message,
+      timing,
+      smsConsent,
     });
 
     return NextResponse.json({ success: true });
