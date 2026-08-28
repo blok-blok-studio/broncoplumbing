@@ -245,7 +245,7 @@ export default async function ServiceLandingPage({
       </section>
 
       {/* DIAGNOSIS: how the problem gets identified */}
-      <section className="py-14 sm:py-20 px-4 sm:px-6 bg-[var(--bg-elevated)] border-t border-[var(--border-subtle)]">
+      <section className="py-14 sm:py-20 px-4 sm:px-6 bg-[var(--bg-elevated)] border-t border-[var(--border-subtle)] scroll-mt-28" id="how-it-works">
         <div className="max-w-7xl mx-auto">
           <div className="max-w-3xl mb-10 sm:mb-12">
             <p className="text-[11px] sm:text-xs font-bold tracking-[0.25em] uppercase text-[color:var(--brand-blue-deep)] mb-3 inline-flex items-center gap-2">
@@ -277,7 +277,7 @@ export default async function ServiceLandingPage({
       </section>
 
       {/* THE SOLUTIONS: what fixes it, and when each one applies */}
-      <section className="py-14 sm:py-20 px-4 sm:px-6 bg-[var(--bg-primary)]">
+      <section className="py-14 sm:py-20 px-4 sm:px-6 bg-[var(--bg-primary)] scroll-mt-28" id="repair-options">
         <div className="max-w-7xl mx-auto">
           <div className="max-w-3xl mb-10 sm:mb-12">
             <p className="text-[11px] sm:text-xs font-bold tracking-[0.25em] uppercase text-[color:var(--brand-blue-deep)] mb-3 inline-flex items-center gap-2">
@@ -320,7 +320,7 @@ export default async function ServiceLandingPage({
       </section>
 
       {/* Reviews */}
-      <section className="py-14 sm:py-20 px-4 sm:px-6 bg-[var(--bg-elevated)] border-t border-[var(--border-subtle)]">
+      <section className="py-14 sm:py-20 px-4 sm:px-6 bg-[var(--bg-elevated)] border-t border-[var(--border-subtle)] scroll-mt-28" id="reviews">
         <div className="max-w-7xl mx-auto">
           <div className="max-w-3xl mb-10">
             <p className="text-[11px] sm:text-xs font-bold tracking-[0.25em] uppercase text-[color:var(--brand-blue-deep)] mb-3 inline-flex items-center gap-2">
@@ -344,7 +344,7 @@ export default async function ServiceLandingPage({
       </section>
 
       {/* FAQ */}
-      <section className="py-14 sm:py-20 px-4 sm:px-6 bg-[var(--bg-primary)]">
+      <section className="py-14 sm:py-20 px-4 sm:px-6 bg-[var(--bg-primary)] scroll-mt-28" id="faq">
         <div className="max-w-4xl mx-auto">
           <h2 className="font-display text-3xl sm:text-5xl text-[color:var(--text-primary)] mb-8 sm:mb-10">
             Questions we get
