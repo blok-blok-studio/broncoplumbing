@@ -3,7 +3,8 @@ import { Oswald, Lato } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { SERVICE_AREA } from "@/lib/data";
-import { GOOGLE_ADS_ID } from "@/lib/tracking";
+import { GOOGLE_ADS_ID, GOOGLE_ADS_CALL_CONVERSION_ID } from "@/lib/tracking";
+import { PHONE_DISPLAY } from "@/config/site";
 import { ClickTracking } from "@/components/shared/ClickTracking";
 import "./globals.css";
 
@@ -242,6 +243,10 @@ export default async function RootLayout({
   dangerouslySetInnerHTML={{
   __html: `window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());gtag('config', 'G-SSKP6X0DSV');${
    GOOGLE_ADS_ID ? `gtag('config', '${GOOGLE_ADS_ID}');` : ""
+  }${
+   GOOGLE_ADS_CALL_CONVERSION_ID
+    ? `gtag('config', '${GOOGLE_ADS_CALL_CONVERSION_ID}', {'phone_conversion_number': '${PHONE_DISPLAY}'});`
+    : ""
   }`,
   }}
  />

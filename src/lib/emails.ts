@@ -167,8 +167,9 @@ export function contactConfirmationEmail(firstName: string): EmailContent {
  <div style="padding: 32px; color:#222;">
  <h1 style="font-size: 24px; color:${BRAND_DARK}; margin: 0 0 16px;">Got it, ${firstName}.</h1>
  <p style="line-height: 1.7; margin: 0 0 16px;">
- Your message landed. I'll get back to you within 24 hours, usually
- much faster.
+ Your request landed. Colton will call you shortly to go over what is
+ going on and get you a free estimate. We never price sight-unseen, so
+ the number you get is the number you pay.
  </p>
  <p style="line-height: 1.7; margin: 0 0 16px;">
  If it's an emergency (burst pipe, no water, sewer back-up), please
@@ -195,7 +196,7 @@ export function contactConfirmationEmail(firstName: string): EmailContent {
 
  const text = `Got it, ${firstName}.
 
-Your message landed. I'll get back to you within 24 hours, usually much faster.
+Your request landed. Colton will call you shortly to go over what is going on and get you a free estimate. We never price sight-unseen, so the number you get is the number you pay.
 
 If it's an emergency (burst pipe, no water, sewer back-up), please just call directly, phone gets you a faster response.
 

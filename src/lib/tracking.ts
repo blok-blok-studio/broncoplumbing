@@ -14,6 +14,14 @@
 export const GOOGLE_ADS_ID = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID ?? "";
 export const GOOGLE_ADS_LEAD_LABEL = process.env.NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL ?? "";
 export const GOOGLE_ADS_CALL_LABEL = process.env.NEXT_PUBLIC_GOOGLE_ADS_CALL_LABEL ?? "";
+/**
+ * Google call reporting. Different mechanism from the label above: Google
+ * swaps the number shown to ad visitors for a forwarding number and counts a
+ * conversion on a real connected call of sufficient length, rather than on a
+ * tap. Set this OR the tap label, never both, or one call is counted twice.
+ */
+export const GOOGLE_ADS_CALL_CONVERSION_ID =
+  process.env.NEXT_PUBLIC_GOOGLE_ADS_CALL_CONVERSION_ID ?? "";
 
 type Gtag = (...args: unknown[]) => void;
 
