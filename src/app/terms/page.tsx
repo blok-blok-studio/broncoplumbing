@@ -43,7 +43,7 @@ const sections = [
       },
       {
         sub: "Our content",
-        body: "The text, photographs, logo, and design on this site belong to Bronco Plumbing and may not be copied or republished without permission. Blog posts may be quoted with a link back to the original.",
+        body: "The text, photographs, logo, and design on this site belong to Bronco Plumbing and may not be copied or republished without permission.",
       },
       {
         sub: "Availability",

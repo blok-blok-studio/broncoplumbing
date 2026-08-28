@@ -55,11 +55,11 @@ export type Campaign = {
 
 export const CAMPAIGNS: Campaign[] = [
   {
-    slug: "sewer-repair",
+    slug: "sewer-line-repair",
     name: "Sewer Line Repair",
-    metaTitle: "Sewer Line Repair in Dallas & Fort Worth",
+    metaTitle: "Sewer Line Repair & Replacement | Dallas & Fort Worth",
     metaDescription:
-      "Cracked, bellied, or root-blocked sewer line in DFW? We camera the line first, then price the fix. Trenchless options where the pipe allows.",
+      "Cracked, bellied, or root-blocked sewer line in DFW? Camera inspection first, then a written price. Trenchless lining, bursting, or full replacement.",
     formCategory: "Drain or sewer line",
 
     hero: {

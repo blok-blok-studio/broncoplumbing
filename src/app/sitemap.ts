@@ -1,5 +1,4 @@
 import type { MetadataRoute } from "next";
-import { posts } from "@/data/posts";
 import { CAMPAIGNS } from "@/lib/campaigns";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -29,18 +28,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified,
       changeFrequency: "monthly" as const,
       priority: 0.9,
-    })),
-    {
-      url: `${baseUrl}/blog`,
-      lastModified,
-      changeFrequency: "weekly",
-      priority: 0.7,
-    },
-    ...posts.map((post) => ({
-      url: `${baseUrl}/blog/${post.slug}`,
-      lastModified: new Date(post.dateModified ?? post.datePublished),
-      changeFrequency: "monthly" as const,
-      priority: 0.6,
     })),
     {
       url: `${baseUrl}/privacy`,

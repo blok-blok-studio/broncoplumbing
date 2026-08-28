@@ -1,12 +1,12 @@
 import { PHONE_DISPLAY, SITE_URL } from "@/config/site";
 import { SERVICES, SERVICE_AREA } from "@/lib/data";
-import { posts } from "@/data/posts";
 import { CAMPAIGNS } from "@/lib/campaigns";
 
 /**
  * llms.txt. Markdown site summary for LLM consumers (llmstxt.org spec).
- * Kept in sync with site data: services from src/lib/data.ts, articles from
- * src/data/posts.ts. robots.txt already welcomes AI crawlers; this gives
+ * Kept in sync with site data: services from src/lib/data.ts and campaign
+ * pages from src/lib/campaigns.ts. robots.txt already welcomes AI crawlers;
+ * this gives
  * them a clean, current summary to cite.
  */
 export const dynamic = "force-static";
@@ -52,12 +52,6 @@ applies depends on whether the pipe still holds its alignment.
 
 ## Service Area
 ${SERVICE_AREA.join(", ")}, and the surrounding DFW Metroplex.
-
-## Articles
-${posts
-  .map((p) => `- [${p.title}](${SITE_URL}/blog/${p.slug}): ${p.seoDescription}`)
-  .join("\n")}
-- [All articles](${SITE_URL}/blog): plumbing advice for DFW homeowners
 
 ## Contact
 - Phone: ${PHONE_DISPLAY} (answered 24/7 for emergencies)

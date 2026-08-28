@@ -80,6 +80,35 @@ const nextConfig: NextConfig = {
     ];
   },
 
+  // The sewer landing page was renamed from /services/sewer-repair to
+  // /services/sewer-line-repair on 2026-08-28, to match the phrase people
+  // actually search. The old path was live and indexed, so it has to keep
+  // resolving. Permanent so Search Console transfers the page rather than
+  // reporting a soft 404.
+  async redirects() {
+    return [
+      {
+        source: "/services/sewer-repair",
+        destination: "/services/sewer-line-repair",
+        permanent: true,
+      },
+      // The blog was removed on 2026-08-28. Both articles were indexed, so the
+      // paths redirect home rather than 404. Google may report these as soft
+      // 404s because the homepage is not equivalent content. That is expected
+      // and preferable to dead URLs in Search Console.
+      {
+        source: "/blog",
+        destination: "/",
+        permanent: true,
+      },
+      {
+        source: "/blog/:slug*",
+        destination: "/",
+        permanent: true,
+      },
+    ];
+  },
+
   // Image optimization — only allow our own assets + known-good CDNs
   images: {
     remotePatterns: [],
