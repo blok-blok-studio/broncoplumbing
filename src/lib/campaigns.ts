@@ -69,7 +69,7 @@ export const CAMPAIGNS: Campaign[] = [
       sub: "Every sewer call starts with a camera down the line. You see the crack, the belly, or the roots on screen before anyone talks price. No trenching a yard to find out what is wrong.",
       bullets: [
         "Camera inspection before any quote",
-        "Written price before work starts",
+        "Free written estimate before work starts",
         "Trenchless options where the line allows",
         "Licensed and insured in Texas",
       ],
@@ -186,7 +186,7 @@ export const CAMPAIGNS: Campaign[] = [
     faqs: [
       {
         q: "How much does sewer line repair cost in DFW?",
-        a: "It depends entirely on what the camera finds. A spot repair on one failed section and a full replacement under a driveway are different jobs at very different prices, and depth, length, and whether the line can be re-lined all move the number. We inspect first, then hand you a written price. Anyone quoting a sewer line over the phone is guessing.",
+        a: "It depends entirely on what the camera finds. A spot repair on one failed section and a full replacement under a driveway are different jobs at very different prices, and depth, length, and whether the line can be re-lined all move the number. We inspect first, then hand you a written price. The estimate is free. Anyone quoting a sewer line over the phone is guessing.",
       },
       {
         q: "Do I have to dig up my whole yard?",
