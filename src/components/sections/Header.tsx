@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useCallback } from "react";
 import { usePathname } from "next/navigation";
 import { motion, useScroll, useTransform } from "framer-motion";
@@ -34,7 +33,7 @@ export function Header() {
   const backgroundColor = useTransform(bgOpacity, (v) => `rgba(10, 10, 10, ${v})`);
   const scrollTo = useSmoothScroll();
   // The section anchors only exist on the homepage. Anywhere else (the campaign
-  // landing pages, /thank-you, /blog) they have to navigate home first, or the
+  // landing pages, /thank-you) they have to navigate home first, or the
   // nav silently does nothing.
   const pathname = usePathname();
   const isHome = pathname === "/";
@@ -95,13 +94,6 @@ export function Header() {
               <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[color:var(--brand-blue-bright)] group-hover:w-full transition-all duration-300" />
             </a>
           ))}
-          <Link
-            href="/blog"
-            className="relative hover:text-white transition-colors cursor-pointer group"
-          >
-            Blog
-            <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[color:var(--brand-blue-bright)] group-hover:w-full transition-all duration-300" />
-          </Link>
         </nav>
 
         <motion.a

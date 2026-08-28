@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 import { PHONE_DISPLAY, PHONE_HREF, FB_URL, IG_URL } from "@/config/site";
 import { FacebookIcon, InstagramIcon } from "@/components/icons";
 
@@ -66,7 +65,6 @@ export function Footer() {
               narrow screens. */}
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <p className="whitespace-nowrap">Licensed &amp; insured in Texas</p>
-            <Link href="/blog" className="whitespace-nowrap hover:text-white/70 transition-colors">Blog</Link>
             <a href="/privacy" className="whitespace-nowrap hover:text-white/70 transition-colors">Privacy Policy</a>
             <a href="/terms" className="whitespace-nowrap hover:text-white/70 transition-colors">Terms</a>
             <a href="https://www.blokblokstudio.com" target="_blank" rel="noopener" className="whitespace-nowrap hover:text-white/70 transition-colors">Site by Blok Blok Studio</a>

@@ -22,7 +22,7 @@ export const SERVICES: {
       "Slow drains, sewer back-ups, root intrusion. Camera inspection so we know exactly what we're dealing with before quoting any work.",
     items: ["Drain cleaning", "Hydro-jetting", "Sewer camera inspection", "Sewer line repair"],
     // Services with a dedicated page link to it from the card.
-    href: "/services/sewer-repair",
+    href: "/services/sewer-line-repair",
   },
   {
     title: "Slab Leaks",
