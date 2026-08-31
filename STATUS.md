@@ -18,26 +18,29 @@ a month. First charge at the end of September.
 conversion actions and all three env vars exist, and the tag is live and
 verified on the homepage, the sewer landing page and /thank-you. Remaining:
 
-1. Goals > Settings: set **Request quote** and **Phone call lead** as account
+1. Goals > Settings: set **Submit lead form** and **Phone call lead** as account
    default goals. Both showed as attached to 0 of 1 campaigns, and a goal the
    campaign does not carry is a goal Smart Bidding never optimises toward.
-2. Archive the old form conversion action, the one holding label
-   `PfQpCKTIwekcEPCu_MtE`. It is superseded by "Sewer and Drain Request quote"
-   and the site no longer fires it, so it will sit at zero and split reporting.
-3. Confirm **Enhanced conversions** is on for "Sewer and Drain Request quote"
-   and the customer data terms are accepted. The site already sends hashed
+2. Archive the two dead form conversion actions. Three were created while the
+   goal category was being settled and only the last is wired:
+   - `PfQpCKTIwekcEPCu_MtE`, the original placeholder. Archive.
+   - `LfYYCNLMi-scEPCu_MtE`, "Sewer and Drain Request quote". Archive.
+   - `A-keCNCtjOscEPCu_MtE`, "Sewer and drain Submit lead form". **Keep.**
+   An unreferenced action sits at zero forever and splits the reporting.
+3. Confirm **Enhanced conversions** is on for "Sewer and drain Submit lead
+   form" and the customer data terms are accepted. The site already sends hashed
    email and phone on every submission, and Google ignores all of it until
    this is on.
 4. "Phone call lead" needs Google's number swap to actually render. Verify on
    a real ad click that the displayed number changes to a forwarding number.
 
 Account and conversion IDs, all set in Vercel production on Aug 31.
-The lead action is "Sewer and Drain Request quote", under the "Request quote"
-goal, counting once per click on a 30 day click-through window:
+The lead action is "Sewer and drain Submit lead form", under the "Submit lead
+form" goal, counting once per click on a 30 day click-through window:
 
 ```
 NEXT_PUBLIC_GOOGLE_ADS_ID=AW-18412935024
-NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL=LfYYCNLMi-scEPCu_MtE
+NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL=A-keCNCtjOscEPCu_MtE
 NEXT_PUBLIC_GOOGLE_ADS_CALL_CONVERSION_ID=AW-18412935024/9Mj8COGtiescEPCu_MtE
 ```
 
