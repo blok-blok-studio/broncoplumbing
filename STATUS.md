@@ -12,28 +12,38 @@ on **Aug 30 or 31** for review. Terms agreed on the Aug 25 call: $500 one-off
 setup (reduced from $1,500) plus 15% of ad spend, $3,000/month spend, so $450
 a month. First charge at the end of September.
 
-## The one blocker
+## Outstanding in Google Ads
 
-**Enhanced conversions is not turned on, and the lead form action needs it.**
-The account, both conversion actions and all three env vars now exist, so the
-site is fully tagged and firing. What is still missing is inside Google Ads:
+**Everything left is inside Google Ads, not the site.** The account, both
+conversion actions and all three env vars exist, and the tag is live and
+verified on the homepage, the sewer landing page and /thank-you. Remaining:
 
-1. Goals > Conversions > "Submit lead form" > turn on **Enhanced conversions**
-   and accept the customer data terms. The site already sends hashed email and
-   phone on every submission, and Google ignores all of it until this is on.
-2. "Phone call lead" needs Google's number swap to actually render. Verify on
+1. Goals > Settings: set **Request quote** and **Phone call lead** as account
+   default goals. Both showed as attached to 0 of 1 campaigns, and a goal the
+   campaign does not carry is a goal Smart Bidding never optimises toward.
+2. Archive the old form conversion action, the one holding label
+   `PfQpCKTIwekcEPCu_MtE`. It is superseded by "Sewer and Drain Request quote"
+   and the site no longer fires it, so it will sit at zero and split reporting.
+3. Confirm **Enhanced conversions** is on for "Sewer and Drain Request quote"
+   and the customer data terms are accepted. The site already sends hashed
+   email and phone on every submission, and Google ignores all of it until
+   this is on.
+4. "Phone call lead" needs Google's number swap to actually render. Verify on
    a real ad click that the displayed number changes to a forwarding number.
 
-Account and conversion IDs, all set in Vercel production on Aug 31:
+Account and conversion IDs, all set in Vercel production on Aug 31.
+The lead action is "Sewer and Drain Request quote", under the "Request quote"
+goal, counting once per click on a 30 day click-through window:
 
 ```
 NEXT_PUBLIC_GOOGLE_ADS_ID=AW-18412935024
-NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL=PfQpCKTIwekcEPCu_MtE
+NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL=LfYYCNLMi-scEPCu_MtE
 NEXT_PUBLIC_GOOGLE_ADS_CALL_CONVERSION_ID=AW-18412935024/9Mj8COGtiescEPCu_MtE
 ```
 
-Google's setup screen says "No tag found for this account". That is Google not
-having crawled the site yet, not a missing tag. The tag is live and verifiable:
+Google reported "No tag found for this account" while setting up the call
+action. That was Google not having crawled the site yet, not a missing tag, and
+it resolved itself once the tag deployed. Verify any time with:
 `curl -s https://www.broncoplumbingdfw.com/ | grep AW-18412935024`.
 
 **Calls use reporting, not tap tracking.** Colton's action is a "Phone call
