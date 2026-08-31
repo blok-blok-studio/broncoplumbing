@@ -7,10 +7,68 @@ are easy to get wrong. Update this when the situation changes.
 
 ## Deadline
 
-Google Ads campaign one goes live **Sept 1**. Campaign is presented to Colton
-on **Aug 30 or 31** for review. Terms agreed on the Aug 25 call: $500 one-off
-setup (reduced from $1,500) plus 15% of ad spend, $3,000/month spend, so $450
-a month. First charge at the end of September.
+Google Ads campaign one goes live **Sept 1**. Campaign was presented to Colton
+on **Aug 30 or 31** for review.
+
+## Billing
+
+Two separate money flows. Keep them separate when talking to Colton, because
+conflating them is how a $2,400 Google charge and a $360 invoice turn into an
+argument.
+
+### Ad spend, Google to Colton directly
+
+Colton's card sits on the Google Ads account, not Blok Blok's. Ad spend is a
+pass-through cost the client carries, the same rule as Twilio and ElevenLabs on
+other projects. Blok Blok never fronts it.
+
+- **Postpay.** No balance to top up. A zero balance is normal and is not a
+  problem to fix. Ads run, cost accrues, Google charges the card afterwards.
+- Billed on the 1st of the month, or immediately whenever the accrued balance
+  crosses the payment threshold. The threshold starts at **$10** and steps up as
+  payments clear, so the first days produce several small charges rather than
+  one. Warn Colton before launch: repeated small Google charges on a card that
+  has never seen them is exactly what triggers bank fraud holds, and a declined
+  or disputed charge pauses the campaign immediately.
+- **Daily budget is the only spend control.** The monthly ceiling is
+  `daily budget x 30.4`. At $98.68/day that is $3,000. At $100/day it is
+  $3,040, which is $40 above what Colton agreed, so check the figure before
+  assuming it matches the quote.
+- Google may spend up to twice the daily budget on a single day. That is normal
+  and self-corrects. Do not panic-edit the budget when a $190 day appears.
+- Spend is what it is. The campaign cannot spend money the search volume does
+  not support, and a new account on a niche service usually underspends at
+  first. Underspend is not failure. Judge cost per lead, not budget used.
+
+### Blok Blok fees, invoiced to Colton
+
+- **$500 one-off setup**, reduced from $1,500 on the Aug 25 call.
+- **15% of actual ad spend**, billed monthly in arrears. Percentage of spend can
+  only be calculated after the month closes, which is why it is arrears and not
+  advance.
+- **No minimum and no floor.** Explicitly declined for this client. The fee
+  tracks spend, so a slow month pays less: $1,800 of spend earns $270, not $450.
+  Do not reintroduce a floor without Chase agreeing it with Colton first.
+- The "so $450 a month" in the original terms assumed the full $3,000 spends.
+  It is a worked example, not a fixed retainer.
+
+### Invoice timing
+
+- **Invoice on Oct 1 to 3 for September**, and the same pattern each month
+  after. Not on the last day of the month: the final figure settles a day or
+  two into the new month once invalid-click credits post.
+- The September invoice carries the **$500 setup plus 15% of September spend**,
+  unless the setup has been invoiced separately by then.
+- **Take the spend figure from Billing > Transactions, or the month's Net cost
+  on the billing summary. Not the Campaigns tab.** The two differ. Google issues
+  invalid-click credits after the fact, so Campaigns can read $2,910 while the
+  card was actually charged $2,880. Bill against what Colton was charged, since
+  that is the number he can verify on his own statement.
+- Put the spend on the invoice line, not just the fee:
+  `September ad spend $2,410.00, management fee 15% = $361.50`.
+- The Aug 25 terms said "first charge at the end of September". Invoicing lands
+  a few days later and cannot be helped. Tell Colton once, in advance, so a quiet 30th
+  does not read as a forgotten invoice.
 
 ## Outstanding in Google Ads
 
