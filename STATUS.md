@@ -1,6 +1,6 @@
 # Project status
 
-Last updated: 2026-08-26
+Last updated: 2026-08-31
 
 Snapshot of where the site stands, what is outstanding, and the things that
 are easy to get wrong. Update this when the situation changes.
@@ -14,27 +14,32 @@ a month. First charge at the end of September.
 
 ## The one blocker
 
-**No Google Ads account exists yet.** Signed in as chase.haynez@gmail.com the
-account picker is empty. Until it exists there is nothing to enable enhanced
-conversions on and no conversion labels to read.
+**Enhanced conversions is not turned on, and the lead form action needs it.**
+The account, both conversion actions and all three env vars now exist, so the
+site is fully tagged and firing. What is still missing is inside Google Ads:
 
-Sequence to unblock:
+1. Goals > Conversions > "Submit lead form" > turn on **Enhanced conversions**
+   and accept the customer data terms. The site already sends hashed email and
+   phone on every submission, and Google ignores all of it until this is on.
+2. "Phone call lead" needs Google's number swap to actually render. Verify on
+   a real ad click that the displayed number changes to a forwarding number.
 
-1. Create the Google Ads account.
-2. Create two conversion actions:
-   - Website, "Submit lead form"
-   - Phone calls, "Clicks to your number on your website"
-3. On the lead form action, turn on **Enhanced conversions** and accept the
-   customer data terms. Without this the enhanced conversions code is ignored.
-4. Set three env vars in Vercel, then redeploy:
+Account and conversion IDs, all set in Vercel production on Aug 31:
 
-   ```
-   NEXT_PUBLIC_GOOGLE_ADS_ID=AW-...
-   NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL=...
-   NEXT_PUBLIC_GOOGLE_ADS_CALL_LABEL=...
-   ```
+```
+NEXT_PUBLIC_GOOGLE_ADS_ID=AW-18412935024
+NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL=PfQpCKTIwekcEPCu_MtE
+NEXT_PUBLIC_GOOGLE_ADS_CALL_CONVERSION_ID=AW-18412935024/9Mj8COGtiescEPCu_MtE
+```
 
-Everything on the site side is built and inert until those are set.
+Google's setup screen says "No tag found for this account". That is Google not
+having crawled the site yet, not a missing tag. The tag is live and verifiable:
+`curl -s https://www.broncoplumbingdfw.com/ | grep AW-18412935024`.
+
+**Calls use reporting, not tap tracking.** Colton's action is a "Phone call
+lead", which is the number-swap kind, so it is wired through
+`NEXT_PUBLIC_GOOGLE_ADS_CALL_CONVERSION_ID`. `NEXT_PUBLIC_GOOGLE_ADS_CALL_LABEL`
+must stay unset. Setting both counts one call twice.
 
 ## Live and done
 
