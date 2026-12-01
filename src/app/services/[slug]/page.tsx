@@ -132,7 +132,6 @@ export default async function ServiceLandingPage({
             </nav>
 
             <p className="text-[11px] sm:text-xs font-bold tracking-[0.25em] uppercase text-[color:var(--brand-blue-bright)] mb-4 inline-flex items-center gap-2">
-              <span className="w-8 h-px bg-[color:var(--brand-blue-bright)]" />
               {campaign.hero.eyebrow}
             </p>
 
@@ -191,7 +190,6 @@ export default async function ServiceLandingPage({
         <div className="max-w-7xl mx-auto">
           <div className="max-w-3xl mb-10 sm:mb-12">
             <p className="text-[11px] sm:text-xs font-bold tracking-[0.25em] uppercase text-[color:var(--brand-blue-deep)] mb-3 inline-flex items-center gap-2">
-              <span className="w-8 h-px bg-[color:var(--brand-blue-deep)]" />
               What you are seeing
             </p>
             <h2 className="font-display text-3xl sm:text-5xl text-[color:var(--text-primary)]">
@@ -220,7 +218,6 @@ export default async function ServiceLandingPage({
         <div className="max-w-7xl mx-auto">
           <div className="max-w-3xl mb-10 sm:mb-12">
             <p className="text-[11px] sm:text-xs font-bold tracking-[0.25em] uppercase text-[color:var(--brand-blue-bright)] mb-3 inline-flex items-center gap-2">
-              <span className="w-8 h-px bg-[color:var(--brand-blue-bright)]" />
               {campaign.problem.eyebrow}
             </p>
             <h2 className="font-display text-3xl sm:text-5xl mb-5">
@@ -252,7 +249,6 @@ export default async function ServiceLandingPage({
         <div className="max-w-7xl mx-auto">
           <div className="max-w-3xl mb-10 sm:mb-12">
             <p className="text-[11px] sm:text-xs font-bold tracking-[0.25em] uppercase text-[color:var(--brand-blue-deep)] mb-3 inline-flex items-center gap-2">
-              <span className="w-8 h-px bg-[color:var(--brand-blue-deep)]" />
               Finding It
             </p>
             <h2 className="font-display text-3xl sm:text-5xl text-[color:var(--text-primary)]">
@@ -285,7 +281,6 @@ export default async function ServiceLandingPage({
         <div className="max-w-7xl mx-auto">
           <div className="max-w-3xl mb-10 sm:mb-12">
             <p className="text-[11px] sm:text-xs font-bold tracking-[0.25em] uppercase text-[color:var(--brand-blue-bright)] mb-3 inline-flex items-center gap-2">
-              <span className="w-8 h-px bg-[color:var(--brand-blue-bright)]" />
               The Fix
             </p>
             <h2 className="font-display text-3xl sm:text-5xl text-white">
@@ -329,7 +324,6 @@ export default async function ServiceLandingPage({
         <div className="max-w-7xl mx-auto">
           <div className="max-w-3xl mb-10">
             <p className="text-[11px] sm:text-xs font-bold tracking-[0.25em] uppercase text-[color:var(--brand-blue-deep)] mb-3 inline-flex items-center gap-2">
-              <span className="w-8 h-px bg-[color:var(--brand-blue-deep)]" />
               DFW Homeowners
             </p>
             <h2 className="font-display text-3xl sm:text-5xl text-[color:var(--text-primary)]">
