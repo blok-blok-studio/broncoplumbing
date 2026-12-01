@@ -3,56 +3,66 @@ export const SERVICES: {
   blurb: string;
   items: string[];
   href?: string;
+  /** Rendered as the dark lead card at the top of the services section. */
+  featured?: boolean;
 }[] = [
+  {
+    title: "Drain & Sewer",
+    blurb:
+      "Slow drains, sewer backups and root intrusion, diagnosed with an in-line camera before any price is given. You see the footage, you get the options in writing, and the repair is backed by our warranty.",
+    items: [
+      "Drain cleaning",
+      "Hydro-jetting",
+      "Sewer camera inspection",
+      "Sewer line repair",
+      "Trenchless pipe lining",
+      "Full line replacement",
+    ],
+    // Services with a dedicated page link to it from the card.
+    href: "/services/sewer-line-repair",
+    featured: true,
+  },
   {
     title: "Residential Repair",
     blurb:
-      "Leaks, running toilets, busted disposals, slab leaks. The everyday stuff that pops up around the house, fixed right the first time. No upsells.",
-    items: ["Faucet & fixture repair", "Toilet repair / replace", "Garbage disposals", "Slab leak detection"],
+      "Leaks, running toilets, failed disposals and fixture repairs, handled by a licensed technician and fixed correctly the first time.",
+    items: ["Faucet & fixture repair", "Toilet repair / replace", "Garbage disposals", "Leak detection"],
   },
   {
     title: "Water Heaters",
     blurb:
-      "Cold showers are a no. Tank or tankless, gas or electric, repair or full replacement. Energy-efficient options sized right for your family.",
+      "Tank or tankless, gas or electric. Repair or full replacement, sized correctly for the household and installed to code.",
     items: ["Tank water heaters", "Tankless installs", "Repair & flush service", "Gas & electric"],
-  },
-  {
-    title: "Drain & Sewer",
-    blurb:
-      "Slow drains, sewer back-ups, root intrusion. Camera inspection so we know exactly what we're dealing with before quoting any work.",
-    items: ["Drain cleaning", "Hydro-jetting", "Sewer camera inspection", "Sewer line repair"],
-    // Services with a dedicated page link to it from the card.
-    href: "/services/sewer-line-repair",
   },
   {
     title: "Slab Leaks",
     blurb:
-      "Hidden leaks under your foundation can rack up huge water bills and rot your home from underneath. We find them, fix them, and document everything for insurance.",
+      "Hidden leaks under the foundation raise water bills and damage the home from below. We locate them electronically, repair them, and document the work for insurance.",
     items: ["Electronic leak detection", "Pinhole pipe repair", "Re-route options", "Insurance docs"],
   },
   {
     title: "Gas Lines",
     blurb:
-      "Gas work isn't a place to cut corners. Code-compliant gas line installs, repairs, and pressure tests, fully permitted where required.",
+      "Code-compliant gas line installation, repair and pressure testing, permitted where required.",
     items: ["Gas line installs", "Gas line repair", "Pressure testing", "Appliance hookups"],
   },
   {
     title: "Water Softeners & Filtration",
     blurb:
-      "DFW water is hard. We install softeners and whole-home filtration that protect your pipes, your appliances, and your skin.",
+      "North Texas water is hard. Softeners and whole-home filtration protect the pipes, the appliances and the people using them.",
     items: ["Water softeners", "Whole-home filters", "RO drinking systems", "Maintenance plans"],
   },
   {
     title: "Re-Pipes",
     blurb:
-      "Old galvanized lines, polybutylene replacements, full whole-home re-pipes. Code-compliant work backed by up to a 15-year warranty.",
+      "Galvanized and polybutylene replacement through to full whole-home re-pipes. Code-compliant work backed by up to a 15-year warranty.",
     items: ["Whole-home re-pipes", "Polybutylene swap", "Sewer re-lines", "Pressure regulators"],
   },
   {
     title: "Emergency Service",
     blurb:
-      "Burst pipe at 2am? No water? Sewer back-up flooding the laundry room? Call. A licensed tech gets dispatched, day or night.",
-    items: ["Burst pipes", "No-water calls", "Sewer back-ups", "After-hours availability"],
+      "Burst pipes, no water, or a sewer backup after hours. Call and a licensed technician is dispatched, day or night.",
+    items: ["Burst pipes", "No-water calls", "Sewer backups", "After-hours availability"],
   },
 ];
 
@@ -63,15 +73,15 @@ export const TRUST_POINTS = [
   },
   {
     title: "Licensed & Insured",
-    body: "Fully licensed and insured in Texas. Permits pulled when the job calls for them. No corner-cutting.",
+    body: "Fully licensed and insured in Texas, with permits pulled whenever the job requires them and every repair completed to code.",
   },
   {
     title: "Upfront Pricing",
-    body: 'Written estimates before any work starts. No surprise charges, no “we found something” line on the invoice.',
+    body: "A written estimate before any work starts, and nothing added to the invoice without your approval.",
   },
   {
     title: "Fast Response",
-    body: "DFW-wide dispatch with same-day availability for most calls. Burst pipes and no-water emergencies jump the line.",
+    body: "DFW-wide dispatch with same-day availability for most calls. Burst pipes and no-water emergencies are prioritized.",
   },
 ];
 
@@ -95,7 +105,7 @@ export const MARQUEE_TAGS = [
   "Vetted Technicians",
   "Licensed & Insured",
   "Upfront Pricing",
-  "Texas Tough",
+  "DFW-Wide Coverage",
   "DFW Wide",
   "24/7 Emergency",
   "Up to 15-Year Warranty",
@@ -183,9 +193,9 @@ export const TESTIMONIALS: {
 ];
 
 export const SERVICE_CATEGORIES = [
+  "Drain or sewer line",
   "Residential repair",
   "Water heater (tank or tankless)",
-  "Drain or sewer line",
   "Slab leak",
   "Gas line",
   "Water softener or filtration",
@@ -207,31 +217,31 @@ export const TIMING_OPTIONS = [
 export const FAQS = [
   {
     q: "What areas of DFW do you serve?",
-    a: "The whole Metroplex. Fort Worth, Dallas, Arlington, Blue Mound, Saginaw, Haslet, Keller, Watauga, and most of the towns in between. Not sure if you're in our area? Call. If we can't help, we'll point you to someone who can.",
+    a: "Bronco Plumbing serves the entire Dallas-Fort Worth Metroplex, including Fort Worth, Dallas, Arlington, Blue Mound, Saginaw, Haslet, Keller, Watauga and the surrounding cities. If you are unsure whether your address is covered, call our team and we will confirm.",
   },
   {
     q: "Do you give free estimates?",
-    a: "Yes. We come look at the actual job, walk you through what's going on, and hand you a written estimate before any wrench gets turned. No pressure to book on the spot.",
+    a: "Yes. A technician assesses the job on site, explains what is causing the problem, and provides a written estimate before any work begins. There is no obligation to book.",
   },
   {
     q: "Are you licensed and insured?",
-    a: "Fully licensed and insured in the state of Texas. We pull permits when the city requires them, and we don't bend code to save a few bucks.",
+    a: "Yes. Bronco Plumbing is fully licensed and insured in Texas. We pull permits wherever the city requires them, and every job is completed to code.",
   },
   {
     q: "Do you handle emergencies?",
-    a: "Yes. Burst pipes, no hot water, sewer back-ups, gas leaks. Call (682) 540-5053 day or night and we get a truck rolling fast.",
+    a: "Yes. Burst pipes, loss of hot water, sewer backups and gas leaks are handled around the clock. Call (682) 540-5053 at any hour and a licensed technician is dispatched.",
   },
   {
     q: "Tank water heater or tankless? Which is right for me?",
-    a: "Depends on your family's hot-water habits, your gas/electric setup, and your budget. Tankless saves space and energy long-term but costs more up front. Tanks are cheaper to install and a known quantity. We'll lay both options out and let you decide.",
+    a: "It depends on your household's hot water demand, your gas or electric supply, and your budget. Tankless units save space and energy over time but cost more to install. Tank units cost less up front and are simpler to service. Your technician will price both options so you can compare.",
   },
   {
     q: "Do you offer financing?",
-    a: "Yes. We offer financing through Service Finance and Hearth Financial for larger jobs like re-pipes, water heater replacements, and slab leak repairs. Ask us for details when we're on the job or when you get your estimate.",
+    a: "Yes. Financing is available through Service Finance and Hearth Financial for larger projects such as re-pipes, water heater replacements and slab leak repairs. Ask your technician or our office when you receive your estimate.",
   },
   {
-    q: "How fast can you get out here?",
-    a: "Most DFW calls get same-day or next-day service. Emergencies jump the line. The fastest way to get a real ETA is to pick up the phone.",
+    q: "How quickly can a technician arrive?",
+    a: "Most DFW service calls are scheduled same day or next day, and emergencies are prioritized. For a confirmed arrival window, call our dispatch line.",
   },
 ];
 

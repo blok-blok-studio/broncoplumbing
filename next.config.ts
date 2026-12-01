@@ -36,7 +36,7 @@ const securityHeaders = [
     key: "Cross-Origin-Resource-Policy",
     value: "same-origin",
   },
-  // Content Security Policy — allows Google Fonts, Google Calendar (funnel embed),
+  // Content Security Policy, allows Google Fonts, Google Calendar (funnel embed),
   // Stripe buy.stripe.com payment links, Vercel analytics, Next.js inline scripts.
   // 'unsafe-inline' on style is required by Tailwind/Next; 'unsafe-inline' on script
   // is needed for Next.js hydration payloads.
@@ -109,7 +109,7 @@ const nextConfig: NextConfig = {
     ];
   },
 
-  // Image optimization — only allow our own assets + known-good CDNs
+  // Image optimization, only allow our own assets + known-good CDNs
   images: {
     remotePatterns: [],
     formats: ["image/avif", "image/webp"],

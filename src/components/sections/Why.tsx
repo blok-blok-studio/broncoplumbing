@@ -13,19 +13,9 @@ export function Why() {
   const bgY = useTransform(scrollYProgress, [0, 1], prefersReducedMotion ? ["0%", "0%"] : ["0%", "30%"]);
 
   return (
-    <section
-      id="why"
-      ref={ref}
-      className="relative py-14 sm:py-20 md:py-28 px-4 sm:px-6 bg-[color:var(--brand-black)] text-white overflow-hidden"
-    >
-      <motion.div style={{ y: bgY }} aria-hidden="true" className="absolute inset-0 opacity-[0.06]">
-        <div
-          className="w-full h-[140%]"
-          style={{
-            backgroundImage: "linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px)",
-            backgroundSize: "100% 96px",
-          }}
-        />
+    <section id="why" ref={ref} className="section-open">
+      <motion.div style={{ y: bgY }} aria-hidden="true" className="absolute -inset-x-0 -top-1/4 h-[150%] pointer-events-none">
+        <div className="absolute top-1/4 right-[-10%] w-[60%] h-[60%] rounded-full bg-[radial-gradient(circle,rgba(33,150,243,0.16)_0%,transparent_65%)]" />
       </motion.div>
 
       <motion.div
@@ -34,12 +24,6 @@ export function Why() {
         animate={prefersReducedMotion ? undefined : { x: [0, 50, 0], y: [-50, 50, -50], scale: [1, 1.2, 1] }}
         transition={prefersReducedMotion ? undefined : { duration: 16, repeat: Infinity, ease: "easeInOut" }}
       />
-      <motion.div
-        aria-hidden="true"
-        className="desktop-only-blob absolute bottom-0 right-1/4 w-[350px] sm:w-[450px] h-[350px] sm:h-[450px] rounded-full bg-[color:var(--brand-blue-bright)] opacity-10 blur-3xl"
-        animate={prefersReducedMotion ? undefined : { x: [0, -40, 0], y: [40, -40, 40], scale: [1, 1.3, 1] }}
-        transition={prefersReducedMotion ? undefined : { duration: 20, repeat: Infinity, ease: "easeInOut" }}
-      />
 
       <div className="relative max-w-7xl mx-auto">
         <motion.div
@@ -47,24 +31,28 @@ export function Why() {
           whileInView="show"
           viewport={{ once: true, amount: 0.15 }}
           variants={staggerContainer}
-          className="max-w-3xl mb-10 sm:mb-14"
+          className="max-w-3xl mx-auto text-center mb-10 sm:mb-14"
         >
           <motion.p
             variants={fadeUp}
             className="text-[11px] sm:text-xs font-bold tracking-[0.25em] uppercase text-[color:var(--brand-blue-bright)] mb-3 sm:mb-4 inline-flex items-center gap-2"
           >
             <span className="w-8 h-px bg-[color:var(--brand-blue-bright)]" />
-            Why Bronco
+            The Bronco Standard
           </motion.p>
           <motion.h2 variants={fadeUp} className="font-display text-3xl sm:text-5xl lg:text-6xl mb-4 sm:mb-5">
-            <span className="text-chrome">No runaround.</span>
+            <span className="text-chrome">Written estimates.</span>
             <br />
-            <span>No surprise charges.</span>
+            <span>Licensed technicians.</span>
             <br />
             <span className="bg-gradient-to-r from-[color:var(--brand-blue)] to-[color:var(--brand-blue-bright)] bg-clip-text text-transparent">
-              Just the work.
+              Work under warranty.
             </span>
           </motion.h2>
+          <motion.p variants={fadeUp} className="text-base sm:text-lg text-white/70 leading-relaxed max-w-2xl mx-auto">
+            Four commitments every Bronco job is held to, whichever technician arrives and whatever the size of the
+            ticket.
+          </motion.p>
         </motion.div>
 
         <motion.div

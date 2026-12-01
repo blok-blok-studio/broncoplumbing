@@ -43,6 +43,17 @@ export function Testimonials() {
   ];
 
   const CARDS_DESKTOP = 4;
+  // How far one press moves: a full page of four on desktop, one card on
+  // phones and tablets where only one is visible. Must match the lg breakpoint
+  // the two carousels switch on.
+  const [step, setStep] = useState(CARDS_DESKTOP);
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const sync = () => setStep(mq.matches ? CARDS_DESKTOP : 1);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
   const total = allReviews.length;
 
   const goTo = useCallback((idx: number, dir: number) => {
@@ -52,9 +63,9 @@ export function Testimonials() {
 
   useEffect(() => {
     if (paused || total === 0 || prefersReducedMotion || !inView) return;
-    const t = setInterval(() => goTo(current + CARDS_DESKTOP, 1), 5000);
+    const t = setInterval(() => goTo(current + step, 1), 5000);
     return () => clearInterval(t);
-  }, [current, paused, total, goTo, prefersReducedMotion, inView]);
+  }, [current, paused, total, goTo, prefersReducedMotion, inView, step]);
 
   if (total === 0) return null;
 
@@ -69,55 +80,50 @@ export function Testimonials() {
   };
 
   return (
-    <section
-      id="testimonials"
-      ref={sectionRef}
-      className="relative py-14 sm:py-20 md:py-28 px-4 sm:px-6 bg-[var(--bg-primary)] overflow-hidden"
-    >
-      <div aria-hidden="true" className="absolute top-0 left-1/2 -translate-x-1/2 w-[120%] h-px bg-gradient-to-r from-transparent via-[color:var(--brand-blue)]/30 to-transparent" />
-      <div aria-hidden="true" className="absolute -top-20 left-1/3 w-[300px] h-[300px] rounded-full bg-[color:var(--brand-blue)]/5 blur-3xl pointer-events-none" />
+    <section id="testimonials" ref={sectionRef} className="section-open">
       <div className="relative max-w-7xl mx-auto">
         <motion.div
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, amount: 0.15 }}
           variants={staggerContainer}
-          className="max-w-3xl mb-10 sm:mb-14"
+          className="max-w-3xl mx-auto text-center mb-10 sm:mb-14"
         >
-          <motion.p variants={fadeUp} className="text-[11px] sm:text-xs font-bold tracking-[0.25em] uppercase text-[color:var(--brand-blue-deep)] mb-3 sm:mb-4 inline-flex items-center gap-2">
-            <span className="w-8 h-px bg-[color:var(--brand-blue-deep)]" />
-            What Folks Are Saying
+          <motion.p variants={fadeUp} className="text-[11px] sm:text-xs font-bold tracking-[0.25em] uppercase text-[color:var(--brand-blue-bright)] mb-3 sm:mb-4 inline-flex items-center gap-2">
+            <span className="w-8 h-px bg-[color:var(--brand-blue-bright)]" />
+            Customer Reviews
           </motion.p>
-          <motion.h2 variants={fadeUp} className="font-display text-3xl sm:text-5xl lg:text-6xl text-[color:var(--text-primary)] mb-4 sm:mb-5">
-            Real DFW homeowners.
+          <motion.h2 variants={fadeUp} className="font-display text-3xl sm:text-5xl lg:text-6xl text-white mb-4 sm:mb-5">
+            2,500+ DFW homes served.
             <br />
-            <span className="bg-gradient-to-r from-[color:var(--brand-blue-deep)] to-[color:var(--brand-blue-bright)] bg-clip-text text-transparent">
-              Real receipts.
+            <span className="bg-gradient-to-r from-[color:var(--brand-blue)] to-[color:var(--brand-blue-bright)] bg-clip-text text-transparent">
+              Here is what they say.
             </span>
           </motion.h2>
           {overallRating !== null && totalReviews !== null && totalReviews > 0 && (
             <motion.div
               variants={fadeUp}
-              className="inline-flex items-center gap-3 mt-2 px-4 py-2 rounded-full bg-[color:var(--brand-blue)]/8 border border-[color:var(--brand-blue)]/20"
+              className="inline-flex items-center gap-3 mt-2 px-4 py-2 rounded-full bg-white/5 border border-white/10"
               aria-label={`${overallRating.toFixed(1)} out of 5 stars from ${totalReviews} Google reviews`}
             >
               <span className="flex items-center gap-0.5" aria-hidden="true">
                 {Array.from({ length: 5 }).map((_, i) => (
-                  <svg key={i} viewBox="0 0 20 20" className={`w-4 h-4 ${i < Math.round(overallRating) ? "text-[color:var(--brand-blue)]" : "text-[color:var(--border-subtle)]"}`} fill="currentColor">
+                  <svg key={i} viewBox="0 0 20 20" className={`w-4 h-4 ${i < Math.round(overallRating) ? "text-[color:var(--brand-blue-bright)]" : "text-white/20"}`} fill="currentColor">
                     <path d="M10 1.5l2.6 5.27 5.82.85-4.21 4.1.99 5.78L10 14.77l-5.2 2.73.99-5.78L1.58 7.62l5.82-.85L10 1.5z" />
                   </svg>
                 ))}
               </span>
-              <span className="text-sm font-bold text-[color:var(--text-primary)]">
-                {overallRating.toFixed(1)} <span className="text-[color:var(--text-muted)] font-normal">· {totalReviews} Google reviews</span>
+              <span className="text-sm font-bold text-white">
+                {overallRating.toFixed(1)} <span className="text-white/60 font-normal">· {totalReviews} Google reviews</span>
               </span>
             </motion.div>
           )}
         </motion.div>
 
-        {/* Desktop: 4-up sliding carousel */}
+        {/* Desktop (lg and up): 4-up sliding carousel. Tablets use the 1-up view,
+            since four cards at iPad width leave three words per line. */}
         <div
-          className="carousel-container hidden md:block overflow-hidden h-[430px]"
+          className="carousel-container hidden lg:block overflow-hidden h-[430px]"
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
         >
@@ -141,7 +147,7 @@ export function Testimonials() {
 
         {/* Mobile: 1-up carousel */}
         <div
-          className="carousel-container md:hidden overflow-hidden h-[400px]"
+          className="carousel-container lg:hidden overflow-hidden h-[400px]"
           onTouchStart={() => setPaused(true)}
           onTouchEnd={() => setPaused(false)}
         >
@@ -163,32 +169,32 @@ export function Testimonials() {
         {/* Controls */}
         <div className="flex items-center justify-center gap-4 mt-8">
           <button
-            onClick={() => goTo(current - CARDS_DESKTOP, -1)}
+            onClick={() => goTo(current - step, -1)}
             aria-label="Previous reviews"
-            className="w-9 h-9 rounded-full border border-[var(--border-subtle)] flex items-center justify-center text-[color:var(--text-muted)] hover:border-[color:var(--brand-blue)] hover:text-[color:var(--brand-blue)] transition-colors cursor-pointer"
+            className="w-9 h-9 rounded-full border border-white/15 flex items-center justify-center text-white/60 hover:border-[color:var(--brand-blue-bright)] hover:text-[color:var(--brand-blue-bright)] transition-colors cursor-pointer"
           >
             <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2"><path d="M15 18l-6-6 6-6"/></svg>
           </button>
           <div className="flex gap-2">
-            {Array.from({ length: Math.ceil(total / CARDS_DESKTOP) }).map((_, i) => {
-              const pageStart = i * CARDS_DESKTOP;
-              const active = current >= pageStart && current < pageStart + CARDS_DESKTOP;
+            {Array.from({ length: Math.ceil(total / step) }).map((_, i) => {
+              const pageStart = i * step;
+              const active = current >= pageStart && current < pageStart + step;
               return (
                 <button
                   key={i}
                   onClick={() => goTo(pageStart, pageStart > current ? 1 : -1)}
-                  aria-label={`Go to reviews ${pageStart + 1} to ${Math.min(pageStart + CARDS_DESKTOP, total)}`}
+                  aria-label={step === 1 ? `Go to review ${pageStart + 1}` : `Go to reviews ${pageStart + 1} to ${Math.min(pageStart + step, total)}`}
                   className="inline-flex items-center justify-center min-w-[24px] min-h-[24px] cursor-pointer"
                 >
-                  <span className={`rounded-full block transition-all ${active ? "w-5 h-2 bg-[color:var(--brand-blue)]" : "w-2 h-2 bg-[var(--border-subtle)]"}`} />
+                  <span className={`rounded-full block transition-all ${active ? "w-5 h-2 bg-[color:var(--brand-blue-bright)]" : "w-2 h-2 bg-white/20"}`} />
                 </button>
               );
             })}
           </div>
           <button
-            onClick={() => goTo(current + CARDS_DESKTOP, 1)}
+            onClick={() => goTo(current + step, 1)}
             aria-label="Next reviews"
-            className="w-9 h-9 rounded-full border border-[var(--border-subtle)] flex items-center justify-center text-[color:var(--text-muted)] hover:border-[color:var(--brand-blue)] hover:text-[color:var(--brand-blue)] transition-colors cursor-pointer"
+            className="w-9 h-9 rounded-full border border-white/15 flex items-center justify-center text-white/60 hover:border-[color:var(--brand-blue-bright)] hover:text-[color:var(--brand-blue-bright)] transition-colors cursor-pointer"
           >
             <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2"><path d="M9 18l6-6-6-6"/></svg>
           </button>

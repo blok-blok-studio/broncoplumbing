@@ -186,7 +186,8 @@ export default async function ServiceLandingPage({
       </section>
 
       {/* Symptoms */}
-      <section className="py-14 sm:py-20 px-4 sm:px-6 bg-[var(--bg-primary)]">
+      <section className="section-shell">
+        <div className="panel panel-light panel-pad">
         <div className="max-w-7xl mx-auto">
           <div className="max-w-3xl mb-10 sm:mb-12">
             <p className="text-[11px] sm:text-xs font-bold tracking-[0.25em] uppercase text-[color:var(--brand-blue-deep)] mb-3 inline-flex items-center gap-2">
@@ -211,10 +212,11 @@ export default async function ServiceLandingPage({
             ))}
           </div>
         </div>
+        </div>
       </section>
 
       {/* THE PROBLEM: why sewer lines fail in this specific soil */}
-      <section className="py-14 sm:py-20 px-4 sm:px-6 bg-[color:var(--brand-black)] text-white">
+      <section className="section-open">
         <div className="max-w-7xl mx-auto">
           <div className="max-w-3xl mb-10 sm:mb-12">
             <p className="text-[11px] sm:text-xs font-bold tracking-[0.25em] uppercase text-[color:var(--brand-blue-bright)] mb-3 inline-flex items-center gap-2">
@@ -245,7 +247,8 @@ export default async function ServiceLandingPage({
       </section>
 
       {/* DIAGNOSIS: how the problem gets identified */}
-      <section className="py-14 sm:py-20 px-4 sm:px-6 bg-[var(--bg-elevated)] border-t border-[var(--border-subtle)] scroll-mt-28" id="how-it-works">
+      <section className="section-shell scroll-mt-28" id="how-it-works">
+        <div className="panel panel-light panel-pad">
         <div className="max-w-7xl mx-auto">
           <div className="max-w-3xl mb-10 sm:mb-12">
             <p className="text-[11px] sm:text-xs font-bold tracking-[0.25em] uppercase text-[color:var(--brand-blue-deep)] mb-3 inline-flex items-center gap-2">
@@ -274,20 +277,21 @@ export default async function ServiceLandingPage({
             ))}
           </div>
         </div>
+        </div>
       </section>
 
       {/* THE SOLUTIONS: what fixes it, and when each one applies */}
-      <section className="py-14 sm:py-20 px-4 sm:px-6 bg-[var(--bg-primary)] scroll-mt-28" id="repair-options">
+      <section className="section-open scroll-mt-28" id="repair-options">
         <div className="max-w-7xl mx-auto">
           <div className="max-w-3xl mb-10 sm:mb-12">
-            <p className="text-[11px] sm:text-xs font-bold tracking-[0.25em] uppercase text-[color:var(--brand-blue-deep)] mb-3 inline-flex items-center gap-2">
-              <span className="w-8 h-px bg-[color:var(--brand-blue-deep)]" />
+            <p className="text-[11px] sm:text-xs font-bold tracking-[0.25em] uppercase text-[color:var(--brand-blue-bright)] mb-3 inline-flex items-center gap-2">
+              <span className="w-8 h-px bg-[color:var(--brand-blue-bright)]" />
               The Fix
             </p>
-            <h2 className="font-display text-3xl sm:text-5xl text-[color:var(--text-primary)]">
+            <h2 className="font-display text-3xl sm:text-5xl text-white">
               Four ways to fix it.
               <br />
-              <span className="bg-gradient-to-r from-[color:var(--brand-blue-deep)] to-[color:var(--brand-blue-bright)] bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-[color:var(--brand-blue)] to-[color:var(--brand-blue-bright)] bg-clip-text text-transparent">
                 The line picks which.
               </span>
             </h2>
@@ -320,7 +324,8 @@ export default async function ServiceLandingPage({
       </section>
 
       {/* Reviews */}
-      <section className="py-14 sm:py-20 px-4 sm:px-6 bg-[var(--bg-elevated)] border-t border-[var(--border-subtle)] scroll-mt-28" id="reviews">
+      <section className="section-shell scroll-mt-28" id="reviews">
+        <div className="panel panel-light panel-pad">
         <div className="max-w-7xl mx-auto">
           <div className="max-w-3xl mb-10">
             <p className="text-[11px] sm:text-xs font-bold tracking-[0.25em] uppercase text-[color:var(--brand-blue-deep)] mb-3 inline-flex items-center gap-2">
@@ -341,15 +346,16 @@ export default async function ServiceLandingPage({
             ))}
           </div>
         </div>
+        </div>
       </section>
 
       {/* FAQ */}
-      <section className="py-14 sm:py-20 px-4 sm:px-6 bg-[var(--bg-primary)] scroll-mt-28" id="faq">
+      <section className="section-open scroll-mt-28" id="faq">
         <div className="max-w-4xl mx-auto">
-          <h2 className="font-display text-3xl sm:text-5xl text-[color:var(--text-primary)] mb-8 sm:mb-10">
+          <h2 className="font-display text-3xl sm:text-5xl text-white mb-8 sm:mb-10">
             Questions we get
             <br />
-            <span className="bg-gradient-to-r from-[color:var(--brand-blue-deep)] to-[color:var(--brand-blue-bright)] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[color:var(--brand-blue)] to-[color:var(--brand-blue-bright)] bg-clip-text text-transparent">
               on every sewer call.
             </span>
           </h2>
@@ -375,7 +381,8 @@ export default async function ServiceLandingPage({
       </section>
 
       {/* Closing CTA */}
-      <section className="py-14 sm:py-20 px-4 sm:px-6 bg-[color:var(--brand-black)] text-white text-center">
+      <section className="section-shell">
+        <div className="panel panel-dark panel-pad text-center">
         <div className="max-w-3xl mx-auto">
           <h2 className="font-display text-3xl sm:text-5xl mb-4">
             <span className="text-chrome">Get it looked at</span>{" "}
@@ -400,6 +407,7 @@ export default async function ServiceLandingPage({
               <ArrowRightIcon className="w-4 h-4" />
             </a>
           </div>
+        </div>
         </div>
       </section>
 

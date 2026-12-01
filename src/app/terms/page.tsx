@@ -29,7 +29,7 @@ const sections = [
       },
       {
         sub: "Who we are",
-        body: "Bronco Plumbing is an owner-operated plumbing company based in Blue Mound, TX, serving the DFW Metroplex. References to we, us, and our mean Bronco Plumbing.",
+        body: "Bronco Plumbing is a licensed plumbing company headquartered in Blue Mound, TX, serving the DFW Metroplex. References to we, us, and our mean Bronco Plumbing.",
       },
     ],
   },
@@ -179,24 +179,23 @@ export default function TermsPage() {
             <span className="text-chrome">Service.</span>
           </h1>
           <p className="text-white/60 text-base sm:text-lg max-w-xl leading-relaxed">
-            The plain-English rules for using this site, requesting a quote, and getting text
-            updates about your job. Short, readable, no traps.
+            The terms that apply to using this site, requesting a quote, and receiving text
+            updates about your service. Written in plain English.
           </p>
           <p className="mt-4 text-white/35 text-sm">Effective: {EFFECTIVE_DATE}</p>
         </div>
 
-        {/* Bottom fade */}
-        <div aria-hidden="true" className="h-16 bg-gradient-to-b from-[color:var(--brand-black)] to-[color:var(--bg-primary)]" />
       </div>
 
       {/* ── Content ── */}
-      <div className="bg-[color:var(--bg-primary)]">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
+      <div className="section-shell pb-24 md:pb-12">
+        <div className="panel panel-light px-5 sm:px-10 lg:px-16 py-12 sm:py-16">
+        <div className="max-w-4xl mx-auto">
 
           {/* Intro card */}
           <div className="mb-12 sm:mb-16 p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-[color:var(--bg-elevated)] to-white border border-[color:var(--border-subtle)]">
             <p className="text-[color:var(--text-secondary)] leading-relaxed text-base sm:text-lg">
-              Bronco Plumbing is a one-person, owner-operated plumbing company based in Blue Mound,
+              Bronco Plumbing is a licensed plumbing company headquartered in Blue Mound,
               TX. These terms cover how you use this website and our text messages. For how we
               handle your data, see the{" "}
               <Link href="/privacy" className="text-[color:var(--brand-blue)] font-bold hover:underline">
@@ -250,11 +249,11 @@ export default function TermsPage() {
                 Questions?
               </p>
               <h3 className="font-display text-2xl sm:text-3xl uppercase mb-4">
-                Talk to Colton directly.
+                Speak with our team directly.
               </h3>
               <p className="text-white/60 leading-relaxed mb-6 max-w-lg">
-                If anything here is unclear, or you want to stop receiving texts, reach out and
-                we will sort it out.
+                If anything here is unclear, or you want to stop receiving texts, contact us and
+                our team will resolve it.
               </p>
               <div className="flex flex-col sm:flex-row gap-3">
                 <a
@@ -274,6 +273,7 @@ export default function TermsPage() {
               ← Back to homepage
             </Link>
           </div>
+        </div>
         </div>
       </div>
     </>

@@ -7,15 +7,13 @@ import { PhoneIcon, FacebookIcon, InstagramIcon } from "@/components/icons";
 
 export function About() {
   return (
-    <section
-      id="about"
-      className="relative py-14 sm:py-20 md:py-28 px-4 sm:px-6 bg-[var(--bg-primary)] overflow-hidden"
-    >
+    <section id="about" className="section-shell">
+      <div className="panel panel-light panel-pad">
       <div
         aria-hidden="true"
         className="absolute top-0 right-0 w-1/3 h-full bg-gradient-to-bl from-[color:var(--brand-blue)]/5 to-transparent"
       />
-      <div className="relative max-w-7xl mx-auto grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <div className="relative grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
         <motion.div
           initial="hidden"
           whileInView="show"
@@ -34,10 +32,10 @@ export function About() {
             variants={fadeUp}
             className="font-display text-3xl sm:text-5xl lg:text-6xl text-[color:var(--text-primary)] mb-5 sm:mb-6"
           >
-            Built to be
+            One company.
             <br />
             <span className="bg-gradient-to-r from-[color:var(--brand-blue-deep)] to-[color:var(--brand-blue-bright)] bg-clip-text text-transparent">
-              the last call.
+              One standard.
             </span>
           </motion.h2>
           <motion.div
@@ -45,14 +43,14 @@ export function About() {
             className="space-y-4 text-base sm:text-lg text-[color:var(--text-secondary)] leading-relaxed"
           >
             <p>
-              Bronco Plumbing was founded by Colton Staley after six years and 2,500+ homes across the Metroplex, on a
-              simple idea: build the plumbing company he would want showing up at his own house. Honest about what is
-              wrong, on time, and proud enough of the work to put a warranty behind it.
+              Bronco Plumbing is a licensed residential plumbing company headquartered in Blue Mound and serving the
+              entire Dallas-Fort Worth Metroplex. Founded by Colton Staley, the company has completed work in more than
+              2,500 DFW homes.
             </p>
             <p>
-              That standard is now the company standard. Every technician who wears the Bronco name is licensed and held
-              to it, and every job gets the same attention whether it is a $150 faucet repair or a $15,000 re-pipe.
-              We are based in Blue Mound and we serve the whole DFW Metroplex.
+              Every technician who carries the Bronco name is licensed, background-checked and trained to one company
+              standard: a clear diagnosis, a written estimate before work begins, and a repair backed by warranty. A $150
+              fixture repair and a $15,000 re-pipe follow the same process and carry the same accountability.
             </p>
           </motion.div>
 
@@ -100,7 +98,7 @@ export function About() {
         >
           <motion.div
             variants={fadeUp}
-            className="relative bg-[color:var(--brand-black)] text-white rounded p-6 sm:p-8 overflow-hidden mb-3"
+            className="relative bg-[color:var(--brand-black)] text-white rounded-2xl p-6 sm:p-8 overflow-hidden mb-3"
           >
             <div aria-hidden="true" className="absolute inset-0 bg-water-flow opacity-[0.12]" />
             <div className="relative">
@@ -125,7 +123,7 @@ export function About() {
             {[
               { num: "6+ Yrs", label: "In DFW homes" },
               { num: "2,500+", label: "DFW homes served" },
-              { num: "24/7", label: "Phone answered" },
+              { num: "24/7", label: "Dispatch line" },
               { num: "Up to 15-Yr", label: "Warranty" },
             ].map((stat) => (
               <motion.div
@@ -145,6 +143,7 @@ export function About() {
             ))}
           </motion.div>
         </motion.div>
+      </div>
       </div>
     </section>
   );

@@ -20,6 +20,7 @@ function useSmoothScroll() {
 }
 
 const NAV_LINKS = [
+  { id: "testimonials", label: "Reviews" },
   { id: "services", label: "Services" },
   { id: "why", label: "Why Bronco" },
   { id: "about", label: "About" },
@@ -78,7 +79,7 @@ export function Header() {
           </span>
         </a>
 
-        <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-white/80">
+        <nav className="hidden lg:flex items-center gap-7 text-sm font-medium text-white/80">
           {NAV_LINKS.map((link) => (
             <a
               key={link.id}

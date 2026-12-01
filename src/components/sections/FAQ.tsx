@@ -6,7 +6,8 @@ import { FAQS } from "@/lib/data";
 
 export function FAQ() {
   return (
-    <section id="faq" className="py-14 sm:py-20 md:py-28 px-4 sm:px-6 bg-[var(--bg-primary)] pb-20 md:pb-28">
+    <section id="faq" className="section-shell">
+      <div className="panel panel-light panel-pad">
       <div className="max-w-4xl mx-auto">
         <motion.div
           initial="hidden"
@@ -26,14 +27,14 @@ export function FAQ() {
             variants={fadeUp}
             className="font-display text-3xl sm:text-5xl lg:text-6xl text-[color:var(--text-primary)] mb-3 sm:mb-4"
           >
-            Stuff folks ask
+            Questions homeowners
             <br />
             <span className="bg-gradient-to-r from-[color:var(--brand-blue-deep)] to-[color:var(--brand-blue-bright)] bg-clip-text text-transparent">
-              before they call.
+              ask before booking.
             </span>
           </motion.h2>
           <motion.p variants={fadeUp} className="text-base sm:text-lg text-[color:var(--text-secondary)] leading-relaxed">
-            Don&apos;t see your question? Call. Real answers from a real plumber, no script.
+            Don&apos;t see your question? Call and our team will answer it directly.
           </motion.p>
         </motion.div>
 
@@ -52,6 +53,7 @@ export function FAQ() {
             </motion.details>
           ))}
         </motion.div>
+      </div>
       </div>
     </section>
   );

@@ -47,7 +47,7 @@ const sections = [
     content: [
       {
         sub: "Responding to you",
-        body: "Contact form submissions are forwarded directly to Colton by email. We do not add you to any marketing list from a contact form submission.",
+        body: "Contact form submissions are forwarded to our team by email. We do not add you to any marketing list from a contact form submission.",
       },
       {
         sub: "Email newsletter",
@@ -201,25 +201,24 @@ export default function PrivacyPage() {
             <span className="text-chrome">Policy.</span>
           </h1>
           <p className="text-white/60 text-base sm:text-lg max-w-xl leading-relaxed">
-            Straight talk about what data Bronco Plumbing collects, why, and how it&apos;s protected.
-            No legalese walls. If something&apos;s unclear, just ask.
+            What data Bronco Plumbing collects, why we collect it, and how it is protected. If
+            anything here is unclear, our team will answer your questions directly.
           </p>
           <p className="mt-4 text-white/35 text-sm">Effective: {EFFECTIVE_DATE}</p>
         </div>
 
-        {/* Bottom fade */}
-        <div aria-hidden="true" className="h-16 bg-gradient-to-b from-[color:var(--brand-black)] to-[color:var(--bg-primary)]" />
       </div>
 
       {/* ── Content ── */}
-      <div className="bg-[color:var(--bg-primary)]">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
+      <div className="section-shell pb-24 md:pb-12">
+        <div className="panel panel-light px-5 sm:px-10 lg:px-16 py-12 sm:py-16">
+        <div className="max-w-4xl mx-auto">
 
           {/* Intro card */}
           <div className="mb-12 sm:mb-16 p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-[color:var(--bg-elevated)] to-white border border-[color:var(--border-subtle)]">
             <p className="text-[color:var(--text-secondary)] leading-relaxed text-base sm:text-lg">
-              Bronco Plumbing is a one-person, owner-operated plumbing company based in Blue Mound,
-              TX. This website exists to help DFW homeowners contact Colton and read plumbing tips.
+              Bronco Plumbing is a licensed plumbing company headquartered in Blue Mound,
+              TX. This website exists to help DFW homeowners contact Bronco Plumbing and read plumbing tips.
               We collect the minimum data needed to make that work.
             </p>
           </div>
@@ -268,7 +267,7 @@ export default function PrivacyPage() {
                 Questions?
               </p>
               <h3 className="font-display text-2xl sm:text-3xl uppercase mb-4">
-                Talk to Colton directly.
+                Speak with our team directly.
               </h3>
               <p className="text-white/60 leading-relaxed mb-6 max-w-lg">
                 Privacy policies should never be a barrier. If you have a question about your
@@ -292,6 +291,7 @@ export default function PrivacyPage() {
               ← Back to homepage
             </Link>
           </div>
+        </div>
         </div>
       </div>
     </>

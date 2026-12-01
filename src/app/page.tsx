@@ -2,9 +2,9 @@ import { ScrollProgress } from "@/components/sections/ScrollProgress";
 import { Header } from "@/components/sections/Header";
 import { Hero } from "@/components/sections/Hero";
 import { TrustStrip } from "@/components/sections/TrustStrip";
-import { Marquee } from "@/components/sections/Marquee";
 import { Services } from "@/components/sections/Services";
 import { Gallery } from "@/components/sections/Gallery";
+import { PhotoBanner } from "@/components/sections/PhotoBanner";
 import { Financing } from "@/components/sections/Financing";
 import { Why } from "@/components/sections/Why";
 import { Testimonials } from "@/components/sections/Testimonials";
@@ -15,7 +15,6 @@ import { FAQ } from "@/components/sections/FAQ";
 import { Contact } from "@/components/sections/Contact";
 import { Footer } from "@/components/sections/Footer";
 import { StickyMobileCallBar } from "@/components/sections/StickyMobileCallBar";
-import { SectionBridge } from "@/components/shared/SectionBridge";
 import { FAQS } from "@/lib/data";
 import { SITE_URL } from "@/config/site";
 
@@ -46,24 +45,19 @@ export default function Home() {
       <Header />
       <Hero />
       <TrustStrip />
-      <SectionBridge variant="dark-to-blue" />
-      <Marquee />
-      <SectionBridge variant="blue-to-light" />
+      {/* Rhythm: open dark section, light panel, open dark, photo panel,
+          light panel, and so on. Never two of the same kind in a row. */}
+      <Testimonials />
       <Services />
+      <Why />
+      <PhotoBanner />
+      <About />
       <Gallery />
       <Financing />
-      <SectionBridge variant="light-to-dark" />
-      <Why />
-      <SectionBridge variant="dark-to-light" />
-      <Testimonials />
-      <About />
-      <SectionBridge variant="light-to-dark" />
       <ServiceArea />
-      <Newsletter />
-      <SectionBridge variant="dark-to-light" />
       <FAQ />
       <Contact />
-      <SectionBridge variant="light-to-dark-final" />
+      <Newsletter />
       <Footer />
       <StickyMobileCallBar />
     </>

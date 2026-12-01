@@ -7,30 +7,30 @@ import { GALLERY } from "@/lib/data";
 
 export function Gallery() {
   return (
-    <section className="relative py-14 sm:py-20 px-4 sm:px-6 bg-[var(--bg-primary)] overflow-hidden">
+    <section id="work" className="section-open">
       <div className="relative max-w-7xl mx-auto">
         <motion.div
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, amount: 0.2 }}
           variants={staggerContainer}
-          className="mb-8 sm:mb-12"
+          className="text-center mb-8 sm:mb-12"
         >
           <motion.p
             variants={fadeUp}
-            className="text-[11px] sm:text-xs font-bold tracking-[0.25em] uppercase text-[color:var(--brand-blue-deep)] mb-3 sm:mb-4 inline-flex items-center gap-2"
+            className="text-[11px] sm:text-xs font-bold tracking-[0.25em] uppercase text-[color:var(--brand-blue-bright)] mb-3 sm:mb-4 inline-flex items-center gap-2"
           >
-            <span className="w-8 h-px bg-[color:var(--brand-blue-deep)]" />
-            Real Jobs. Real Work.
+            <span className="w-8 h-px bg-[color:var(--brand-blue-bright)]" />
+            Recent Work
           </motion.p>
           <motion.h2
             variants={fadeUp}
-            className="font-display text-3xl sm:text-5xl lg:text-6xl text-[color:var(--text-primary)]"
+            className="font-display text-3xl sm:text-5xl lg:text-6xl text-white"
           >
-            Seen it all.
+            Recent jobs
             <br />
-            <span className="bg-gradient-to-r from-[color:var(--brand-blue-deep)] to-[color:var(--brand-blue-bright)] bg-clip-text text-transparent">
-              Fixed it all.
+            <span className="bg-gradient-to-r from-[color:var(--brand-blue)] to-[color:var(--brand-blue-bright)] bg-clip-text text-transparent">
+              across the Metroplex.
             </span>
           </motion.h2>
         </motion.div>
@@ -48,7 +48,7 @@ export function Gallery() {
               variants={fadeUp}
               whileHover={{ scale: 1.02 }}
               transition={{ type: "spring", stiffness: 260, damping: 22 }}
-              className="relative overflow-hidden rounded-sm group aspect-[3/4]"
+              className="relative overflow-hidden rounded-2xl group aspect-[3/4]"
             >
               <Image
                 src={item.src}

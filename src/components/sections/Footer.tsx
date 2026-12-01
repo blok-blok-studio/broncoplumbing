@@ -17,7 +17,7 @@ export function Footer() {
               </span>
             </div>
             <p className="text-sm text-white/60 leading-relaxed max-w-xs">
-              Licensed plumbing for the DFW Metroplex. Honest pricing, real fixes, Texas-tough work.
+              Licensed residential plumbing services across the Dallas-Fort Worth Metroplex. Written estimates, licensed technicians, work backed by warranty.
             </p>
           </div>
 
