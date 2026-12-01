@@ -5,7 +5,7 @@ import Image from "next/image";
 import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
 import { fadeUp, staggerContainer } from "@/lib/animations";
 import { PHONE_DISPLAY, PHONE_HREF } from "@/config/site";
-import { PhoneIcon, ArrowRightIcon, CheckIcon } from "@/components/icons";
+import { PhoneIcon, ArrowRightIcon } from "@/components/icons";
 import { TrustStrip } from "@/components/sections/TrustStrip";
 
 function FlowingPipe() {
@@ -134,15 +134,6 @@ export function Hero() {
               <ArrowRightIcon className="w-4 h-4" />
             </motion.a>
           </motion.div>
-
-          <motion.ul variants={fadeUp} className="mt-8 sm:mt-10 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-2xl">
-            {["Vetted technicians", "Licensed & insured", "Upfront pricing", "Same-day service"].map((item) => (
-              <li key={item} className="flex items-start gap-2 text-xs sm:text-sm text-white/70">
-                <CheckIcon className="w-4 h-4 mt-0.5 text-[color:var(--brand-blue-bright)] shrink-0" />
-                <span>{item}</span>
-              </li>
-            ))}
-          </motion.ul>
         </motion.div>
 
         <motion.div style={{ y: yLogo }} className="lg:col-span-5 relative order-1 md:order-2 md:mt-12 lg:mt-0">
