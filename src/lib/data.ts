@@ -73,15 +73,15 @@ export const TRUST_POINTS = [
   },
   {
     title: "Licensed & Insured",
-    body: "Fully licensed and insured in Texas. Permits pulled when the job calls for them. No corner-cutting.",
+    body: "Fully licensed and insured in Texas, with permits pulled whenever the job requires them and every repair completed to code.",
   },
   {
     title: "Upfront Pricing",
-    body: 'Written estimates before any work starts. No surprise charges, no “we found something” line on the invoice.',
+    body: "A written estimate before any work starts, and nothing added to the invoice without your approval.",
   },
   {
     title: "Fast Response",
-    body: "DFW-wide dispatch with same-day availability for most calls. Burst pipes and no-water emergencies jump the line.",
+    body: "DFW-wide dispatch with same-day availability for most calls. Burst pipes and no-water emergencies are prioritized.",
   },
 ];
 
@@ -105,7 +105,7 @@ export const MARQUEE_TAGS = [
   "Vetted Technicians",
   "Licensed & Insured",
   "Upfront Pricing",
-  "Texas Tough",
+  "DFW-Wide Coverage",
   "DFW Wide",
   "24/7 Emergency",
   "Up to 15-Year Warranty",
@@ -217,31 +217,31 @@ export const TIMING_OPTIONS = [
 export const FAQS = [
   {
     q: "What areas of DFW do you serve?",
-    a: "The whole Metroplex. Fort Worth, Dallas, Arlington, Blue Mound, Saginaw, Haslet, Keller, Watauga, and most of the towns in between. Not sure if you're in our area? Call. If we can't help, we'll point you to someone who can.",
+    a: "Bronco Plumbing serves the entire Dallas-Fort Worth Metroplex, including Fort Worth, Dallas, Arlington, Blue Mound, Saginaw, Haslet, Keller, Watauga and the surrounding cities. If you are unsure whether your address is covered, call our team and we will confirm.",
   },
   {
     q: "Do you give free estimates?",
-    a: "Yes. We come look at the actual job, walk you through what's going on, and hand you a written estimate before any wrench gets turned. No pressure to book on the spot.",
+    a: "Yes. A technician assesses the job on site, explains what is causing the problem, and provides a written estimate before any work begins. There is no obligation to book.",
   },
   {
     q: "Are you licensed and insured?",
-    a: "Fully licensed and insured in the state of Texas. We pull permits when the city requires them, and we don't bend code to save a few bucks.",
+    a: "Yes. Bronco Plumbing is fully licensed and insured in Texas. We pull permits wherever the city requires them, and every job is completed to code.",
   },
   {
     q: "Do you handle emergencies?",
-    a: "Yes. Burst pipes, no hot water, sewer back-ups, gas leaks. Call (682) 540-5053 day or night and we get a truck rolling fast.",
+    a: "Yes. Burst pipes, loss of hot water, sewer backups and gas leaks are handled around the clock. Call (682) 540-5053 at any hour and a licensed technician is dispatched.",
   },
   {
     q: "Tank water heater or tankless? Which is right for me?",
-    a: "Depends on your family's hot-water habits, your gas/electric setup, and your budget. Tankless saves space and energy long-term but costs more up front. Tanks are cheaper to install and a known quantity. We'll lay both options out and let you decide.",
+    a: "It depends on your household's hot water demand, your gas or electric supply, and your budget. Tankless units save space and energy over time but cost more to install. Tank units cost less up front and are simpler to service. Your technician will price both options so you can compare.",
   },
   {
     q: "Do you offer financing?",
-    a: "Yes. We offer financing through Service Finance and Hearth Financial for larger jobs like re-pipes, water heater replacements, and slab leak repairs. Ask us for details when we're on the job or when you get your estimate.",
+    a: "Yes. Financing is available through Service Finance and Hearth Financial for larger projects such as re-pipes, water heater replacements and slab leak repairs. Ask your technician or our office when you receive your estimate.",
   },
   {
-    q: "How fast can you get out here?",
-    a: "Most DFW calls get same-day or next-day service. Emergencies jump the line. The fastest way to get a real ETA is to pick up the phone.",
+    q: "How quickly can a technician arrive?",
+    a: "Most DFW service calls are scheduled same day or next day, and emergencies are prioritized. For a confirmed arrival window, call our dispatch line.",
   },
 ];
 

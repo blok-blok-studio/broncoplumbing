@@ -292,7 +292,7 @@ export async function POST(request: Request) {
       from: `Bronco Plumbing <${fromEmail}>`,
       replyTo: replyToEmail,
       to: email,
-      subject: "Got your request. Bronco Plumbing will be in touch",
+      subject: "We received your request | Bronco Plumbing",
       html,
       text,
     });

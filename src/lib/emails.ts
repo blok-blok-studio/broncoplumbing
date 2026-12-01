@@ -96,19 +96,19 @@ function buttonHtml(text: string, href: string) {
 export function welcomeEmail(firstName: string, unsubscribeUrl: string): EmailContent {
  const html = layoutHtml(
  `
- <h1 style="font-size: 24px; color:${BRAND_DARK}; margin: 0 0 16px;">Hey ${firstName}, welcome aboard.</h1>
+ <h1 style="font-size: 24px; color:${BRAND_DARK}; margin: 0 0 16px;">Welcome, ${firstName}.</h1>
  <p style="line-height: 1.7; margin: 0 0 16px;">
- This is the team at Bronco Plumbing. Thanks for jumping on the
- tips list. The goal here is simple: help DFW homeowners avoid the kind
- of plumbing problems that turn into expensive plumbing problems.
+ Thank you for subscribing to plumbing guidance from Bronco Plumbing.
+ Our aim is to help DFW homeowners catch small problems before they
+ become expensive ones.
  </p>
  <p style="line-height: 1.7; margin: 0 0 16px;">
- You'll get a short note from me every few weeks, seasonal stuff, what
- to check before a Texas freeze, water-heater warning signs, when it's
- worth a DIY and when to just call. No fluff, no upsells.
+ You will hear from our team every few weeks with seasonal guidance:
+ preparing for a Texas freeze, water heater warning signs, and how to
+ tell a simple fix from a job for a licensed technician.
  </p>
  <p style="line-height: 1.7; margin: 0 0 16px;">
- Here's tip #1 to get started:
+ Your first tip:
  </p>
  <div style="background:#f5f7fa; border-left: 4px solid ${BRAND_COLOR}; padding: 16px 20px; margin: 20px 0; border-radius: 0 4px 4px 0;">
  <p style="margin: 0; font-weight: 600; color:${BRAND_DARK};">
@@ -116,13 +116,13 @@ export function welcomeEmail(firstName: string, unsubscribeUrl: string): EmailCo
  need it.
  </p>
  <p style="margin: 8px 0 0; line-height: 1.6;">
- Usually it's near the front of the house where the water line comes
- in, or in the garage. Walk over and find it now. When a pipe bursts
- at 2am, you'll thank yourself.
+ It is usually near the front of the house where the water line comes
+ in, or in the garage. Locate it now, so that if a pipe bursts you can
+ stop the water in seconds.
  </p>
  </div>
  <p style="line-height: 1.7; margin: 0 0 16px;">
- Got a plumbing problem brewing? Just call. We answer 24/7.
+ If you have a plumbing issue now, call our team. We answer 24/7.
  </p>
  ${buttonHtml(`Call ${PHONE_DISPLAY}`, PHONE_HREF)}
  <p style="line-height: 1.7; margin: 0;">
@@ -134,18 +134,18 @@ The Bronco Plumbing Team<br />
  );
 
  const text = layoutText(
- `Hey ${firstName}, welcome aboard.
+ `Welcome, ${firstName}.
 
-This is the team at Bronco Plumbing. Thanks for jumping on the tips list. The goal here is simple: help DFW homeowners avoid the kind of plumbing problems that turn into expensive plumbing problems.
+Thank you for subscribing to plumbing guidance from Bronco Plumbing. Our aim is to help DFW homeowners catch small problems before they become expensive ones.
 
-You'll get a short note from me every few weeks, seasonal stuff, what to check before a Texas freeze, water-heater warning signs, when it's worth a DIY and when to just call. No fluff, no upsells.
+You will hear from our team every few weeks with seasonal guidance: preparing for a Texas freeze, water heater warning signs, and how to tell a simple fix from a job for a licensed technician.
 
-Here's tip #1 to get started:
+Your first tip:
 
 > Know where your home's main water shut-off valve is, before you need it.
-Usually it's near the front of the house where the water line comes in, or in the garage. Walk over and find it now. When a pipe bursts at 2am, you'll thank yourself.
+It is usually near the front of the house where the water line comes in, or in the garage. Locate it now, so that if a pipe bursts you can stop the water in seconds.
 
-Got a plumbing problem brewing? Just call. We answer 24/7.
+If you have a plumbing issue now, call our team. We answer 24/7.
 
 Call ${PHONE_DISPLAY}: ${PHONE_HREF}
 
@@ -165,19 +165,19 @@ export function contactConfirmationEmail(firstName: string): EmailContent {
  <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 580px; margin: 0 auto; background:#ffffff;">
  ${headerHtml()}
  <div style="padding: 32px; color:#222;">
- <h1 style="font-size: 24px; color:${BRAND_DARK}; margin: 0 0 16px;">Got it, ${firstName}.</h1>
+ <h1 style="font-size: 24px; color:${BRAND_DARK}; margin: 0 0 16px;">Thank you, ${firstName}.</h1>
  <p style="line-height: 1.7; margin: 0 0 16px;">
- Your request landed. Colton will call you shortly to go over what is
- going on and get you a free estimate. We never price sight-unseen, so
- the number you get is the number you pay.
+ We have received your request. A member of our team will call you
+ shortly to discuss the job and arrange your free estimate. We do not
+ quote sight-unseen, so your estimate reflects the actual work.
  </p>
  <p style="line-height: 1.7; margin: 0 0 16px;">
- If it's an emergency (burst pipe, no water, sewer back-up), please
- just call directly, phone gets you a faster response.
+ For an emergency such as a burst pipe, loss of water or a sewer backup,
+ please call our 24/7 line directly for the fastest response.
  </p>
  ${buttonHtml(`Call ${PHONE_DISPLAY}`, PHONE_HREF)}
  <p style="line-height: 1.7; margin: 0;">
- Talk soon,<br />
+ Regards,<br />
  <strong>The Bronco Plumbing Team</strong><br />
  Blue Mound, TX
  </p>
@@ -194,15 +194,15 @@ export function contactConfirmationEmail(firstName: string): EmailContent {
  </body>
 </html>`;
 
- const text = `Got it, ${firstName}.
+ const text = `Thank you, ${firstName}.
 
-Your request landed. Colton will call you shortly to go over what is going on and get you a free estimate. We never price sight-unseen, so the number you get is the number you pay.
+We have received your request. A member of our team will call you shortly to discuss the job and arrange your free estimate. We do not quote sight-unseen, so your estimate reflects the actual work.
 
-If it's an emergency (burst pipe, no water, sewer back-up), please just call directly, phone gets you a faster response.
+For an emergency such as a burst pipe, loss of water or a sewer backup, please call our 24/7 line directly for the fastest response.
 
 Call ${PHONE_DISPLAY}: ${PHONE_HREF}
 
-Talk soon,
+Regards,
 The Bronco Plumbing Team
 Blue Mound, TX
 
@@ -219,5 +219,5 @@ ${SITE_URL}`;
  * drip follow-ups. SEQUENCE stays an array so the subscribe route's SEQUENCE[0]
  * lookup is unchanged, but there is no cron and no steps 2+. */
 export const SEQUENCE = [
- { step: 1, delayDays: 0, subject: "Welcome to the Bronco list, first tip inside", template: welcomeEmail },
+ { step: 1, delayDays: 0, subject: "Welcome to Bronco Plumbing: your first tip", template: welcomeEmail },
 ] as const;

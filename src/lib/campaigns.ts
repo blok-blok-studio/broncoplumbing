@@ -201,8 +201,8 @@ export const CAMPAIGNS: Campaign[] = [
         a: "Worth knowing about. Homes built here from the 1960s through the 1980s were typically plumbed with cast iron under the slab, rated for 50 to 60 years and often failing sooner in this soil. If you are seeing repeat clogs or slow drains, a camera inspection will tell you where the pipe actually stands.",
       },
       {
-        q: "How fast can someone get out here?",
-        a: "Most DFW sewer calls get a same-day or next-day appointment. An active back-up into the house jumps the line. Calling is the fastest way to get a real arrival window.",
+        q: "How quickly can a technician arrive?",
+        a: "Most DFW sewer calls are scheduled same day or next day, and an active backup into the house is prioritized. Call our dispatch line for a confirmed arrival window.",
       },
       {
         q: "Will homeowners insurance cover this?",

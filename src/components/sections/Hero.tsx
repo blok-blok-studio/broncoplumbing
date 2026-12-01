@@ -86,7 +86,7 @@ export function Hero() {
         className="relative max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-12 grid lg:grid-cols-12 gap-8 lg:gap-10 items-center w-full z-10"
       >
         <motion.div
-          className="lg:col-span-7 text-white order-2 lg:order-1"
+          className="lg:col-span-7 text-white order-2 md:order-1"
           initial="hidden"
           animate="show"
           variants={staggerContainer}
@@ -110,8 +110,8 @@ export function Hero() {
           </motion.h1>
 
           <motion.p variants={fadeUp} className="text-base sm:text-lg md:text-xl text-white/75 max-w-xl leading-relaxed mb-6 sm:mb-8">
-            Licensed plumbing for Dallas and Fort Worth homeowners. Honest estimates, clean work, and the kind of fix
-            that holds up. Backed by a written warranty, not a handshake.
+            Residential plumbing services across Dallas-Fort Worth, delivered by licensed technicians to one company
+            standard. A written estimate before work begins, and every repair backed by our warranty.
           </motion.p>
 
           <motion.div variants={fadeUp} className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
@@ -145,7 +145,7 @@ export function Hero() {
           </motion.ul>
         </motion.div>
 
-        <motion.div style={{ y: yLogo }} className="lg:col-span-5 relative order-1 lg:order-2">
+        <motion.div style={{ y: yLogo }} className="lg:col-span-5 relative order-1 md:order-2 md:mt-12 lg:mt-0">
           <motion.div
             initial={{ y: 30, scale: 0.96 }}
             animate={{ y: 0, scale: 1 }}
@@ -174,7 +174,7 @@ export function Hero() {
             <div className="relative z-10 rounded-2xl overflow-hidden border border-white/10 shadow-[0_30px_80px_rgba(0,0,0,0.5)]">
               <Image
                 src="/colton-and-wife.webp"
-                alt="Colton Staley, owner of Bronco Plumbing, with his wife in front of the Bronco work truck"
+                alt="Bronco Plumbing founder Colton Staley and his wife beside a Bronco Plumbing service truck"
                 width={1200}
                 height={1600}
                 className="w-full h-auto object-cover"

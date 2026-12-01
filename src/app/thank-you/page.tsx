@@ -31,12 +31,12 @@ export default function ThankYouPage() {
           <CheckCircleIcon className="w-16 h-16 text-[color:var(--brand-blue-bright)] mx-auto mb-6" />
 
           <h1 className="font-display text-4xl sm:text-6xl leading-[0.95] mb-5">
-            <span className="block text-chrome">Got it.</span>
-            <span className="block text-[color:var(--brand-blue-bright)]">We are on it.</span>
+            <span className="block text-chrome">Request received.</span>
+            <span className="block text-[color:var(--brand-blue-bright)]">Our team is on it.</span>
           </h1>
 
           <p className="text-base sm:text-lg text-white/75 leading-relaxed mb-8">
-            Your request is in and a check-in email is on its way. Our team will call you
+            Your request is confirmed and a confirmation email is on its way. Our team will call you
             back with an arrival window. If this is an active emergency, calling gets you a
             faster response than waiting on the callback.
           </p>

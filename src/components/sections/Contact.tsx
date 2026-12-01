@@ -155,8 +155,8 @@ export function Contact() {
               </span>
             </motion.h2>
             <motion.p variants={fadeUp} className="text-white/70 leading-relaxed mb-7 sm:mb-8 text-base sm:text-lg">
-              Answer a few quick questions and our team will come back with a real estimate, usually within the day.
-              For emergencies, call. Phone is fastest.
+              Answer a few quick questions and our team will follow up with a written estimate, typically within 24
+              hours. For emergencies, call our 24/7 line.
             </motion.p>
 
             <motion.ul variants={staggerContainer} className="space-y-4">
@@ -358,7 +358,7 @@ export function Contact() {
                           <textarea
                             id="contact-message" minLength={5} maxLength={1000} rows={5} autoFocus
                             value={message} onChange={(e) => setMessage(e.target.value)}
-                            placeholder="What's going on, when did it start, anything we should know before arriving. The more detail, the more accurate the estimate."
+                            placeholder="What is happening, when it started, and anything our technician should know before arriving. More detail means a more accurate estimate."
                             className="input-base resize-none"
                           />
                         </div>

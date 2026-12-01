@@ -68,8 +68,8 @@ export function Newsletter() {
             <span className="text-chrome">Texas homeowners.</span>
           </motion.h2>
           <motion.p variants={fadeUp} className="text-white/70 text-base sm:text-lg leading-relaxed mb-7 sm:mb-8 max-w-xl mx-auto">
-            Seasonal advice from our team. Pre-freeze prep, water-heater maintenance, when to DIY and when to call. No
-            spam, no upsells, just the stuff that saves you money.
+            Seasonal guidance from our technicians: freeze preparation, water heater maintenance, and how to tell a
+            simple fix from a service call. Sent every few weeks, and you can unsubscribe at any time.
           </motion.p>
 
           <AnimatePresence mode="wait">

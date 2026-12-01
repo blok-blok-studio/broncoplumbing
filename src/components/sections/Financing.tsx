@@ -44,7 +44,7 @@ export function Financing() {
               <Image src="/logo-sfc-official.png" alt="Service Finance Company" width={220} height={48} className="h-10 w-auto object-contain" />
             </div>
             <p className="text-sm text-[color:var(--text-muted)] leading-relaxed">
-              Low fixed rates and flexible terms. A solid option when you need to spread a bigger job out.
+              Low fixed rates and flexible terms for larger projects.
             </p>
           </motion.div>
 
@@ -53,7 +53,7 @@ export function Financing() {
               <Image src="/logo-hearth.svg" alt="Hearth Financial" width={160} height={52} className="h-10 w-auto object-contain" />
             </div>
             <p className="text-sm text-[color:var(--text-muted)] leading-relaxed">
-              See what rate you qualify for in seconds. No hard credit pull, and plenty of lenders to choose from.
+              Check your rate in seconds with no hard credit pull, across a wide network of lenders.
             </p>
           </motion.div>
         </motion.div>

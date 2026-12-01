@@ -87,7 +87,7 @@ export function ServiceArea() {
             </motion.ul>
 
             <motion.p variants={fadeUp} className="text-white/50 text-sm mb-6">
-              Don&apos;t see your city? Call. Odds are we cover it.
+              Not listed? Call our team to confirm coverage for your address.
             </motion.p>
             <motion.a
               variants={fadeUp}

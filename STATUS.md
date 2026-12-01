@@ -22,8 +22,22 @@ Not merged. Preview only until Chase approves it. What changed:
 - Drain & Sewer is the first service and renders as a dark "most requested"
   card. It is still the only link to the sewer page, as agreed.
 - Grid line backgrounds removed from the hero, Why and Service Area.
-- Copy moved to a company voice (no "folks", "no runaround" etc.). Real reviews
-  untouched.
+- **Corporate voice across every page** (homepage, sewer page, thank-you,
+  privacy, terms, 404, error page, both customer emails, page metadata).
+  Bronco is presented as an established company: "our team", "our
+  technicians", "dispatch line", no first-person-singular, no "folks", "Pipe's
+  Burst", "welcome aboard" and the like. Colton stays named as founder in
+  About and in schema. Real Google reviews are untouched. Privacy and terms no
+  longer call Bronco "a one-person, owner-operated" company; they now say "a
+  licensed plumbing company headquartered in Blue Mound", which is true at any
+  size. **No size claims were invented**: no fleet numbers, staff counts or
+  years beyond what the site already said (6+ years, 2,500+ homes).
+- Sewer page, privacy and terms use the same panel and open-section rhythm.
+- Responsive pass at 320, 375, 390, 430 (iPhones), 768, 820, 1024 (iPads),
+  1280, 1440, 1920 and 2560 on every page: no horizontal overflow anywhere.
+  Below 1024 the header shows logo and call button only, the trust strip is two
+  columns, reviews show one at a time and step one at a time, and on tablets the
+  hero headline sits above the photo.
 - Homepage quote form is now a five-step quiz: service, timing, city, details,
   contact. Same `/api/contact` payload plus `city`. Inline success state is
   unchanged, so tracking behaves as before.

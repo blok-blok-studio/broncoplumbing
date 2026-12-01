@@ -17,27 +17,18 @@ export const metadata: Metadata = {
 export default function NotFound() {
  return (
  <div className="min-h-screen flex items-center justify-center px-6 relative overflow-hidden bg-radial-blue text-white">
- <div
- className="absolute inset-0 opacity-[0.06]"
- style={{
- backgroundImage:
- "linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px)",
- backgroundSize: "64px 64px",
- }}
- aria-hidden="true"
- />
  <div className="relative text-center max-w-lg">
  <p className="text-[color:var(--brand-blue-bright)] text-xs font-bold uppercase tracking-[0.3em] mb-4">
  404
  </p>
  <h1 className="font-display text-6xl md:text-7xl uppercase leading-[0.95]">
- Pipe&apos;s
+ Page
  <br />
- <span className="text-chrome">Burst.</span>
+ <span className="text-chrome">Not Found.</span>
  </h1>
  <p className="text-white/70 mt-6 leading-relaxed">
- That page doesn&apos;t exist or has moved. Let&apos;s get you back on
- track.
+ The page you requested does not exist or has moved. Return to the
+ homepage or call our team.
  </p>
  <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
  <Link

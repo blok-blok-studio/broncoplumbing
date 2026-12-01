@@ -43,6 +43,17 @@ export function Testimonials() {
   ];
 
   const CARDS_DESKTOP = 4;
+  // How far one press moves: a full page of four on desktop, one card on
+  // phones and tablets where only one is visible. Must match the lg breakpoint
+  // the two carousels switch on.
+  const [step, setStep] = useState(CARDS_DESKTOP);
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const sync = () => setStep(mq.matches ? CARDS_DESKTOP : 1);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
   const total = allReviews.length;
 
   const goTo = useCallback((idx: number, dir: number) => {
@@ -52,9 +63,9 @@ export function Testimonials() {
 
   useEffect(() => {
     if (paused || total === 0 || prefersReducedMotion || !inView) return;
-    const t = setInterval(() => goTo(current + CARDS_DESKTOP, 1), 5000);
+    const t = setInterval(() => goTo(current + step, 1), 5000);
     return () => clearInterval(t);
-  }, [current, paused, total, goTo, prefersReducedMotion, inView]);
+  }, [current, paused, total, goTo, prefersReducedMotion, inView, step]);
 
   if (total === 0) return null;
 
@@ -109,9 +120,10 @@ export function Testimonials() {
           )}
         </motion.div>
 
-        {/* Desktop: 4-up sliding carousel */}
+        {/* Desktop (lg and up): 4-up sliding carousel. Tablets use the 1-up view,
+            since four cards at iPad width leave three words per line. */}
         <div
-          className="carousel-container hidden md:block overflow-hidden h-[430px]"
+          className="carousel-container hidden lg:block overflow-hidden h-[430px]"
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
         >
@@ -135,7 +147,7 @@ export function Testimonials() {
 
         {/* Mobile: 1-up carousel */}
         <div
-          className="carousel-container md:hidden overflow-hidden h-[400px]"
+          className="carousel-container lg:hidden overflow-hidden h-[400px]"
           onTouchStart={() => setPaused(true)}
           onTouchEnd={() => setPaused(false)}
         >
@@ -157,21 +169,21 @@ export function Testimonials() {
         {/* Controls */}
         <div className="flex items-center justify-center gap-4 mt-8">
           <button
-            onClick={() => goTo(current - CARDS_DESKTOP, -1)}
+            onClick={() => goTo(current - step, -1)}
             aria-label="Previous reviews"
             className="w-9 h-9 rounded-full border border-white/15 flex items-center justify-center text-white/60 hover:border-[color:var(--brand-blue-bright)] hover:text-[color:var(--brand-blue-bright)] transition-colors cursor-pointer"
           >
             <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2"><path d="M15 18l-6-6 6-6"/></svg>
           </button>
           <div className="flex gap-2">
-            {Array.from({ length: Math.ceil(total / CARDS_DESKTOP) }).map((_, i) => {
-              const pageStart = i * CARDS_DESKTOP;
-              const active = current >= pageStart && current < pageStart + CARDS_DESKTOP;
+            {Array.from({ length: Math.ceil(total / step) }).map((_, i) => {
+              const pageStart = i * step;
+              const active = current >= pageStart && current < pageStart + step;
               return (
                 <button
                   key={i}
                   onClick={() => goTo(pageStart, pageStart > current ? 1 : -1)}
-                  aria-label={`Go to reviews ${pageStart + 1} to ${Math.min(pageStart + CARDS_DESKTOP, total)}`}
+                  aria-label={step === 1 ? `Go to review ${pageStart + 1}` : `Go to reviews ${pageStart + 1} to ${Math.min(pageStart + step, total)}`}
                   className="inline-flex items-center justify-center min-w-[24px] min-h-[24px] cursor-pointer"
                 >
                   <span className={`rounded-full block transition-all ${active ? "w-5 h-2 bg-[color:var(--brand-blue-bright)]" : "w-2 h-2 bg-white/20"}`} />
@@ -180,7 +192,7 @@ export function Testimonials() {
             })}
           </div>
           <button
-            onClick={() => goTo(current + CARDS_DESKTOP, 1)}
+            onClick={() => goTo(current + step, 1)}
             aria-label="Next reviews"
             className="w-9 h-9 rounded-full border border-white/15 flex items-center justify-center text-white/60 hover:border-[color:var(--brand-blue-bright)] hover:text-[color:var(--brand-blue-bright)] transition-colors cursor-pointer"
           >

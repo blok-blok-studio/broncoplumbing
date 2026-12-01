@@ -169,7 +169,7 @@ export function CampaignQuoteForm({
         <textarea
           id="lp-message" required minLength={5} maxLength={1000} rows={4}
           value={message} onChange={(e) => setMessage(e.target.value)}
-          placeholder="When did it start, which drains are affected, anything we should know before we show up."
+          placeholder="When did it start, which drains are affected, anything our technician should know before arriving."
           className="input-base resize-none" disabled={status === "loading"}
         />
       </div>
