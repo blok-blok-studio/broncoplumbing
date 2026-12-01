@@ -491,7 +491,7 @@ select.input-base {
   backface-visibility: hidden;
 }
 
-/* CSS float — replaces useAnimationFrame JS loop for the hero logo */
+/* CSS float, replaces useAnimationFrame JS loop for the hero logo */
 @keyframes float-y {
   0%, 100% { transform: translateY(0px); }
   50% { transform: translateY(-8px); }
@@ -501,7 +501,7 @@ select.input-base {
 }
 
 @media (max-width: 768px) {
-  /* Slow ping down on mobile — compositor-cheap but still saves battery */
+  /* Slow ping down on mobile, compositor-cheap but still saves battery */
   .animate-ping { animation-duration: 3s !important; }
 }
 

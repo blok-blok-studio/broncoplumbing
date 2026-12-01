@@ -97,7 +97,7 @@ Allow: /
 User-agent: ManusBot
 Allow: /
 
-# Common Crawl — used by many open models, allow for visibility
+# Common Crawl, used by many open models, allow for visibility
 User-agent: CCBot
 Allow: /
 
