@@ -27,10 +27,10 @@ Not merged. Preview only until Chase approves it. What changed:
   Colton's email, and sent to Bronco Ops as `customer.city` (Ops already read
   that field; it was being sent empty).
 
-**Before merging:** run `npm run db:migrate` to apply
-`20261201000000_contact_city` (additive, idempotent). If code ships first the
-contact route saves the lead without the column and folds the city into the
-address, so nothing is lost, but run it anyway.
+**Migration done.** `20261201000000_contact_city` was applied to production
+on 2026-12-01 and `db:status` reports the schema up to date. The column is
+nullable and the live site ignores it, so the current production code is
+unaffected. Nothing else is needed before merging.
 
 ## Deadline
 
