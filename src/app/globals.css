@@ -16,6 +16,8 @@
   --brand-graphite: #1f1f1f;
   --brand-silver: #c4c8cc;
   --brand-chrome: #e8eaed;
+  /* Google review stars, recognisable at a glance next to a rating. */
+  --star-gold: #fbbc04;
 
   /* Surfaces */
   --bg-primary: #ffffff;
@@ -288,7 +290,9 @@ h1.font-display, h2.font-display {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: radial-gradient(ellipse 60% 50% at 50% 0%, rgba(33, 150, 243, 0.12), transparent 70%);
+  /* Centred below the top edge and sized to fade out before it, so the
+     glow never starts as a visible line where the section begins. */
+  background: radial-gradient(ellipse 60% 22% at 50% 26%, rgba(33, 150, 243, 0.1), transparent 100%);
 }
 .section-shell {
   padding: 1rem 0.75rem;

@@ -5,7 +5,8 @@ import Image from "next/image";
 import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
 import { fadeUp, staggerContainer } from "@/lib/animations";
 import { PHONE_DISPLAY, PHONE_HREF } from "@/config/site";
-import { PhoneIcon, ArrowRightIcon, CheckIcon } from "@/components/icons";
+import { PhoneIcon, ArrowRightIcon } from "@/components/icons";
+import { TrustStrip } from "@/components/sections/TrustStrip";
 
 function FlowingPipe() {
   const prefersReducedMotion = useReducedMotion();
@@ -59,7 +60,7 @@ export function Hero() {
     <section
       id="top"
       ref={ref}
-      className="relative min-h-[100svh] flex items-center bg-radial-blue overflow-hidden pt-24 pb-12 sm:pb-16"
+      className="relative min-h-[100svh] flex flex-col justify-center bg-radial-blue overflow-hidden pt-24 pb-16 sm:pb-20"
     >
       <motion.div
         aria-hidden="true"
@@ -95,7 +96,6 @@ export function Hero() {
             variants={fadeUp}
             className="text-[11px] sm:text-xs font-bold tracking-[0.25em] uppercase text-[color:var(--brand-blue-bright)] mb-4 sm:mb-5 inline-flex items-center gap-2"
           >
-            <span className="w-8 h-px bg-[color:var(--brand-blue-bright)]" />
             Licensed Texas Plumbing Company
           </motion.p>
           <motion.h1
@@ -134,15 +134,6 @@ export function Hero() {
               <ArrowRightIcon className="w-4 h-4" />
             </motion.a>
           </motion.div>
-
-          <motion.ul variants={fadeUp} className="mt-8 sm:mt-10 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-2xl">
-            {["Vetted technicians", "Licensed & insured", "Upfront pricing", "Same-day service"].map((item) => (
-              <li key={item} className="flex items-start gap-2 text-xs sm:text-sm text-white/70">
-                <CheckIcon className="w-4 h-4 mt-0.5 text-[color:var(--brand-blue-bright)] shrink-0" />
-                <span>{item}</span>
-              </li>
-            ))}
-          </motion.ul>
         </motion.div>
 
         <motion.div style={{ y: yLogo }} className="lg:col-span-5 relative order-1 md:order-2 md:mt-12 lg:mt-0">
@@ -196,6 +187,12 @@ export function Hero() {
           </motion.div>
         </motion.div>
       </motion.div>
+
+      {/* Inside the hero so it sits on the hero's own background; the fade to
+          the page canvas happens below it, not in a hard band above it. */}
+      <div className="relative z-10 w-full mt-8 sm:mt-12">
+        <TrustStrip />
+      </div>
     </section>
   );
 }

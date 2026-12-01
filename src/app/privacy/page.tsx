@@ -194,7 +194,6 @@ export default function PrivacyPage() {
             Back to Bronco Plumbing
           </Link>
           <p className="text-[11px] sm:text-xs font-bold tracking-[0.25em] uppercase text-[color:var(--brand-blue-bright)] mb-4 inline-flex items-center gap-2">
-            <span className="w-8 h-px bg-[color:var(--brand-blue-bright)]" />
             Legal
           </p>
           <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl uppercase leading-none mb-6">

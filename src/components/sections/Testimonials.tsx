@@ -90,7 +90,6 @@ export function Testimonials() {
           className="max-w-3xl mx-auto text-center mb-10 sm:mb-14"
         >
           <motion.p variants={fadeUp} className="text-[11px] sm:text-xs font-bold tracking-[0.25em] uppercase text-[color:var(--brand-blue-bright)] mb-3 sm:mb-4 inline-flex items-center gap-2">
-            <span className="w-8 h-px bg-[color:var(--brand-blue-bright)]" />
             Customer Reviews
           </motion.p>
           <motion.h2 variants={fadeUp} className="font-display text-3xl sm:text-5xl lg:text-6xl text-white mb-4 sm:mb-5">
@@ -103,18 +102,22 @@ export function Testimonials() {
           {overallRating !== null && totalReviews !== null && totalReviews > 0 && (
             <motion.div
               variants={fadeUp}
-              className="inline-flex items-center gap-3 mt-2 px-4 py-2 rounded-full bg-white/5 border border-white/10"
+              className="inline-flex items-center gap-3 mt-3 pl-4 pr-5 py-2.5 rounded-full bg-white shadow-[0_10px_40px_-10px_rgba(30,136,229,0.6)] ring-1 ring-white/20"
               aria-label={`${overallRating.toFixed(1)} out of 5 stars from ${totalReviews} Google reviews`}
             >
               <span className="flex items-center gap-0.5" aria-hidden="true">
                 {Array.from({ length: 5 }).map((_, i) => (
-                  <svg key={i} viewBox="0 0 20 20" className={`w-4 h-4 ${i < Math.round(overallRating) ? "text-[color:var(--brand-blue-bright)]" : "text-white/20"}`} fill="currentColor">
+                  <svg key={i} viewBox="0 0 20 20" className={`w-5 h-5 ${i < Math.round(overallRating) ? "text-[color:var(--star-gold)]" : "text-[color:var(--border-subtle)]"}`} fill="currentColor">
                     <path d="M10 1.5l2.6 5.27 5.82.85-4.21 4.1.99 5.78L10 14.77l-5.2 2.73.99-5.78L1.58 7.62l5.82-.85L10 1.5z" />
                   </svg>
                 ))}
               </span>
-              <span className="text-sm font-bold text-white">
-                {overallRating.toFixed(1)} <span className="text-white/60 font-normal">· {totalReviews} Google reviews</span>
+              <span aria-hidden="true" className="font-display text-xl leading-none text-[color:var(--text-primary)]">
+                {overallRating.toFixed(1)}
+              </span>
+              <span aria-hidden="true" className="w-px h-5 bg-[color:var(--border-subtle)]" />
+              <span aria-hidden="true" className="text-sm font-bold text-[color:var(--text-primary)]">
+                {totalReviews} Google reviews
               </span>
             </motion.div>
           )}

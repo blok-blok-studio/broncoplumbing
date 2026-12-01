@@ -49,7 +49,6 @@ export function ServiceArea() {
             className="lg:col-span-5 flex flex-col"
           >
             <motion.p variants={fadeUp} className="text-[11px] sm:text-xs font-bold tracking-[0.25em] uppercase text-[color:var(--brand-blue-bright)] mb-3 sm:mb-4 inline-flex items-center gap-2">
-              <span className="w-8 h-px bg-[color:var(--brand-blue-bright)]" />
               Service Area
             </motion.p>
             <motion.h2 variants={fadeUp} className="font-display text-3xl sm:text-5xl lg:text-6xl mb-6 sm:mb-8 leading-none">

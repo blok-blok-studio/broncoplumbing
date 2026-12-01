@@ -1,7 +1,6 @@
 import { ScrollProgress } from "@/components/sections/ScrollProgress";
 import { Header } from "@/components/sections/Header";
 import { Hero } from "@/components/sections/Hero";
-import { TrustStrip } from "@/components/sections/TrustStrip";
 import { Services } from "@/components/sections/Services";
 import { Gallery } from "@/components/sections/Gallery";
 import { PhotoBanner } from "@/components/sections/PhotoBanner";
@@ -44,7 +43,6 @@ export default function Home() {
       <ScrollProgress />
       <Header />
       <Hero />
-      <TrustStrip />
       {/* Rhythm: open dark section, light panel, open dark, photo panel,
           light panel, and so on. Never two of the same kind in a row. */}
       <Testimonials />

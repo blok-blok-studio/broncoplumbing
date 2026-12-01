@@ -25,7 +25,6 @@ export function About() {
             variants={fadeUp}
             className="text-[11px] sm:text-xs font-bold tracking-[0.25em] uppercase text-[color:var(--brand-blue-deep)] mb-3 sm:mb-4 inline-flex items-center gap-2"
           >
-            <span className="w-8 h-px bg-[color:var(--brand-blue-deep)]" />
             About Bronco
           </motion.p>
           <motion.h2
@@ -111,7 +110,6 @@ export function About() {
                 <span className="text-[color:var(--brand-blue-bright)]">Stand behind it.</span>
               </p>
               <div className="mt-4 sm:mt-5 flex items-center gap-3 text-xs sm:text-sm">
-                <span className="w-8 h-px bg-[color:var(--brand-blue-bright)]" />
                 <span className="uppercase tracking-[0.2em] font-bold text-white/80">
                   Colton Staley &middot; Founder
                 </span>

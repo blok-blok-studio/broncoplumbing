@@ -141,7 +141,6 @@ export function Contact() {
               variants={fadeUp}
               className="text-[11px] sm:text-xs font-bold tracking-[0.25em] uppercase text-[color:var(--brand-blue-bright)] mb-3 sm:mb-4 inline-flex items-center gap-2"
             >
-              <span className="w-8 h-px bg-[color:var(--brand-blue-bright)]" />
               Free Estimate
             </motion.p>
             <motion.h2
