@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Oswald, Lato } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { SERVICE_AREA } from "@/lib/data";
+import { SERVICE_AREA, SERVICES } from "@/lib/data";
 import { GOOGLE_ADS_ID, GOOGLE_ADS_CALL_CONVERSION_ID } from "@/lib/tracking";
 import { PHONE_DISPLAY } from "@/config/site";
 import { ClickTracking } from "@/components/shared/ClickTracking";
@@ -34,7 +34,7 @@ const siteUrl = "https://www.broncoplumbingdfw.com";
 export const metadata: Metadata = {
  metadataBase: new URL(siteUrl),
  title: {
- default: "Bronco Plumbing | DFW Plumber, Blue Mound TX",
+ default: "Bronco Plumbing | DFW Plumbing Company, Blue Mound TX",
  template: "%s | Bronco Plumbing",
  },
  description:
@@ -47,7 +47,9 @@ export const metadata: Metadata = {
   "plumber near me fort worth",
   "plumber near me dfw",
   "residential plumber dfw",
-  "owner operated plumber dfw",
+  "plumbing company dfw",
+  "plumbing company fort worth",
+  "licensed plumbing company dallas fort worth",
   "local plumber fort worth tx",
   "licensed plumber fort worth",
   "water heater installation dfw",
@@ -92,9 +94,9 @@ export const metadata: Metadata = {
  locale: "en_US",
  url: siteUrl,
  siteName: "Bronco Plumbing",
- title: "Bronco Plumbing | DFW Plumber, Blue Mound TX",
+ title: "Bronco Plumbing | DFW Plumbing Company, Blue Mound TX",
  description:
- "Licensed plumbing serving the DFW Metroplex. Residential repair, water heaters, drain and sewer, re-pipes. Call (682) 540-5053.",
+ "Licensed residential plumbing company serving the DFW Metroplex. Drain and sewer, water heaters, slab leaks and re-pipes, with a written estimate before any work. Call (682) 540-5053.",
  images: [
  {
  url: "/og",
@@ -107,7 +109,7 @@ export const metadata: Metadata = {
  },
  twitter: {
  card: "summary_large_image",
- title: "Bronco Plumbing | DFW Plumber",
+ title: "Bronco Plumbing | DFW Plumbing Company",
  description:
  "Licensed residential plumbing company serving the DFW Metroplex. Written estimates, licensed technicians, work backed by warranty.",
  images: ["/og"],
@@ -156,7 +158,7 @@ function buildJsonLd(rating: { rating: number; count: number } | null) {
  name: "Bronco Plumbing",
  alternateName: "Bronco Plumbing DFW",
  description:
- "Licensed plumbing company serving the entire DFW Metroplex. Residential plumbing repair, water heater installation, drain and sewer service, slab leak detection, gas line work, and whole-home re-pipes.",
+ "Licensed residential plumbing company headquartered in Blue Mound, TX, serving the entire Dallas-Fort Worth Metroplex. Drain and sewer service with camera inspection before any quote, water heater installation, slab leak detection, gas line work, water softeners and whole-home re-pipes. Every job gets a written estimate before work begins and is backed by warranty.",
  url: siteUrl,
  image: `${siteUrl}/og`,
  logo: `${siteUrl}/logo.webp`,
@@ -173,13 +175,14 @@ function buildJsonLd(rating: { rating: number; count: number } | null) {
  { "@type": "AdministrativeArea", name: "Dallas-Fort Worth Metroplex" },
  ],
  serviceType: [
- "Residential Plumbing Repair",
- "Water Heater Installation",
- "Tankless Water Heater Installation",
  "Drain Cleaning",
  "Hydro-Jetting",
  "Sewer Camera Inspection",
  "Sewer Line Repair",
+ "Trenchless Sewer Line Repair",
+ "Residential Plumbing Repair",
+ "Water Heater Installation",
+ "Tankless Water Heater Installation",
  "Slab Leak Detection",
  "Gas Line Installation",
  "Water Softener Installation",
@@ -192,6 +195,44 @@ function buildJsonLd(rating: { rating: number; count: number } | null) {
  opens: "00:00",
  closes: "23:59",
  },
+ founder: { "@id": `${siteUrl}/#owner` },
+ slogan: "Plumbing done right. Done once.",
+ contactPoint: {
+ "@type": "ContactPoint",
+ telephone: "+16825405053",
+ contactType: "customer service",
+ areaServed: "US-TX",
+ availableLanguage: "English",
+ hoursAvailable: {
+ "@type": "OpeningHoursSpecification",
+ dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+ opens: "00:00",
+ closes: "23:59",
+ },
+ },
+ // One Offer per service, so search and AI agents can answer "does Bronco
+ // do X" from structured data. Services with their own page link to it.
+ hasOfferCatalog: {
+ "@type": "OfferCatalog",
+ name: "Plumbing services",
+ itemListElement: SERVICES.map((svc) => ({
+ "@type": "Offer",
+ itemOffered: {
+ "@type": "Service",
+ name: svc.title,
+ description: svc.blurb,
+ ...(svc.href ? { url: `${siteUrl}${svc.href}` } : {}),
+ },
+ })),
+ },
+ knowsAbout: [
+ "Expansive clay soil and sewer line failure in North Texas",
+ "Sewer camera inspection",
+ "Trenchless pipe lining and pipe bursting",
+ "Slab leak detection",
+ "Tank and tankless water heaters",
+ "Water softening for hard North Texas water",
+ ],
  sameAs: [
  "https://www.facebook.com/profile.php?id=61572233836011",
  "https://www.instagram.com/bronco_plumbing_dfw",
