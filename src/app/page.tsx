@@ -4,6 +4,7 @@ import { Hero } from "@/components/sections/Hero";
 import { TrustStrip } from "@/components/sections/TrustStrip";
 import { Services } from "@/components/sections/Services";
 import { Gallery } from "@/components/sections/Gallery";
+import { PhotoBanner } from "@/components/sections/PhotoBanner";
 import { Financing } from "@/components/sections/Financing";
 import { Why } from "@/components/sections/Why";
 import { Testimonials } from "@/components/sections/Testimonials";
@@ -44,12 +45,14 @@ export default function Home() {
       <Header />
       <Hero />
       <TrustStrip />
-      {/* Reviews first: social proof before the service list. */}
+      {/* Rhythm: open dark section, light panel, open dark, photo panel,
+          light panel, and so on. Never two of the same kind in a row. */}
       <Testimonials />
       <Services />
       <Why />
-      <Gallery />
+      <PhotoBanner />
       <About />
+      <Gallery />
       <Financing />
       <ServiceArea />
       <FAQ />

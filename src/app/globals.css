@@ -41,9 +41,10 @@
   --shadow-cta: 0 8px 24px rgba(30, 136, 229, 0.35);
   --noise-opacity: 0.03;
 
-  /* Page canvas the light and dark panels sit on. Cool grey so a white panel
-     still reads as a panel and a black one reads as deliberate, not a stripe. */
-  --bg-page: #e9edf1;
+  /* Page canvas. Dark, so the light panels stand out as distinct blocks and
+     the open dark sections between them read as breathing room. */
+  --bg-page: var(--brand-black);
+  --surface-panel-dark: #121519;
 }
 
 @theme inline {
@@ -263,10 +264,32 @@ h1.font-display, h2.font-display {
   );
 }
 
-/* ──────── Panels ──────── *
- * Every homepage section after the hero sits in its own rounded panel on the
- * grey page canvas, alternating light and dark. The outer shell carries the
- * standard contained-section padding; the panel carries the surface. */
+/* ──────── Section rhythm ──────── *
+ * The homepage alternates three kinds of block on a dark canvas, the same
+ * rhythm as the Coach Luki site:
+ *   .panel-light   rounded light panel, for dense content
+ *   .section-open  open dark section with a centred heading, no container
+ *   .panel-dark /
+ *   .panel-photo   rounded dark or photo panel, for a single statement
+ * Never put two of the same kind next to each other. */
+.section-open {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding: 5rem 1rem;
+  color: var(--text-inverse);
+}
+@media (min-width: 640px) {
+  .section-open { padding: 7rem 1.5rem; }
+}
+.section-open::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse 60% 50% at 50% 0%, rgba(33, 150, 243, 0.12), transparent 70%);
+}
 .section-shell {
   padding: 1rem 0.75rem;
 }
@@ -302,12 +325,16 @@ h1.font-display, h2.font-display {
 }
 .panel-dark {
   background:
-    radial-gradient(circle at 12% 0%, rgba(33, 150, 243, 0.2), transparent 45%),
-    radial-gradient(circle at 92% 100%, rgba(21, 101, 192, 0.24), transparent 50%),
-    var(--brand-black);
+    radial-gradient(circle at 12% 0%, rgba(33, 150, 243, 0.18), transparent 45%),
+    radial-gradient(circle at 92% 100%, rgba(21, 101, 192, 0.2), transparent 50%),
+    var(--surface-panel-dark);
   color: var(--text-inverse);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  box-shadow: 0 30px 80px -30px rgba(10, 10, 10, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.panel-photo {
+  color: var(--text-inverse);
+  background: var(--brand-black);
+  border: 1px solid rgba(255, 255, 255, 0.08);
 }
 /* Film grain on dark panels so black never reads as a flat fill. */
 .panel-dark::before {

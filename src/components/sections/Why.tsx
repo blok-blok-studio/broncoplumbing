@@ -13,8 +13,7 @@ export function Why() {
   const bgY = useTransform(scrollYProgress, [0, 1], prefersReducedMotion ? ["0%", "0%"] : ["0%", "30%"]);
 
   return (
-    <section id="why" ref={ref} className="section-shell">
-      <div className="panel panel-dark panel-pad">
+    <section id="why" ref={ref} className="section-open">
       <motion.div style={{ y: bgY }} aria-hidden="true" className="absolute -inset-x-0 -top-1/4 h-[150%] pointer-events-none">
         <div className="absolute top-1/4 right-[-10%] w-[60%] h-[60%] rounded-full bg-[radial-gradient(circle,rgba(33,150,243,0.16)_0%,transparent_65%)]" />
       </motion.div>
@@ -25,20 +24,14 @@ export function Why() {
         animate={prefersReducedMotion ? undefined : { x: [0, 50, 0], y: [-50, 50, -50], scale: [1, 1.2, 1] }}
         transition={prefersReducedMotion ? undefined : { duration: 16, repeat: Infinity, ease: "easeInOut" }}
       />
-      <motion.div
-        aria-hidden="true"
-        className="desktop-only-blob absolute bottom-0 right-1/4 w-[350px] sm:w-[450px] h-[350px] sm:h-[450px] rounded-full bg-[color:var(--brand-blue-bright)] opacity-10 blur-3xl"
-        animate={prefersReducedMotion ? undefined : { x: [0, -40, 0], y: [40, -40, 40], scale: [1, 1.3, 1] }}
-        transition={prefersReducedMotion ? undefined : { duration: 20, repeat: Infinity, ease: "easeInOut" }}
-      />
 
-      <div className="relative">
+      <div className="relative max-w-7xl mx-auto">
         <motion.div
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, amount: 0.15 }}
           variants={staggerContainer}
-          className="max-w-3xl mb-10 sm:mb-14"
+          className="max-w-3xl mx-auto text-center mb-10 sm:mb-14"
         >
           <motion.p
             variants={fadeUp}
@@ -56,7 +49,7 @@ export function Why() {
               Work under warranty.
             </span>
           </motion.h2>
-          <motion.p variants={fadeUp} className="text-base sm:text-lg text-white/70 leading-relaxed max-w-2xl">
+          <motion.p variants={fadeUp} className="text-base sm:text-lg text-white/70 leading-relaxed max-w-2xl mx-auto">
             Four commitments every Bronco job is held to, whichever technician arrives and whatever the size of the
             ticket.
           </motion.p>
@@ -92,7 +85,6 @@ export function Why() {
             </motion.article>
           ))}
         </motion.div>
-      </div>
       </div>
     </section>
   );

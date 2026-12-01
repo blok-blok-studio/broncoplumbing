@@ -69,43 +69,41 @@ export function Testimonials() {
   };
 
   return (
-    <section id="testimonials" ref={sectionRef} className="section-shell">
-      <div className="panel panel-light panel-pad">
-      <div aria-hidden="true" className="absolute -top-20 left-1/3 w-[300px] h-[300px] rounded-full bg-[color:var(--brand-blue)]/5 blur-3xl pointer-events-none" />
-      <div className="relative">
+    <section id="testimonials" ref={sectionRef} className="section-open">
+      <div className="relative max-w-7xl mx-auto">
         <motion.div
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, amount: 0.15 }}
           variants={staggerContainer}
-          className="max-w-3xl mb-10 sm:mb-14"
+          className="max-w-3xl mx-auto text-center mb-10 sm:mb-14"
         >
-          <motion.p variants={fadeUp} className="text-[11px] sm:text-xs font-bold tracking-[0.25em] uppercase text-[color:var(--brand-blue-deep)] mb-3 sm:mb-4 inline-flex items-center gap-2">
-            <span className="w-8 h-px bg-[color:var(--brand-blue-deep)]" />
+          <motion.p variants={fadeUp} className="text-[11px] sm:text-xs font-bold tracking-[0.25em] uppercase text-[color:var(--brand-blue-bright)] mb-3 sm:mb-4 inline-flex items-center gap-2">
+            <span className="w-8 h-px bg-[color:var(--brand-blue-bright)]" />
             Customer Reviews
           </motion.p>
-          <motion.h2 variants={fadeUp} className="font-display text-3xl sm:text-5xl lg:text-6xl text-[color:var(--text-primary)] mb-4 sm:mb-5">
+          <motion.h2 variants={fadeUp} className="font-display text-3xl sm:text-5xl lg:text-6xl text-white mb-4 sm:mb-5">
             2,500+ DFW homes served.
             <br />
-            <span className="bg-gradient-to-r from-[color:var(--brand-blue-deep)] to-[color:var(--brand-blue-bright)] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[color:var(--brand-blue)] to-[color:var(--brand-blue-bright)] bg-clip-text text-transparent">
               Here is what they say.
             </span>
           </motion.h2>
           {overallRating !== null && totalReviews !== null && totalReviews > 0 && (
             <motion.div
               variants={fadeUp}
-              className="inline-flex items-center gap-3 mt-2 px-4 py-2 rounded-full bg-[color:var(--brand-blue)]/8 border border-[color:var(--brand-blue)]/20"
+              className="inline-flex items-center gap-3 mt-2 px-4 py-2 rounded-full bg-white/5 border border-white/10"
               aria-label={`${overallRating.toFixed(1)} out of 5 stars from ${totalReviews} Google reviews`}
             >
               <span className="flex items-center gap-0.5" aria-hidden="true">
                 {Array.from({ length: 5 }).map((_, i) => (
-                  <svg key={i} viewBox="0 0 20 20" className={`w-4 h-4 ${i < Math.round(overallRating) ? "text-[color:var(--brand-blue)]" : "text-[color:var(--border-subtle)]"}`} fill="currentColor">
+                  <svg key={i} viewBox="0 0 20 20" className={`w-4 h-4 ${i < Math.round(overallRating) ? "text-[color:var(--brand-blue-bright)]" : "text-white/20"}`} fill="currentColor">
                     <path d="M10 1.5l2.6 5.27 5.82.85-4.21 4.1.99 5.78L10 14.77l-5.2 2.73.99-5.78L1.58 7.62l5.82-.85L10 1.5z" />
                   </svg>
                 ))}
               </span>
-              <span className="text-sm font-bold text-[color:var(--text-primary)]">
-                {overallRating.toFixed(1)} <span className="text-[color:var(--text-muted)] font-normal">· {totalReviews} Google reviews</span>
+              <span className="text-sm font-bold text-white">
+                {overallRating.toFixed(1)} <span className="text-white/60 font-normal">· {totalReviews} Google reviews</span>
               </span>
             </motion.div>
           )}
@@ -161,7 +159,7 @@ export function Testimonials() {
           <button
             onClick={() => goTo(current - CARDS_DESKTOP, -1)}
             aria-label="Previous reviews"
-            className="w-9 h-9 rounded-full border border-[var(--border-subtle)] flex items-center justify-center text-[color:var(--text-muted)] hover:border-[color:var(--brand-blue)] hover:text-[color:var(--brand-blue)] transition-colors cursor-pointer"
+            className="w-9 h-9 rounded-full border border-white/15 flex items-center justify-center text-white/60 hover:border-[color:var(--brand-blue-bright)] hover:text-[color:var(--brand-blue-bright)] transition-colors cursor-pointer"
           >
             <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2"><path d="M15 18l-6-6 6-6"/></svg>
           </button>
@@ -176,7 +174,7 @@ export function Testimonials() {
                   aria-label={`Go to reviews ${pageStart + 1} to ${Math.min(pageStart + CARDS_DESKTOP, total)}`}
                   className="inline-flex items-center justify-center min-w-[24px] min-h-[24px] cursor-pointer"
                 >
-                  <span className={`rounded-full block transition-all ${active ? "w-5 h-2 bg-[color:var(--brand-blue)]" : "w-2 h-2 bg-[var(--border-subtle)]"}`} />
+                  <span className={`rounded-full block transition-all ${active ? "w-5 h-2 bg-[color:var(--brand-blue-bright)]" : "w-2 h-2 bg-white/20"}`} />
                 </button>
               );
             })}
@@ -184,12 +182,11 @@ export function Testimonials() {
           <button
             onClick={() => goTo(current + CARDS_DESKTOP, 1)}
             aria-label="Next reviews"
-            className="w-9 h-9 rounded-full border border-[var(--border-subtle)] flex items-center justify-center text-[color:var(--text-muted)] hover:border-[color:var(--brand-blue)] hover:text-[color:var(--brand-blue)] transition-colors cursor-pointer"
+            className="w-9 h-9 rounded-full border border-white/15 flex items-center justify-center text-white/60 hover:border-[color:var(--brand-blue-bright)] hover:text-[color:var(--brand-blue-bright)] transition-colors cursor-pointer"
           >
             <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2"><path d="M9 18l6-6-6-6"/></svg>
           </button>
         </div>
-      </div>
       </div>
     </section>
   );

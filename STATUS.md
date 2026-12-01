@@ -9,12 +9,16 @@ are easy to get wrong. Update this when the situation changes.
 
 Not merged. Preview only until Chase approves it. What changed:
 
-- Every homepage section after the hero now sits in a rounded light or dark
-  panel on a grey page canvas (pattern taken from the Coach Luki site). The
-  gradient bridges and the blue marquee are no longer rendered; the component
-  files are still in the repo.
-- Order: hero, trust strip, **reviews**, services, Bronco Standard, recent work,
-  about, financing, service area, FAQ, quote quiz, newsletter.
+- Section rhythm copied from the Coach Luki site: a dark page canvas that
+  alternates open dark sections (centred heading, no container), rounded light
+  panels, and a photo banner panel. Never two of the same kind in a row. The
+  three kinds are documented at the top of the panel styles in `globals.css`.
+  The gradient bridges and the blue marquee are no longer rendered; the
+  component files are still in the repo.
+- Order: hero, trust strip, **reviews** (open), services (panel), Bronco
+  Standard (open), sewer camera photo banner, about (panel), recent work
+  (open), financing (panel), service area (open), FAQ (panel), quote quiz
+  (open), newsletter (dark panel).
 - Drain & Sewer is the first service and renders as a dark "most requested"
   card. It is still the only link to the sewer page, as agreed.
 - Grid line backgrounds removed from the hero, Why and Service Area.

@@ -127,8 +127,8 @@ export function Contact() {
       };
 
   return (
-    <section id="contact" className="section-shell">
-      <div className="panel panel-light panel-pad">
+    <section id="contact" className="section-open">
+      <div className="relative max-w-7xl mx-auto">
         <div className="relative grid lg:grid-cols-12 gap-10 lg:gap-14">
           <motion.div
             initial="hidden"
@@ -139,22 +139,22 @@ export function Contact() {
           >
             <motion.p
               variants={fadeUp}
-              className="text-[11px] sm:text-xs font-bold tracking-[0.25em] uppercase text-[color:var(--brand-blue-deep)] mb-3 sm:mb-4 inline-flex items-center gap-2"
+              className="text-[11px] sm:text-xs font-bold tracking-[0.25em] uppercase text-[color:var(--brand-blue-bright)] mb-3 sm:mb-4 inline-flex items-center gap-2"
             >
-              <span className="w-8 h-px bg-[color:var(--brand-blue-deep)]" />
+              <span className="w-8 h-px bg-[color:var(--brand-blue-bright)]" />
               Free Estimate
             </motion.p>
             <motion.h2
               variants={fadeUp}
-              className="font-display text-3xl sm:text-5xl lg:text-6xl text-[color:var(--text-primary)] mb-4 sm:mb-5"
+              className="font-display text-3xl sm:text-5xl lg:text-6xl text-white mb-4 sm:mb-5"
             >
               Five questions.
               <br />
-              <span className="bg-gradient-to-r from-[color:var(--brand-blue-deep)] to-[color:var(--brand-blue-bright)] bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-[color:var(--brand-blue)] to-[color:var(--brand-blue-bright)] bg-clip-text text-transparent">
                 One written estimate.
               </span>
             </motion.h2>
-            <motion.p variants={fadeUp} className="text-[color:var(--text-secondary)] leading-relaxed mb-7 sm:mb-8 text-base sm:text-lg">
+            <motion.p variants={fadeUp} className="text-white/70 leading-relaxed mb-7 sm:mb-8 text-base sm:text-lg">
               Answer a few quick questions and our team will come back with a real estimate, usually within the day.
               For emergencies, call. Phone is fastest.
             </motion.p>
@@ -162,29 +162,29 @@ export function Contact() {
             <motion.ul variants={staggerContainer} className="space-y-4">
               <motion.li variants={fadeUp}>
                 <a href={PHONE_HREF} className="flex items-center gap-4 group cursor-pointer">
-                  <PhoneIcon className="w-5 h-5 sm:w-7 sm:h-7 text-[color:var(--brand-blue)] group-hover:scale-110 transition-transform shrink-0" />
+                  <PhoneIcon className="w-5 h-5 sm:w-7 sm:h-7 text-[color:var(--brand-blue-bright)] group-hover:scale-110 transition-transform shrink-0" />
                   <div>
-                    <div className="text-[10px] sm:text-xs uppercase tracking-wider text-[color:var(--text-muted)] font-bold">Phone</div>
-                    <div className="font-display text-xl sm:text-2xl text-[color:var(--text-primary)] group-hover:text-[color:var(--brand-blue)] transition-colors">
+                    <div className="text-[10px] sm:text-xs uppercase tracking-wider text-white/55 font-bold">Phone</div>
+                    <div className="font-display text-xl sm:text-2xl text-white group-hover:text-[color:var(--brand-blue-bright)] transition-colors">
                       {PHONE_DISPLAY}
                     </div>
                   </div>
                 </a>
               </motion.li>
               <motion.li variants={fadeUp} className="flex items-center gap-4">
-                <MapIcon className="w-5 h-5 sm:w-7 sm:h-7 text-[color:var(--brand-blue)] shrink-0" />
+                <MapIcon className="w-5 h-5 sm:w-7 sm:h-7 text-[color:var(--brand-blue-bright)] shrink-0" />
                 <div>
-                  <div className="text-[10px] sm:text-xs uppercase tracking-wider text-[color:var(--text-muted)] font-bold">Based In</div>
-                  <div className="font-display text-xl sm:text-2xl text-[color:var(--text-primary)]">Blue Mound, TX</div>
-                  <div className="text-xs sm:text-sm text-[color:var(--text-muted)]">Serving the entire DFW Metroplex</div>
+                  <div className="text-[10px] sm:text-xs uppercase tracking-wider text-white/55 font-bold">Based In</div>
+                  <div className="font-display text-xl sm:text-2xl text-white">Blue Mound, TX</div>
+                  <div className="text-xs sm:text-sm text-white/55">Serving the entire DFW Metroplex</div>
                 </div>
               </motion.li>
               <motion.li variants={fadeUp} className="flex items-center gap-4">
-                <ClockIcon className="w-5 h-5 sm:w-7 sm:h-7 text-[color:var(--brand-blue)] shrink-0" />
+                <ClockIcon className="w-5 h-5 sm:w-7 sm:h-7 text-[color:var(--brand-blue-bright)] shrink-0" />
                 <div>
-                  <div className="text-[10px] sm:text-xs uppercase tracking-wider text-[color:var(--text-muted)] font-bold">Hours</div>
-                  <div className="font-display text-xl sm:text-2xl text-[color:var(--text-primary)]">Available 24/7</div>
-                  <div className="text-xs sm:text-sm text-[color:var(--text-muted)]">Any day, any hour</div>
+                  <div className="text-[10px] sm:text-xs uppercase tracking-wider text-white/55 font-bold">Hours</div>
+                  <div className="font-display text-xl sm:text-2xl text-white">Available 24/7</div>
+                  <div className="text-xs sm:text-sm text-white/55">Any day, any hour</div>
                 </div>
               </motion.li>
             </motion.ul>
