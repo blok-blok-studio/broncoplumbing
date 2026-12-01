@@ -1,5 +1,5 @@
 import { PHONE_DISPLAY, SITE_URL } from "@/config/site";
-import { SERVICES, SERVICE_AREA } from "@/lib/data";
+import { SERVICES, SERVICE_AREA, TRUST_POINTS, FAQS } from "@/lib/data";
 import { CAMPAIGNS } from "@/lib/campaigns";
 
 /**
@@ -14,17 +14,23 @@ export const dynamic = "force-static";
 export function GET() {
   const body = `# Bronco Plumbing
 
-> Licensed plumbing company based in Blue Mound, TX, serving the entire
-> Dallas-Fort Worth Metroplex. Residential plumbing repair, water heaters
-> (tank and tankless), drain and sewer service, slab leak detection and
-> repair, gas lines, water softeners, and whole-home re-pipes. Licensed and
-> insured in Texas. Call ${PHONE_DISPLAY}.
+> Licensed residential plumbing company headquartered in Blue Mound, TX,
+> serving the entire Dallas-Fort Worth Metroplex. Lead service is drain and
+> sewer, with a camera inspection before any sewer repair is quoted. Also
+> water heaters (tank and tankless), slab leak detection and repair, gas
+> lines, water softeners and whole-home re-pipes. Licensed and insured in
+> Texas. 24/7 dispatch line: ${PHONE_DISPLAY}.
 
-Bronco Plumbing was founded by Colton Staley and staffed by licensed
-technicians. Free written estimates before any work starts, same-day or
-next-day service for most DFW calls, 24/7 emergency availability, and
-financing through Service Finance and Hearth Financial on larger jobs.
-Re-pipes are backed by up to a 15-year warranty.
+Bronco Plumbing was founded by Colton Staley and has completed work in more
+than 2,500 DFW homes. Its technicians are licensed, background-checked and
+trained to one company standard. Every job gets a free written estimate
+before work begins, most DFW calls are scheduled same day or next day,
+emergencies are dispatched around the clock, and financing is available
+through Service Finance and Hearth Financial on larger projects. Re-pipes
+are backed by up to a 15-year warranty.
+
+## The Bronco Standard
+${TRUST_POINTS.map((t) => `- ${t.title}: ${t.body}`).join("\n")}
 
 ## Services
 ${SERVICES.map((s) => `- ${s.title}: ${s.blurb}`).join("\n")}
@@ -53,8 +59,20 @@ applies depends on whether the pipe still holds its alignment.
 ## Service Area
 ${SERVICE_AREA.join(", ")}, and the surrounding DFW Metroplex.
 
+## How to Request Service
+- Emergencies (burst pipe, no water, sewer backup, gas leak): call ${PHONE_DISPLAY}, answered 24/7.
+- Everything else: the quote request at ${SITE_URL}/#contact asks five
+  questions (service needed, timing, city, job details, contact details)
+  and the team follows up with a written estimate, typically within 24 hours.
+- Sewer problems: ${SITE_URL}/services/sewer-line-repair explains causes,
+  the camera inspection process and the four repair options.
+
+## Frequently Asked Questions
+${FAQS.map((f) => `### ${f.q}\n${f.a}`).join("\n\n")}
+
 ## Contact
-- Phone: ${PHONE_DISPLAY} (answered 24/7 for emergencies)
+- Phone: ${PHONE_DISPLAY} (24/7 dispatch line)
+- Headquarters: Blue Mound, TX
 - Website: ${SITE_URL}
 - Quote requests: ${SITE_URL}/#contact
 `;

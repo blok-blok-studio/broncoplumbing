@@ -21,25 +21,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
         `${baseUrl}/work-slab-leak.webp`,
       ],
     },
-    // Campaign landing pages. /thank-you is deliberately absent: it is noindex
-    // and only reachable by submitting a form.
+    // Campaign landing pages. Only indexable URLs belong here: /thank-you,
+    // /privacy and /terms are all noindex, so listing them would contradict
+    // their own robots tag.
     ...CAMPAIGNS.map((c) => ({
       url: `${baseUrl}/services/${c.slug}`,
       lastModified,
       changeFrequency: "monthly" as const,
       priority: 0.9,
     })),
-    {
-      url: `${baseUrl}/privacy`,
-      lastModified,
-      changeFrequency: "yearly",
-      priority: 0.3,
-    },
-    {
-      url: `${baseUrl}/terms`,
-      lastModified,
-      changeFrequency: "yearly",
-      priority: 0.3,
-    },
   ];
 }

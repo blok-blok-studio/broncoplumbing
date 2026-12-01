@@ -5,9 +5,9 @@ Last updated: 2026-12-01
 Snapshot of where the site stands, what is outstanding, and the things that
 are easy to get wrong. Update this when the situation changes.
 
-## In progress: homepage facelift (branch `redesign/facelift`)
+## Homepage facelift: LIVE since 2026-12-01 (PR #14)
 
-Not merged. Preview only until Chase approves it. What changed:
+Chase approved and it was merged the same day. What changed:
 
 - Section rhythm copied from the Coach Luki site: a dark page canvas that
   alternates open dark sections (centred heading, no container), rounded light
@@ -44,6 +44,22 @@ Not merged. Preview only until Chase approves it. What changed:
 - Both forms ask for **city**. It is stored in `Contact.city`, shown in
   Colton's email, and sent to Bronco Ops as `customer.city` (Ops already read
   that field; it was being sent empty).
+
+**SEO and agentic SEO, updated 2026-12-01 to match:**
+- Title is now "Bronco Plumbing | DFW Plumbing Company, Blue Mound TX". Meta,
+  Open Graph and Twitter descriptions use the company voice and lead with drain
+  and sewer. "owner operated plumber dfw" keyword replaced with plumbing
+  company terms.
+- Business schema: corporate description, drain and sewer first in
+  `serviceType`, `founder` linked to the Person node, a 24/7 `contactPoint`,
+  `knowsAbout`, and a `hasOfferCatalog` generated from `SERVICES` (the sewer
+  offer links to its page).
+- `llms.txt` adds the Bronco Standard, how to request service (24/7 line,
+  five-question quote, sewer page) and every FAQ, all generated from
+  `src/lib/data.ts` so it cannot drift from the page.
+- `/privacy` and `/terms` are noindex on purpose. They are now out of the
+  sitemap (they contradicted their own robots tag) and canonical to their own
+  URL instead of inheriting the homepage's.
 
 **Migration done.** `20261201000000_contact_city` was applied to production
 on 2026-12-01 and `db:status` reports the schema up to date. The column is

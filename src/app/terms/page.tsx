@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { PHONE_DISPLAY, PHONE_HREF } from "@/config/site";
+import { PHONE_DISPLAY, PHONE_HREF, SITE_URL } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "Terms of Service",
@@ -14,6 +14,8 @@ export const metadata: Metadata = {
     "broncoplumbingdfw.com terms",
   ],
   robots: { index: false, follow: false },
+  // Its own URL, not the homepage the root layout would otherwise hand down.
+  alternates: { canonical: `${SITE_URL}/terms` },
 };
 
 const EFFECTIVE_DATE = "August 2026";

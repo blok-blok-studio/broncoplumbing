@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { PHONE_DISPLAY, PHONE_HREF } from "@/config/site";
+import { PHONE_DISPLAY, PHONE_HREF, SITE_URL } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -14,6 +14,8 @@ export const metadata: Metadata = {
     "broncoplumbingdfw.com privacy",
   ],
   robots: { index: false, follow: false },
+  // Its own URL, not the homepage the root layout would otherwise hand down.
+  alternates: { canonical: `${SITE_URL}/privacy` },
 };
 
 const EFFECTIVE_DATE = "May 2025";
