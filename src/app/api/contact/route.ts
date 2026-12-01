@@ -43,6 +43,17 @@ function cleanupRateLimit() {
   }
 }
 
+type ClickIds = { gclid?: string; gbraid?: string; wbraid?: string };
+
+/** Only one Google click id is kept, gclid first. Junk is dropped. */
+function readClickIds(raw: Record<string, unknown>): ClickIds {
+  for (const k of ["gclid", "gbraid", "wbraid"] as const) {
+    const v = typeof raw[k] === "string" ? (raw[k] as string).replace(/[^A-Za-z0-9_-]/g, "").slice(0, 200) : "";
+    if (v.length >= 10) return { [k]: v };
+  }
+  return {};
+}
+
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 function sanitizeString(input: unknown, maxLength: number): string {
@@ -101,6 +112,7 @@ async function pushLeadToOps(lead: {
   message: string;
   timing: string;
   smsConsent: boolean;
+  clickIds: ClickIds;
 }): Promise<void> {
   const base = process.env.BRONCO_OPS_URL;
   if (!base) return;
@@ -125,7 +137,10 @@ async function pushLeadToOps(lead: {
             service: lead.category,
             desc: lead.message,
             window: lead.timing,
-            source: "Website",
+            // A Google Ads click id means the visitor came from a paid Search
+            // ad. Ops reports the job back to the campaign once it is booked.
+            source: Object.keys(lead.clickIds).length ? "Google Search" : "Website",
+            ...lead.clickIds,
             smsConsent: lead.smsConsent,
             // Email marketing is a separate permission this form does not ask
             // for, so Ops must never infer it from a service enquiry.
@@ -341,6 +356,7 @@ export async function POST(request: Request) {
       message,
       timing,
       smsConsent,
+      clickIds: readClickIds(raw),
     });
 
     return NextResponse.json({ success: true });

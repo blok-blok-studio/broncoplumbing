@@ -6,7 +6,7 @@ import { motion } from "framer-motion";
 import { PHONE_DISPLAY, PHONE_HREF } from "@/config/site";
 import { SERVICE_AREA, TIMING_OPTIONS } from "@/lib/data";
 import { CONSENT_VERSION, SERVICE_SMS_CONSENT, MARKETING_SMS_CONSENT, SMS_TERMS_LINE, NOT_A_CONDITION_LINE } from "@/lib/consent";
-import { rememberLeadSource, setLeadIdentity } from "@/lib/tracking";
+import { getClickIds, rememberLeadSource, setLeadIdentity } from "@/lib/tracking";
 import { ArrowRightIcon, PhoneIcon } from "@/components/icons";
 
 /**
@@ -48,7 +48,7 @@ export function CampaignQuoteForm({
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, phone, category, address, city: city.trim(), timing, message, smsConsent, smsMarketingConsent, consentVersion: CONSENT_VERSION }),
+        body: JSON.stringify({ name, email, phone, category, address, city: city.trim(), timing, message, smsConsent, smsMarketingConsent, consentVersion: CONSENT_VERSION, ...getClickIds() }),
       });
       const data = await res.json();
       if (!res.ok) {

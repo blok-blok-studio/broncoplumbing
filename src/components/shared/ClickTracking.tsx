@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { trackCallConversion } from "@/lib/tracking";
+import { captureClickIds, trackCallConversion } from "@/lib/tracking";
 
 /**
  * Site-wide click tracking for Google Ads and GA4.
@@ -19,6 +19,12 @@ import { trackCallConversion } from "@/lib/tracking";
  * on exactly the CTAs the paid campaign depends on.
  */
 export function ClickTracking() {
+  useEffect(() => {
+    // Remember the Google Ads click id from the landing URL so a later quote
+    // request can be tied back to the ad once the job is booked.
+    captureClickIds();
+  }, []);
+
   useEffect(() => {
     function onClick(e: MouseEvent) {
       const target = e.target as Element | null;

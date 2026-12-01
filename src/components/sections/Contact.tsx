@@ -5,6 +5,7 @@ import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { fadeUp, staggerContainer } from "@/lib/animations";
 import { PHONE_DISPLAY, PHONE_HREF } from "@/config/site";
 import { SERVICE_AREA, SERVICE_CATEGORIES, TIMING_OPTIONS } from "@/lib/data";
+import { getClickIds } from "@/lib/tracking";
 import { CONSENT_VERSION, SERVICE_SMS_CONSENT, MARKETING_SMS_CONSENT, SMS_TERMS_LINE, NOT_A_CONDITION_LINE } from "@/lib/consent";
 import { PhoneIcon, MapIcon, ClockIcon, ArrowRightIcon, CheckCircleIcon, CheckIcon } from "@/components/icons";
 
@@ -98,6 +99,7 @@ export function Contact() {
           smsConsent,
           smsMarketingConsent,
           consentVersion: CONSENT_VERSION,
+          ...getClickIds(),
         }),
       });
       const data = await res.json();

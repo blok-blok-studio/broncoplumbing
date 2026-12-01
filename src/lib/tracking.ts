@@ -168,3 +168,49 @@ function getPageViewId(): string {
   pageViewId = `lead-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
   return pageViewId;
 }
+
+/**
+ * Google Ads click ids (gclid on web, gbraid/wbraid on iOS) from the ad the
+ * visitor came in on. Kept for 90 days, the window Google accepts offline
+ * conversions in, and sent with the quote form so Bronco Ops can report the
+ * job back to the Search campaign once it is booked.
+ */
+const CLICK_KEY = "bronco:click_ids";
+const CLICK_TTL_MS = 90 * 24 * 60 * 60 * 1000;
+
+export type ClickIds = { gclid?: string; gbraid?: string; wbraid?: string };
+
+const cleanId = (v: string | null) => (v || "").replace(/[^A-Za-z0-9_-]/g, "").slice(0, 200);
+
+export function captureClickIds() {
+  if (typeof window === "undefined") return;
+  try {
+    const q = new URLSearchParams(window.location.search);
+    const ids: ClickIds = {};
+    for (const k of ["gclid", "gbraid", "wbraid"] as const) {
+      const v = cleanId(q.get(k));
+      if (v.length >= 10) ids[k] = v;
+    }
+    if (!Object.keys(ids).length) return;
+    // The newest ad click wins: it is the one that brought them back.
+    localStorage.setItem(CLICK_KEY, JSON.stringify({ ...ids, ts: Date.now() }));
+  } catch {
+    // Storage blocked: the booking just won't carry a click id.
+  }
+}
+
+export function getClickIds(): ClickIds {
+  if (typeof window === "undefined") return {};
+  try {
+    const raw = localStorage.getItem(CLICK_KEY);
+    if (!raw) return {};
+    const { ts, ...ids } = JSON.parse(raw) as ClickIds & { ts?: number };
+    if (!ts || Date.now() - ts > CLICK_TTL_MS) {
+      localStorage.removeItem(CLICK_KEY);
+      return {};
+    }
+    return ids;
+  } catch {
+    return {};
+  }
+}
