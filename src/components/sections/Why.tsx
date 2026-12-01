@@ -13,19 +13,10 @@ export function Why() {
   const bgY = useTransform(scrollYProgress, [0, 1], prefersReducedMotion ? ["0%", "0%"] : ["0%", "30%"]);
 
   return (
-    <section
-      id="why"
-      ref={ref}
-      className="relative py-14 sm:py-20 md:py-28 px-4 sm:px-6 bg-[color:var(--brand-black)] text-white overflow-hidden"
-    >
-      <motion.div style={{ y: bgY }} aria-hidden="true" className="absolute inset-0 opacity-[0.06]">
-        <div
-          className="w-full h-[140%]"
-          style={{
-            backgroundImage: "linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px)",
-            backgroundSize: "100% 96px",
-          }}
-        />
+    <section id="why" ref={ref} className="section-shell">
+      <div className="panel panel-dark panel-pad">
+      <motion.div style={{ y: bgY }} aria-hidden="true" className="absolute -inset-x-0 -top-1/4 h-[150%] pointer-events-none">
+        <div className="absolute top-1/4 right-[-10%] w-[60%] h-[60%] rounded-full bg-[radial-gradient(circle,rgba(33,150,243,0.16)_0%,transparent_65%)]" />
       </motion.div>
 
       <motion.div
@@ -41,7 +32,7 @@ export function Why() {
         transition={prefersReducedMotion ? undefined : { duration: 20, repeat: Infinity, ease: "easeInOut" }}
       />
 
-      <div className="relative max-w-7xl mx-auto">
+      <div className="relative">
         <motion.div
           initial="hidden"
           whileInView="show"
@@ -54,17 +45,21 @@ export function Why() {
             className="text-[11px] sm:text-xs font-bold tracking-[0.25em] uppercase text-[color:var(--brand-blue-bright)] mb-3 sm:mb-4 inline-flex items-center gap-2"
           >
             <span className="w-8 h-px bg-[color:var(--brand-blue-bright)]" />
-            Why Bronco
+            The Bronco Standard
           </motion.p>
           <motion.h2 variants={fadeUp} className="font-display text-3xl sm:text-5xl lg:text-6xl mb-4 sm:mb-5">
-            <span className="text-chrome">No runaround.</span>
+            <span className="text-chrome">Written estimates.</span>
             <br />
-            <span>No surprise charges.</span>
+            <span>Licensed technicians.</span>
             <br />
             <span className="bg-gradient-to-r from-[color:var(--brand-blue)] to-[color:var(--brand-blue-bright)] bg-clip-text text-transparent">
-              Just the work.
+              Work under warranty.
             </span>
           </motion.h2>
+          <motion.p variants={fadeUp} className="text-base sm:text-lg text-white/70 leading-relaxed max-w-2xl">
+            Four commitments every Bronco job is held to, whichever technician arrives and whatever the size of the
+            ticket.
+          </motion.p>
         </motion.div>
 
         <motion.div
@@ -97,6 +92,7 @@ export function Why() {
             </motion.article>
           ))}
         </motion.div>
+      </div>
       </div>
     </section>
   );

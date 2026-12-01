@@ -3,56 +3,66 @@ export const SERVICES: {
   blurb: string;
   items: string[];
   href?: string;
+  /** Rendered as the dark lead card at the top of the services section. */
+  featured?: boolean;
 }[] = [
+  {
+    title: "Drain & Sewer",
+    blurb:
+      "Slow drains, sewer backups and root intrusion, diagnosed with an in-line camera before any price is given. You see the footage, you get the options in writing, and the repair is backed by our warranty.",
+    items: [
+      "Drain cleaning",
+      "Hydro-jetting",
+      "Sewer camera inspection",
+      "Sewer line repair",
+      "Trenchless pipe lining",
+      "Full line replacement",
+    ],
+    // Services with a dedicated page link to it from the card.
+    href: "/services/sewer-line-repair",
+    featured: true,
+  },
   {
     title: "Residential Repair",
     blurb:
-      "Leaks, running toilets, busted disposals, slab leaks. The everyday stuff that pops up around the house, fixed right the first time. No upsells.",
-    items: ["Faucet & fixture repair", "Toilet repair / replace", "Garbage disposals", "Slab leak detection"],
+      "Leaks, running toilets, failed disposals and fixture repairs, handled by a licensed technician and fixed correctly the first time.",
+    items: ["Faucet & fixture repair", "Toilet repair / replace", "Garbage disposals", "Leak detection"],
   },
   {
     title: "Water Heaters",
     blurb:
-      "Cold showers are a no. Tank or tankless, gas or electric, repair or full replacement. Energy-efficient options sized right for your family.",
+      "Tank or tankless, gas or electric. Repair or full replacement, sized correctly for the household and installed to code.",
     items: ["Tank water heaters", "Tankless installs", "Repair & flush service", "Gas & electric"],
-  },
-  {
-    title: "Drain & Sewer",
-    blurb:
-      "Slow drains, sewer back-ups, root intrusion. Camera inspection so we know exactly what we're dealing with before quoting any work.",
-    items: ["Drain cleaning", "Hydro-jetting", "Sewer camera inspection", "Sewer line repair"],
-    // Services with a dedicated page link to it from the card.
-    href: "/services/sewer-line-repair",
   },
   {
     title: "Slab Leaks",
     blurb:
-      "Hidden leaks under your foundation can rack up huge water bills and rot your home from underneath. We find them, fix them, and document everything for insurance.",
+      "Hidden leaks under the foundation raise water bills and damage the home from below. We locate them electronically, repair them, and document the work for insurance.",
     items: ["Electronic leak detection", "Pinhole pipe repair", "Re-route options", "Insurance docs"],
   },
   {
     title: "Gas Lines",
     blurb:
-      "Gas work isn't a place to cut corners. Code-compliant gas line installs, repairs, and pressure tests, fully permitted where required.",
+      "Code-compliant gas line installation, repair and pressure testing, permitted where required.",
     items: ["Gas line installs", "Gas line repair", "Pressure testing", "Appliance hookups"],
   },
   {
     title: "Water Softeners & Filtration",
     blurb:
-      "DFW water is hard. We install softeners and whole-home filtration that protect your pipes, your appliances, and your skin.",
+      "North Texas water is hard. Softeners and whole-home filtration protect the pipes, the appliances and the people using them.",
     items: ["Water softeners", "Whole-home filters", "RO drinking systems", "Maintenance plans"],
   },
   {
     title: "Re-Pipes",
     blurb:
-      "Old galvanized lines, polybutylene replacements, full whole-home re-pipes. Code-compliant work backed by up to a 15-year warranty.",
+      "Galvanized and polybutylene replacement through to full whole-home re-pipes. Code-compliant work backed by up to a 15-year warranty.",
     items: ["Whole-home re-pipes", "Polybutylene swap", "Sewer re-lines", "Pressure regulators"],
   },
   {
     title: "Emergency Service",
     blurb:
-      "Burst pipe at 2am? No water? Sewer back-up flooding the laundry room? Call. A licensed tech gets dispatched, day or night.",
-    items: ["Burst pipes", "No-water calls", "Sewer back-ups", "After-hours availability"],
+      "Burst pipes, no water, or a sewer backup after hours. Call and a licensed technician is dispatched, day or night.",
+    items: ["Burst pipes", "No-water calls", "Sewer backups", "After-hours availability"],
   },
 ];
 
@@ -183,9 +193,9 @@ export const TESTIMONIALS: {
 ];
 
 export const SERVICE_CATEGORIES = [
+  "Drain or sewer line",
   "Residential repair",
   "Water heater (tank or tankless)",
-  "Drain or sewer line",
   "Slab leak",
   "Gas line",
   "Water softener or filtration",

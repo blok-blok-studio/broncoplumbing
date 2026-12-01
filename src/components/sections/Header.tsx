@@ -20,6 +20,7 @@ function useSmoothScroll() {
 }
 
 const NAV_LINKS = [
+  { id: "testimonials", label: "Reviews" },
   { id: "services", label: "Services" },
   { id: "why", label: "Why Bronco" },
   { id: "about", label: "About" },

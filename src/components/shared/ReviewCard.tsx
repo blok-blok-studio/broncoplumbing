@@ -11,7 +11,7 @@ export type Review = {
 export function ReviewCard({ t }: { t: Review }) {
   return (
     <article className="card-service p-6 sm:p-7 relative overflow-hidden flex flex-col h-full">
-      <div aria-hidden="true" className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-[color:var(--brand-blue)]/8 to-transparent" />
+      <div aria-hidden="true" className="absolute -top-10 -right-10 w-32 h-32 rounded-full bg-[radial-gradient(circle,rgba(30,136,229,0.12)_0%,transparent_70%)]" />
       <div className="relative flex flex-col flex-1">
         <div role="img" className="flex items-center gap-1 mb-4" aria-label={`${t.rating} out of 5 stars`}>
           {Array.from({ length: 5 }).map((_, idx) => (

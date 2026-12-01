@@ -29,6 +29,9 @@ model Contact {
   phone      String?
   category   String
   address    String?
+  // City the job is in. Asked separately from the street address so leads can
+  // be sorted by area and so Bronco Ops gets a clean city on the job card.
+  city       String?
   timing     String?
   message    String
   ip         String?

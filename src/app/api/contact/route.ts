@@ -10,6 +10,8 @@ const MAX_EMAIL_LENGTH = 254;
 const MAX_PHONE_LENGTH = 32;
 const MAX_CATEGORY_LENGTH = 140;
 const MAX_ADDRESS_LENGTH = 200;
+// Matches the cap Bronco Ops applies to customer.city.
+const MAX_CITY_LENGTH = 60;
 const MAX_TIMING_LENGTH = 64;
 const MAX_MESSAGE_LENGTH = 1000;
 
@@ -94,6 +96,7 @@ async function pushLeadToOps(lead: {
   phone: string;
   email: string;
   address: string;
+  city: string;
   category: string;
   message: string;
   timing: string;
@@ -118,7 +121,7 @@ async function pushLeadToOps(lead: {
             phone: lead.phone,
             email: lead.email,
             address: lead.address,
-            city: "",
+            city: lead.city,
             service: lead.category,
             desc: lead.message,
             window: lead.timing,
@@ -200,6 +203,9 @@ export async function POST(request: Request) {
     const phone = sanitizeString(raw.phone, MAX_PHONE_LENGTH);
     const category = sanitizeString(raw.category, MAX_CATEGORY_LENGTH);
     const address = sanitizeString(raw.address, MAX_ADDRESS_LENGTH);
+    // Optional at the API so a page cached before the city question shipped
+    // can still submit. Both forms require it in the UI.
+    const city = sanitizeString(raw.city, MAX_CITY_LENGTH);
     const timing = sanitizeString(raw.timing, MAX_TIMING_LENGTH);
     const message = sanitizeString(raw.message, MAX_MESSAGE_LENGTH);
     // Consent records. Only an explicit true counts as opt-in: a missing or
@@ -247,24 +253,24 @@ export async function POST(request: Request) {
     };
     try {
       await prisma.contact.create({
-        data: { ...contactData, smsConsent, smsMarketingConsent, consentVersion },
+        data: { ...contactData, city: city || null, smsConsent, smsMarketingConsent, consentVersion },
       });
     } catch (dbErr) {
       // The schema can be ahead of the database: this app has no migration
       // step in its build, so a deploy that adds a column lands before the
       // column does. Without this retry every lead in that window is written
       // nowhere while the caller still sees a success. Consent is recorded in
-      // the log line so it is not lost either.
+      // the log line so it is not lost either, and the city is folded into
+      // the address so the row still says where the job is.
       if (isUnknownColumnError(dbErr)) {
-        // Consent goes to the log so the record survives even when the
-        // column does not, since a lost opt-in cannot be recreated later.
         console.error(
-          `[CONTACT_DB_SCHEMA_LAG] A consent column is missing from the database. ` +
-            `Saved without it. service=${smsConsent} marketing=${smsMarketingConsent} ` +
+          `[CONTACT_DB_SCHEMA_LAG] A column is missing from the database. ` +
+            `Saved without it. city=${city} service=${smsConsent} marketing=${smsMarketingConsent} ` +
             `version=${consentVersion}. Run the pending migration in prisma/migrations.`,
         );
+        const addressWithCity = [address, city].filter(Boolean).join(", ") || null;
         try {
-          await prisma.contact.create({ data: contactData });
+          await prisma.contact.create({ data: { ...contactData, address: addressWithCity } });
         } catch (retryErr) {
           console.error("[CONTACT_DB_ERROR]", retryErr);
         }
@@ -306,6 +312,7 @@ export async function POST(request: Request) {
       `JOB`,
       `  Category: ${category}`,
       `  Timing: ${timing || "No preference"}`,
+      `  City: ${city || "(not provided)"}`,
       `  Address: ${address || "(not provided)"}`,
       ``,
       `DESCRIPTION`,
@@ -329,6 +336,7 @@ export async function POST(request: Request) {
       phone,
       email,
       address,
+      city,
       category,
       message,
       timing,

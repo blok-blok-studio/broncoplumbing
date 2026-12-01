@@ -63,19 +63,6 @@ export function Hero() {
     >
       <motion.div
         aria-hidden="true"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 0.06 }}
-        transition={{ duration: 1.5 }}
-        className="absolute inset-0"
-        style={{
-          backgroundImage:
-            "linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px)",
-          backgroundSize: "64px 64px",
-        }}
-      />
-
-      <motion.div
-        aria-hidden="true"
         className="desktop-only-blob absolute -top-40 -left-40 w-[400px] sm:w-[500px] h-[400px] sm:h-[500px] rounded-full bg-water-flow opacity-30 blur-3xl"
         animate={prefersReducedMotion ? undefined : { x: [0, 60, 0], y: [0, 40, 0], scale: [1, 1.15, 1] }}
         transition={prefersReducedMotion ? undefined : { duration: 14, repeat: Infinity, ease: "easeInOut" }}
@@ -104,6 +91,13 @@ export function Hero() {
           animate="show"
           variants={staggerContainer}
         >
+          <motion.p
+            variants={fadeUp}
+            className="text-[11px] sm:text-xs font-bold tracking-[0.25em] uppercase text-[color:var(--brand-blue-bright)] mb-4 sm:mb-5 inline-flex items-center gap-2"
+          >
+            <span className="w-8 h-px bg-[color:var(--brand-blue-bright)]" />
+            Licensed Texas Plumbing Company
+          </motion.p>
           <motion.h1
             variants={fadeUp}
             className="font-display text-[44px] xs:text-5xl sm:text-6xl md:text-7xl lg:text-[88px] leading-[0.92] mb-5 sm:mb-6"

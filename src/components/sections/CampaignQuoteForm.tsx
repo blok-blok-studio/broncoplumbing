@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { PHONE_DISPLAY, PHONE_HREF } from "@/config/site";
-import { TIMING_OPTIONS } from "@/lib/data";
+import { SERVICE_AREA, TIMING_OPTIONS } from "@/lib/data";
 import { CONSENT_VERSION, SERVICE_SMS_CONSENT, MARKETING_SMS_CONSENT, SMS_TERMS_LINE, NOT_A_CONDITION_LINE } from "@/lib/consent";
 import { rememberLeadSource, setLeadIdentity } from "@/lib/tracking";
 import { ArrowRightIcon, PhoneIcon } from "@/components/icons";
@@ -32,6 +32,7 @@ export function CampaignQuoteForm({
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [address, setAddress] = useState("");
+  const [city, setCity] = useState("");
   const [timing, setTiming] = useState("");
   const [message, setMessage] = useState("");
   const [smsConsent, setSmsConsent] = useState(false);
@@ -47,7 +48,7 @@ export function CampaignQuoteForm({
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, phone, category, address, timing, message, smsConsent, smsMarketingConsent, consentVersion: CONSENT_VERSION }),
+        body: JSON.stringify({ name, email, phone, category, address, city: city.trim(), timing, message, smsConsent, smsMarketingConsent, consentVersion: CONSENT_VERSION }),
       });
       const data = await res.json();
       if (!res.ok) {
@@ -121,15 +122,18 @@ export function CampaignQuoteForm({
 
       <div className="grid sm:grid-cols-2 gap-4">
         <div>
-          <label htmlFor="lp-address" className="block text-sm font-bold mb-1.5 text-[color:var(--text-primary)]">
-            Service address <span className="text-[color:var(--text-muted)] font-normal">(or city)</span>
+          <label htmlFor="lp-city" className="block text-sm font-bold mb-1.5 text-[color:var(--text-primary)]">
+            City <span className="text-[color:var(--brand-blue)]">*</span>
           </label>
           <input
-            id="lp-address" type="text" maxLength={200}
-            value={address} onChange={(e) => setAddress(e.target.value)}
-            placeholder="123 Main St, Fort Worth" className="input-base"
-            disabled={status === "loading"} autoComplete="street-address"
+            id="lp-city" type="text" required minLength={2} maxLength={60} list="lp-city-options"
+            value={city} onChange={(e) => setCity(e.target.value)}
+            placeholder="Fort Worth" className="input-base"
+            disabled={status === "loading"} autoComplete="address-level2"
           />
+          <datalist id="lp-city-options">
+            {SERVICE_AREA.map((c) => <option key={c} value={c} />)}
+          </datalist>
         </div>
         <div>
           <label htmlFor="lp-timing" className="block text-sm font-bold mb-1.5 text-[color:var(--text-primary)]">
@@ -144,6 +148,18 @@ export function CampaignQuoteForm({
             {TIMING_OPTIONS.map((t) => <option key={t} value={t}>{t}</option>)}
           </select>
         </div>
+      </div>
+
+      <div>
+        <label htmlFor="lp-address" className="block text-sm font-bold mb-1.5 text-[color:var(--text-primary)]">
+          Street address <span className="text-[color:var(--text-muted)] font-normal">(optional)</span>
+        </label>
+        <input
+          id="lp-address" type="text" maxLength={200}
+          value={address} onChange={(e) => setAddress(e.target.value)}
+          placeholder="123 Main St" className="input-base"
+          disabled={status === "loading"} autoComplete="street-address"
+        />
       </div>
 
       <div>

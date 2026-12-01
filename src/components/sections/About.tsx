@@ -7,15 +7,13 @@ import { PhoneIcon, FacebookIcon, InstagramIcon } from "@/components/icons";
 
 export function About() {
   return (
-    <section
-      id="about"
-      className="relative py-14 sm:py-20 md:py-28 px-4 sm:px-6 bg-[var(--bg-primary)] overflow-hidden"
-    >
+    <section id="about" className="section-shell">
+      <div className="panel panel-light panel-pad">
       <div
         aria-hidden="true"
         className="absolute top-0 right-0 w-1/3 h-full bg-gradient-to-bl from-[color:var(--brand-blue)]/5 to-transparent"
       />
-      <div className="relative max-w-7xl mx-auto grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <div className="relative grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
         <motion.div
           initial="hidden"
           whileInView="show"
@@ -100,7 +98,7 @@ export function About() {
         >
           <motion.div
             variants={fadeUp}
-            className="relative bg-[color:var(--brand-black)] text-white rounded p-6 sm:p-8 overflow-hidden mb-3"
+            className="relative bg-[color:var(--brand-black)] text-white rounded-2xl p-6 sm:p-8 overflow-hidden mb-3"
           >
             <div aria-hidden="true" className="absolute inset-0 bg-water-flow opacity-[0.12]" />
             <div className="relative">
@@ -145,6 +143,7 @@ export function About() {
             ))}
           </motion.div>
         </motion.div>
+      </div>
       </div>
     </section>
   );

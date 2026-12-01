@@ -8,8 +8,8 @@ import { PhoneIcon } from "@/components/icons";
 
 export function Financing() {
   return (
-    <section className="relative py-14 sm:py-20 px-4 sm:px-6 bg-[var(--bg-primary)] overflow-hidden">
-      <div aria-hidden="true" className="absolute top-0 left-1/2 -translate-x-1/2 w-[120%] h-px bg-gradient-to-r from-transparent via-[color:var(--brand-blue)]/30 to-transparent" />
+    <section className="section-shell">
+      <div className="panel panel-light panel-pad">
       <div className="relative max-w-5xl mx-auto">
         <motion.div
           initial="hidden"
@@ -27,8 +27,8 @@ export function Financing() {
             Big jobs don&apos;t have to wait.
           </motion.h2>
           <motion.p variants={fadeUp} className="text-[color:var(--text-secondary)] text-base sm:text-lg leading-relaxed max-w-2xl mx-auto">
-            We know big jobs like re-pipes, water heaters, and slab leaks can add up fast. That&apos;s why we work with
-            two financing partners so you can get it handled now and pay over time.
+            Re-pipes, water heaters and slab leak repairs are significant investments. We work with two financing
+            partners so the job can be done now and paid for over time.
           </motion.p>
         </motion.div>
 
@@ -64,6 +64,7 @@ export function Financing() {
             Ask About Financing
           </a>
         </div>
+      </div>
       </div>
     </section>
   );

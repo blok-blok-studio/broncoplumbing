@@ -69,14 +69,10 @@ export function Testimonials() {
   };
 
   return (
-    <section
-      id="testimonials"
-      ref={sectionRef}
-      className="relative py-14 sm:py-20 md:py-28 px-4 sm:px-6 bg-[var(--bg-primary)] overflow-hidden"
-    >
-      <div aria-hidden="true" className="absolute top-0 left-1/2 -translate-x-1/2 w-[120%] h-px bg-gradient-to-r from-transparent via-[color:var(--brand-blue)]/30 to-transparent" />
+    <section id="testimonials" ref={sectionRef} className="section-shell">
+      <div className="panel panel-light panel-pad">
       <div aria-hidden="true" className="absolute -top-20 left-1/3 w-[300px] h-[300px] rounded-full bg-[color:var(--brand-blue)]/5 blur-3xl pointer-events-none" />
-      <div className="relative max-w-7xl mx-auto">
+      <div className="relative">
         <motion.div
           initial="hidden"
           whileInView="show"
@@ -86,13 +82,13 @@ export function Testimonials() {
         >
           <motion.p variants={fadeUp} className="text-[11px] sm:text-xs font-bold tracking-[0.25em] uppercase text-[color:var(--brand-blue-deep)] mb-3 sm:mb-4 inline-flex items-center gap-2">
             <span className="w-8 h-px bg-[color:var(--brand-blue-deep)]" />
-            What Folks Are Saying
+            Customer Reviews
           </motion.p>
           <motion.h2 variants={fadeUp} className="font-display text-3xl sm:text-5xl lg:text-6xl text-[color:var(--text-primary)] mb-4 sm:mb-5">
-            Real DFW homeowners.
+            2,500+ DFW homes served.
             <br />
             <span className="bg-gradient-to-r from-[color:var(--brand-blue-deep)] to-[color:var(--brand-blue-bright)] bg-clip-text text-transparent">
-              Real receipts.
+              Here is what they say.
             </span>
           </motion.h2>
           {overallRating !== null && totalReviews !== null && totalReviews > 0 && (
@@ -193,6 +189,7 @@ export function Testimonials() {
             <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2"><path d="M9 18l6-6-6-6"/></svg>
           </button>
         </div>
+      </div>
       </div>
     </section>
   );

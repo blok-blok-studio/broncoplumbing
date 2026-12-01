@@ -2,7 +2,6 @@ import { ScrollProgress } from "@/components/sections/ScrollProgress";
 import { Header } from "@/components/sections/Header";
 import { Hero } from "@/components/sections/Hero";
 import { TrustStrip } from "@/components/sections/TrustStrip";
-import { Marquee } from "@/components/sections/Marquee";
 import { Services } from "@/components/sections/Services";
 import { Gallery } from "@/components/sections/Gallery";
 import { Financing } from "@/components/sections/Financing";
@@ -15,7 +14,6 @@ import { FAQ } from "@/components/sections/FAQ";
 import { Contact } from "@/components/sections/Contact";
 import { Footer } from "@/components/sections/Footer";
 import { StickyMobileCallBar } from "@/components/sections/StickyMobileCallBar";
-import { SectionBridge } from "@/components/shared/SectionBridge";
 import { FAQS } from "@/lib/data";
 import { SITE_URL } from "@/config/site";
 
@@ -46,24 +44,17 @@ export default function Home() {
       <Header />
       <Hero />
       <TrustStrip />
-      <SectionBridge variant="dark-to-blue" />
-      <Marquee />
-      <SectionBridge variant="blue-to-light" />
-      <Services />
-      <Gallery />
-      <Financing />
-      <SectionBridge variant="light-to-dark" />
-      <Why />
-      <SectionBridge variant="dark-to-light" />
+      {/* Reviews first: social proof before the service list. */}
       <Testimonials />
+      <Services />
+      <Why />
+      <Gallery />
       <About />
-      <SectionBridge variant="light-to-dark" />
+      <Financing />
       <ServiceArea />
-      <Newsletter />
-      <SectionBridge variant="dark-to-light" />
       <FAQ />
       <Contact />
-      <SectionBridge variant="light-to-dark-final" />
+      <Newsletter />
       <Footer />
       <StickyMobileCallBar />
     </>

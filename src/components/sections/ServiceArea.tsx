@@ -37,20 +37,12 @@ export function ServiceArea() {
   ];
 
   return (
-    <section className="relative py-14 sm:py-20 md:py-28 px-4 sm:px-6 bg-[color:var(--brand-black)] text-white overflow-hidden">
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 opacity-[0.04]"
-        style={{
-          backgroundImage:
-            "linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px)",
-          backgroundSize: "64px 64px",
-        }}
-      />
+    <section id="service-area" className="section-shell">
+      <div className="panel panel-dark panel-pad">
       <div aria-hidden="true" className="desktop-only-blob absolute -top-40 -right-40 w-[500px] h-[500px] rounded-full bg-[color:var(--brand-blue-deep)] opacity-20 blur-3xl pointer-events-none" />
       <div aria-hidden="true" className="desktop-only-blob absolute bottom-0 left-1/4 w-[400px] h-[400px] rounded-full bg-[color:var(--brand-blue)] opacity-10 blur-3xl pointer-events-none" />
 
-      <div className="relative max-w-7xl mx-auto">
+      <div className="relative">
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           <motion.div
             initial="hidden"
@@ -152,6 +144,7 @@ export function ServiceArea() {
             </p>
           </div>
         </div>
+      </div>
       </div>
     </section>
   );

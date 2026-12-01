@@ -38,7 +38,8 @@ export function Newsletter() {
   }
 
   return (
-    <section className="relative py-14 sm:py-20 md:py-28 px-4 sm:px-6 bg-[color:var(--brand-black)] text-white overflow-hidden">
+    <section className="section-shell">
+      <div className="panel panel-dark panel-pad">
       <motion.div
         aria-hidden="true"
         className="absolute inset-0 opacity-[0.05]"
@@ -140,6 +141,7 @@ export function Newsletter() {
             )}
           </AnimatePresence>
         </motion.div>
+      </div>
       </div>
     </section>
   );

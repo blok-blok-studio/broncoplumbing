@@ -1,9 +1,36 @@
 # Project status
 
-Last updated: 2026-08-31
+Last updated: 2026-12-01
 
 Snapshot of where the site stands, what is outstanding, and the things that
 are easy to get wrong. Update this when the situation changes.
+
+## In progress: homepage facelift (branch `redesign/facelift`)
+
+Not merged. Preview only until Chase approves it. What changed:
+
+- Every homepage section after the hero now sits in a rounded light or dark
+  panel on a grey page canvas (pattern taken from the Coach Luki site). The
+  gradient bridges and the blue marquee are no longer rendered; the component
+  files are still in the repo.
+- Order: hero, trust strip, **reviews**, services, Bronco Standard, recent work,
+  about, financing, service area, FAQ, quote quiz, newsletter.
+- Drain & Sewer is the first service and renders as a dark "most requested"
+  card. It is still the only link to the sewer page, as agreed.
+- Grid line backgrounds removed from the hero, Why and Service Area.
+- Copy moved to a company voice (no "folks", "no runaround" etc.). Real reviews
+  untouched.
+- Homepage quote form is now a five-step quiz: service, timing, city, details,
+  contact. Same `/api/contact` payload plus `city`. Inline success state is
+  unchanged, so tracking behaves as before.
+- Both forms ask for **city**. It is stored in `Contact.city`, shown in
+  Colton's email, and sent to Bronco Ops as `customer.city` (Ops already read
+  that field; it was being sent empty).
+
+**Before merging:** run `npm run db:migrate` to apply
+`20261201000000_contact_city` (additive, idempotent). If code ships first the
+contact route saves the lead without the column and folds the city into the
+address, so nothing is lost, but run it anyway.
 
 ## Deadline
 
