@@ -116,6 +116,15 @@ export function Services() {
                   </li>
                 ))}
               </ul>
+              {service.href && (
+                <Link
+                  href={service.href}
+                  className="btn-cta mt-5 px-5 py-3 text-sm inline-flex items-center justify-center gap-2 relative cursor-pointer"
+                >
+                  {service.linkLabel ?? `${service.title} details`}
+                  <ArrowRightIcon className="w-4 h-4" />
+                </Link>
+              )}
             </motion.article>
           ))}
         </motion.div>

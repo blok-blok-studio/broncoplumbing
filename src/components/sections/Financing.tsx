@@ -8,7 +8,7 @@ import { PhoneIcon } from "@/components/icons";
 
 export function Financing() {
   return (
-    <section className="section-shell">
+    <section id="financing" className="section-shell scroll-mt-28">
       <div className="panel panel-light panel-pad">
       <div className="relative max-w-5xl mx-auto">
         <motion.div

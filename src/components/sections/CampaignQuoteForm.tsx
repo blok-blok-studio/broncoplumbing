@@ -22,10 +22,13 @@ export function CampaignQuoteForm({
   category,
   serviceName,
   source,
+  detailsPlaceholder = "When did it start, which drains are affected, anything our technician should know before arriving.",
 }: {
   category: string;
   serviceName: string;
   source: string;
+  /** Hint text for the "What is going on?" box. */
+  detailsPlaceholder?: string;
 }) {
   const router = useRouter();
   const [name, setName] = useState("");
@@ -169,7 +172,7 @@ export function CampaignQuoteForm({
         <textarea
           id="lp-message" required minLength={5} maxLength={1000} rows={4}
           value={message} onChange={(e) => setMessage(e.target.value)}
-          placeholder="When did it start, which drains are affected, anything our technician should know before arriving."
+          placeholder={detailsPlaceholder}
           className="input-base resize-none" disabled={status === "loading"}
         />
       </div>
