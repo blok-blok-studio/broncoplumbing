@@ -16,6 +16,11 @@
   --brand-graphite: #1f1f1f;
   --brand-silver: #c4c8cc;
   --brand-chrome: #e8eaed;
+  /* Heat swatch: used only to mark the water heater card. Deep tones carry
+     white text at 4.5:1 or better; --heat is for accents on dark surfaces. */
+  --heat: #ff9800;
+  --heat-hover: #d84315;
+  --heat-deep: #bf360c;
   /* Google review stars, recognisable at a glance next to a rating. */
   --star-gold: #fbbc04;
 
@@ -185,6 +190,32 @@ h1.font-display, h2.font-display {
 .btn-cta:active {
   transform: translateY(0);
   background: var(--brand-blue-deep);
+}
+
+.btn-heat {
+  background: var(--heat-deep);
+  color: var(--text-on-blue);
+  font-family: var(--font-display), Impact, sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: all 200ms ease;
+  box-shadow: 0 8px 24px rgba(191, 54, 12, 0.35);
+  cursor: pointer;
+  border-radius: 999px;
+}
+
+@media (hover: hover) {
+  .btn-heat:hover {
+    background: var(--heat-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 12px 32px rgba(216, 67, 21, 0.45);
+  }
+}
+
+.btn-heat:active {
+  transform: translateY(0);
+  background: var(--heat-deep);
 }
 
 .btn-ghost {

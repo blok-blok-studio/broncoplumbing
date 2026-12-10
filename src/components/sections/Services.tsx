@@ -7,8 +7,26 @@ import { SERVICES } from "@/lib/data";
 import { PHONE_DISPLAY, PHONE_HREF } from "@/config/site";
 import { PhoneIcon, CheckIcon, ArrowRightIcon } from "@/components/icons";
 
+// Colour per highlighted service. Blue is the brand; heat marks water heaters.
+const SWATCHES = {
+  blue: {
+    glowA: "bg-[color:var(--brand-blue-deep)]",
+    glowB: "bg-[color:var(--brand-blue)]",
+    pill: "bg-[color:var(--brand-blue-deep)]",
+    accent: "text-[color:var(--brand-blue-bright)]",
+    button: "btn-cta",
+  },
+  heat: {
+    glowA: "bg-[color:var(--heat-deep)]",
+    glowB: "bg-[color:var(--heat)]",
+    pill: "bg-[color:var(--heat-deep)]",
+    accent: "text-[color:var(--heat)]",
+    button: "btn-heat",
+  },
+} as const;
+
 export function Services() {
-  const featured = SERVICES.find((s) => s.featured);
+  const featured = SERVICES.filter((s) => s.featured);
   const rest = SERVICES.filter((s) => !s.featured);
 
   return (
@@ -43,6 +61,65 @@ export function Services() {
           </motion.p>
         </motion.div>
 
+        {featured.length > 0 && (
+          <motion.div
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, amount: 0.05 }}
+            variants={staggerContainer}
+            className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5 mb-4 sm:mb-5"
+          >
+            {featured.map((service) => {
+              const sw = SWATCHES[service.featured!.swatch];
+              return (
+                <motion.article
+                  key={service.title}
+                  variants={fadeUp}
+                  className="relative overflow-hidden rounded-[20px] bg-[color:var(--brand-black)] text-white p-6 sm:p-8 group border border-white/5 shadow-[0_30px_60px_-30px_rgba(10,10,10,0.7)]"
+                >
+                  <div aria-hidden="true" className={`absolute -top-24 -right-24 w-72 h-72 rounded-full ${sw.glowA} opacity-40 blur-3xl`} />
+                  <div aria-hidden="true" className={`absolute -bottom-32 -left-16 w-72 h-72 rounded-full ${sw.glowB} opacity-15 blur-3xl`} />
+                  <div className="relative flex flex-col h-full">
+                    <div className="flex flex-wrap items-center gap-3 mb-4">
+                      <span className={`px-3 py-1 rounded-full ${sw.pill} text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.2em]`}>
+                        {service.featured!.badge}
+                      </span>
+                      <span className={`text-[11px] font-bold uppercase tracking-[0.2em] ${sw.accent}`}>
+                        {service.featured!.tagline}
+                      </span>
+                    </div>
+                    <h3 className="font-display text-3xl sm:text-4xl uppercase leading-none mb-3">{service.title}</h3>
+                    <p className="text-sm sm:text-base text-white/75 leading-relaxed mb-5 max-w-2xl">{service.blurb}</p>
+                    <ul className="grid grid-cols-1 xs:grid-cols-2 gap-x-4 gap-y-2 mb-6">
+                      {service.items.map((item) => (
+                        <li key={item} className="flex items-start gap-2 text-sm text-white/90">
+                          <CheckIcon className={`w-4 h-4 mt-0.5 ${sw.accent} shrink-0`} />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <div className="mt-auto flex flex-col xs:flex-row gap-3">
+                      {service.href && (
+                        <Link
+                          href={service.href}
+                          className={`${sw.button} px-5 py-3 text-sm inline-flex items-center justify-center gap-2`}
+                        >
+                          {service.linkLabel ?? `${service.title} details`}
+                          <ArrowRightIcon className="w-4 h-4" />
+                        </Link>
+                      )}
+                      <a href={PHONE_HREF} className="btn-ghost px-5 py-3 text-sm inline-flex items-center justify-center gap-2">
+                        <PhoneIcon className="w-4 h-4" />
+                        Call {PHONE_DISPLAY}
+                      </a>
+                    </div>
+                  </div>
+                </motion.article>
+              );
+            })}
+          </motion.div>
+        )}
+
         <motion.div
           initial="hidden"
           whileInView="show"
@@ -50,51 +127,6 @@ export function Services() {
           variants={staggerContainer}
           className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"
         >
-          {featured && (
-            <motion.article
-              variants={fadeUp}
-              className="sm:col-span-2 relative overflow-hidden rounded-[20px] bg-[color:var(--brand-black)] text-white p-6 sm:p-8 group border border-white/5 shadow-[0_30px_60px_-30px_rgba(10,10,10,0.7)]"
-            >
-              <div aria-hidden="true" className="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-[color:var(--brand-blue-deep)] opacity-40 blur-3xl" />
-              <div aria-hidden="true" className="absolute -bottom-32 -left-16 w-72 h-72 rounded-full bg-[color:var(--brand-blue)] opacity-15 blur-3xl" />
-              <div className="relative flex flex-col h-full">
-                <div className="flex flex-wrap items-center gap-3 mb-4">
-                  <span className="px-3 py-1 rounded-full bg-[color:var(--brand-blue-deep)] text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.2em]">
-                    Most requested
-                  </span>
-                  <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[color:var(--brand-blue-bright)]">
-                    Camera inspection first
-                  </span>
-                </div>
-                <h3 className="font-display text-3xl sm:text-4xl uppercase leading-none mb-3">{featured.title}</h3>
-                <p className="text-sm sm:text-base text-white/75 leading-relaxed mb-5 max-w-2xl">{featured.blurb}</p>
-                <ul className="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-2 mb-6">
-                  {featured.items.map((item) => (
-                    <li key={item} className="flex items-start gap-2 text-sm text-white/90">
-                      <CheckIcon className="w-4 h-4 mt-0.5 text-[color:var(--brand-blue-bright)] shrink-0" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-                <div className="mt-auto flex flex-col xs:flex-row gap-3">
-                  {featured.href && (
-                    <Link
-                      href={featured.href}
-                      className="btn-cta px-5 py-3 text-sm inline-flex items-center justify-center gap-2"
-                    >
-                      Sewer & drain details
-                      <ArrowRightIcon className="w-4 h-4" />
-                    </Link>
-                  )}
-                  <a href={PHONE_HREF} className="btn-ghost px-5 py-3 text-sm inline-flex items-center justify-center gap-2">
-                    <PhoneIcon className="w-4 h-4" />
-                    Call {PHONE_DISPLAY}
-                  </a>
-                </div>
-              </div>
-            </motion.article>
-          )}
-
           {rest.map((service) => (
             <motion.article
               key={service.title}
