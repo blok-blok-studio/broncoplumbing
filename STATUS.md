@@ -5,7 +5,7 @@ Last updated: 2026-12-10
 Snapshot of where the site stands, what is outstanding, and the things that
 are easy to get wrong. Update this when the situation changes.
 
-## Water heater landing page: built 2026-12-10, awaiting Chase's approval
+## Water heater landing page: LIVE since 2026-12-10 (PR #18)
 
 `/services/water-heater-replacement` is the destination for the Google Ads
 campaign "Search - Water Heaters". It is a second entry in
@@ -30,9 +30,13 @@ where the lead conversion fires. No new tracking code or labels were added.
   also gets a water heater explainer built from the page data.
 - Financing section has `id="financing"` for the Ads sitelink
   `https://www.broncoplumbingdfw.com/#financing`.
-- After it is live: request indexing for the new URL in Search Console and
-  switch the "Search - Water Heaters" ad final URL and the "Water Heater
-  Services" sitelink to the new page.
+- Search Console, 2026-12-10: indexing requested for the new URL and the
+  homepage, sitemap resubmitted (now 3 pages). GA4 and the Ads tag load on the
+  page in production.
+- Preview test lead "Test Lead WaterHeater" (test@example.com) was submitted
+  2026-12-10 with a fake gclid; ignore it in Ops and Colton's inbox.
+- Still to do: switch the "Search - Water Heaters" ad final URL and the "Water
+  Heater Services" sitelink to the new page.
 
 ## Homepage facelift: LIVE since 2026-12-01 (PR #14)
 
