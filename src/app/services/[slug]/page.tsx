@@ -58,9 +58,8 @@ export default async function ServiceLandingPage({
   const url = `${SITE_URL}/services/${campaign.slug}`;
   // Reviews that mention this line of work read as more relevant than the
   // general set, so prefer them and top up if there are not enough.
-  const keywords = ["sewer", "drain", "repipe", "re-pipe"];
   const relevant = TESTIMONIALS.filter((t) =>
-    keywords.some((k) => t.quote.toLowerCase().includes(k)),
+    campaign.reviewKeywords.some((k) => t.quote.toLowerCase().includes(k)),
   );
   const reviews = [...relevant, ...TESTIMONIALS.filter((t) => !relevant.includes(t))].slice(0, 3);
 
@@ -179,6 +178,7 @@ export default async function ServiceLandingPage({
               category={campaign.formCategory}
               serviceName={campaign.name}
               source={`ppc:${campaign.slug}`}
+              detailsPlaceholder={campaign.formPlaceholder}
             />
           </div>
         </div>
@@ -193,9 +193,9 @@ export default async function ServiceLandingPage({
               What you are seeing
             </p>
             <h2 className="font-display text-3xl sm:text-5xl text-[color:var(--text-primary)]">
-              Signs it is the{" "}
+              {campaign.symptomsHeading.lead}{" "}
               <span className="bg-gradient-to-r from-[color:var(--brand-blue-deep)] to-[color:var(--brand-blue-bright)] bg-clip-text text-transparent">
-                main line.
+                {campaign.symptomsHeading.accent}
               </span>
             </h2>
           </div>
@@ -213,7 +213,7 @@ export default async function ServiceLandingPage({
         </div>
       </section>
 
-      {/* THE PROBLEM: why sewer lines fail in this specific soil */}
+      {/* THE PROBLEM: why this failure happens to DFW homes */}
       <section className="section-open">
         <div className="max-w-7xl mx-auto">
           <div className="max-w-3xl mb-10 sm:mb-12">
@@ -252,10 +252,10 @@ export default async function ServiceLandingPage({
               Finding It
             </p>
             <h2 className="font-display text-3xl sm:text-5xl text-[color:var(--text-primary)]">
-              No price
+              {campaign.diagnosisHeading.line1}
               <br />
               <span className="bg-gradient-to-r from-[color:var(--brand-blue-deep)] to-[color:var(--brand-blue-bright)] bg-clip-text text-transparent">
-                before the camera.
+                {campaign.diagnosisHeading.accent}
               </span>
             </h2>
           </div>
@@ -284,10 +284,10 @@ export default async function ServiceLandingPage({
               The Fix
             </p>
             <h2 className="font-display text-3xl sm:text-5xl text-white">
-              Four ways to fix it.
+              {campaign.solutionsHeading.line1}
               <br />
               <span className="bg-gradient-to-r from-[color:var(--brand-blue)] to-[color:var(--brand-blue-bright)] bg-clip-text text-transparent">
-                The line picks which.
+                {campaign.solutionsHeading.accent}
               </span>
             </h2>
           </div>
@@ -299,9 +299,9 @@ export default async function ServiceLandingPage({
                   <h3 className="font-display text-xl sm:text-2xl uppercase text-[color:var(--text-primary)] leading-tight">
                     {sol.name}
                   </h3>
-                  {sol.trenchless && (
+                  {sol.badge && (
                     <span className="shrink-0 text-[10px] font-bold uppercase tracking-wider text-[color:var(--brand-blue)] border border-[color:var(--brand-blue)]/40 rounded-full px-2.5 py-1">
-                      No digging
+                      {sol.badge}
                     </span>
                   )}
                 </div>
@@ -350,7 +350,7 @@ export default async function ServiceLandingPage({
             Questions we get
             <br />
             <span className="bg-gradient-to-r from-[color:var(--brand-blue)] to-[color:var(--brand-blue-bright)] bg-clip-text text-transparent">
-              on every sewer call.
+              {campaign.faqAccent}
             </span>
           </h2>
           <div className="space-y-3">

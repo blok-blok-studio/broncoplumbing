@@ -3,6 +3,8 @@ export const SERVICES: {
   blurb: string;
   items: string[];
   href?: string;
+  /** Button text for the link to the dedicated page (non-featured cards). */
+  linkLabel?: string;
   /** Rendered as the dark lead card at the top of the services section. */
   featured?: boolean;
 }[] = [
@@ -33,6 +35,8 @@ export const SERVICES: {
     blurb:
       "Tank or tankless, gas or electric. Repair or full replacement, sized correctly for the household and installed to code.",
     items: ["Tank water heaters", "Tankless installs", "Repair & flush service", "Gas & electric"],
+    href: "/services/water-heater-replacement",
+    linkLabel: "See water heater options",
   },
   {
     title: "Slab Leaks",

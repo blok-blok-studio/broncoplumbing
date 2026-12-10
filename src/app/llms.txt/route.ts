@@ -1,6 +1,6 @@
 import { PHONE_DISPLAY, SITE_URL } from "@/config/site";
 import { SERVICES, SERVICE_AREA, TRUST_POINTS, FAQS } from "@/lib/data";
-import { CAMPAIGNS } from "@/lib/campaigns";
+import { CAMPAIGNS, getCampaign } from "@/lib/campaigns";
 
 /**
  * llms.txt. Markdown site summary for LLM consumers (llmstxt.org spec).
@@ -12,6 +12,20 @@ import { CAMPAIGNS } from "@/lib/campaigns";
 export const dynamic = "force-static";
 
 export function GET() {
+  // Built from the page's own data so the summary cannot drift from it.
+  const wh = getCampaign("water-heater-replacement");
+  const waterHeaterSection = wh
+    ? `## Water Heaters in the DFW Metroplex: Repair or Replace
+${wh.problem.intro}
+${wh.problem.causes.map((c) => `- ${c.title}: ${c.body}`).join("\n")}
+
+Diagnosis: ${wh.diagnosis.map((d) => `${d.title.toLowerCase()} (${d.body})`).join(" ")}
+Options: ${wh.solutions.map((o) => `${o.name} (best for: ${o.bestFor.toLowerCase()})`).join("; ")}.
+Details: ${SITE_URL}/services/${wh.slug}
+
+`
+    : "";
+
   const body = `# Bronco Plumbing
 
 > Licensed residential plumbing company headquartered in Blue Mound, TX,
@@ -56,7 +70,7 @@ inspection of the line before any repair is quoted. Repair options are spot
 repair, trenchless lining, pipe bursting, and full replacement, and which one
 applies depends on whether the pipe still holds its alignment.
 
-## Service Area
+${waterHeaterSection}## Service Area
 ${SERVICE_AREA.join(", ")}, and the surrounding DFW Metroplex.
 
 ## How to Request Service

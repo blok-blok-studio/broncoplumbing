@@ -1,9 +1,38 @@
 # Project status
 
-Last updated: 2026-12-01
+Last updated: 2026-12-10
 
 Snapshot of where the site stands, what is outstanding, and the things that
 are easy to get wrong. Update this when the situation changes.
+
+## Water heater landing page: built 2026-12-10, awaiting Chase's approval
+
+`/services/water-heater-replacement` is the destination for the Google Ads
+campaign "Search - Water Heaters". It is a second entry in
+`src/lib/campaigns.ts` and renders through the same template as the sewer page,
+so tracking is identical: phone taps report `ppc:water-heater-replacement:hero`,
+`:footer` and the sticky bar `ppc:water-heater-replacement`; the form sends the
+click ids, remembers `ppc:water-heater-replacement` and routes to `/thank-you`,
+where the lead conversion fires. No new tracking code or labels were added.
+
+- The template is now service-agnostic. Headings that used to be hard-coded
+  sewer copy are campaign fields: `reviewKeywords`, `symptomsHeading`,
+  `diagnosisHeading`, `solutionsHeading`, `faqAccent`, `formPlaceholder`, and
+  the solution pill is `badge?: string` (was `trenchless: boolean`). The sewer
+  page's rendered HTML was diffed before and after and is unchanged.
+- **Two facts waiting on Colton, left out until he confirms:** whether Bronco
+  hauls away the old unit (not mentioned on the page), and whether Bronco does
+  gas-to-electric conversions (the fourth option is "Flush & maintenance"
+  instead). Add either one only when he says yes.
+- Homepage: the Water Heaters card links to the page ("See water heater
+  options"). Drain & Sewer is still the only featured card. The schema offer
+  catalog, sitemap and `llms.txt` pick the page up automatically; `llms.txt`
+  also gets a water heater explainer built from the page data.
+- Financing section has `id="financing"` for the Ads sitelink
+  `https://www.broncoplumbingdfw.com/#financing`.
+- After it is live: request indexing for the new URL in Search Console and
+  switch the "Search - Water Heaters" ad final URL and the "Water Heater
+  Services" sitelink to the new page.
 
 ## Homepage facelift: LIVE since 2026-12-01 (PR #14)
 
@@ -101,35 +130,20 @@ other projects. Blok Blok never fronts it.
   not support, and a new account on a niche service usually underspends at
   first. Underspend is not failure. Judge cost per lead, not budget used.
 
-### Blok Blok fees, invoiced to Colton
+### Blok Blok fees, current deal (agreed 2026-10-10)
 
-- **$500 one-off setup**, reduced from $1,500 on the Aug 25 call.
-- **15% of actual ad spend**, billed monthly in arrears. Percentage of spend can
-  only be calculated after the month closes, which is why it is arrears and not
-  advance.
-- **No minimum and no floor.** Explicitly declined for this client. The fee
-  tracks spend, so a slow month pays less: $1,800 of spend earns $270, not $450.
-  Do not reintroduce a floor without Chase agreeing it with Colton first.
-- The "so $450 a month" in the original terms assumed the full $3,000 spends.
-  It is a worked example, not a fixed retainer.
-
-### Invoice timing
-
-- **Invoice on Oct 1 to 3 for September**, and the same pattern each month
-  after. Not on the last day of the month: the final figure settles a day or
-  two into the new month once invalid-click credits post.
-- The September invoice carries the **$500 setup plus 15% of September spend**,
-  unless the setup has been invoiced separately by then.
-- **Take the spend figure from Billing > Transactions, or the month's Net cost
-  on the billing summary. Not the Campaigns tab.** The two differ. Google issues
-  invalid-click credits after the fact, so Campaigns can read $2,910 while the
-  card was actually charged $2,880. Bill against what Colton was charged, since
-  that is the number he can verify on his own statement.
-- Put the spend on the invoice line, not just the fee:
-  `September ad spend $2,410.00, management fee 15% = $361.50`.
-- The Aug 25 terms said "first charge at the end of September". Invoicing lands
-  a few days later and cannot be helped. Tell Colton once, in advance, so a quiet 30th
-  does not read as a forgotten invoice.
+- **$1,500 a month base**, billed by the Stripe "Ad Support" subscription on
+  the **10th** of each month.
+- **Plus 10% of total ad spend, Google Ads and LSA combined**, for the billing
+  window that runs from the 10th to the 9th of the next month.
+- Take the spend figures from Billing > Transactions (or the period's Net cost)
+  in Google Ads and the LSA billing, not the Campaigns tab. Invalid-click credits
+  post after the fact, and Colton can only check what his card was charged.
+- Put the spend on the invoice line, not just the fee, for example
+  `Ads + LSA spend Nov 10 to Dec 9 $X, 10% = $Y`.
+- **Superseded:** the Aug 25 terms ($500 one-off setup plus 15% of Google Ads
+  spend, invoiced in arrears at the start of each month, no floor) no longer
+  apply. Do not quote them to Colton.
 
 ## Outstanding in Google Ads
 
