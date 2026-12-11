@@ -3,10 +3,13 @@ export const SERVICES: {
   blurb: string;
   items: string[];
   href?: string;
-  /** Button text for the link to the dedicated page (non-featured cards). */
+  /** Button text for the link to the dedicated page. */
   linkLabel?: string;
-  /** Rendered as the dark lead card at the top of the services section. */
-  featured?: boolean;
+  /**
+   * Rendered as a dark highlight card above the rest. Each one gets its own
+   * swatch so two highlighted services do not read as the same thing.
+   */
+  featured?: { badge: string; tagline: string; swatch: "blue" | "heat" };
 }[] = [
   {
     title: "Drain & Sewer",
@@ -22,7 +25,8 @@ export const SERVICES: {
     ],
     // Services with a dedicated page link to it from the card.
     href: "/services/sewer-line-repair",
-    featured: true,
+    linkLabel: "Sewer & drain details",
+    featured: { badge: "Most requested", tagline: "Camera inspection first", swatch: "blue" },
   },
   {
     title: "Residential Repair",
@@ -37,6 +41,7 @@ export const SERVICES: {
     items: ["Tank water heaters", "Tankless installs", "Repair & flush service", "Gas & electric"],
     href: "/services/water-heater-replacement",
     linkLabel: "See water heater options",
+    featured: { badge: "No hot water?", tagline: "Repair priced next to replace", swatch: "heat" },
   },
   {
     title: "Slab Leaks",
