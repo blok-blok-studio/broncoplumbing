@@ -33,7 +33,11 @@ where the lead conversion fires. No new tracking code or labels were added.
   `https://www.broncoplumbingdfw.com/#financing`.
 - Search Console, 2026-12-10: indexing requested for the new URL and the
   homepage, sitemap resubmitted (now 3 pages), and the two bad "sitemap"
-  entries (homepage and sewer page URLs submitted Aug 28) removed. GA4 and the Ads tag load on the
+  entries (homepage and sewer page URLs submitted Aug 28) removed.
+- **Indexed 2026-12-10.** URL inspection: the water heater page is on Google
+  (crawled Dec 10, 7:03 PM, Googlebot smartphone, canonical is its own URL,
+  breadcrumbs valid). Homepage recrawled Dec 10, 5:35 PM. Sitemap: Success,
+  3 pages. GA4 and the Ads tag load on the
   page in production.
 - Preview test lead "Test Lead WaterHeater" (test@example.com) was submitted
   2026-12-10 with a fake gclid; ignore it in Ops and Colton's inbox.
