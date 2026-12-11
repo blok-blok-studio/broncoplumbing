@@ -24,14 +24,17 @@ where the lead conversion fires. No new tracking code or labels were added.
   hauls away the old unit (not mentioned on the page), and whether Bronco does
   gas-to-electric conversions (the fourth option is "Flush & maintenance"
   instead). Add either one only when he says yes.
-- Homepage: the Water Heaters card links to the page ("See water heater
-  options"). Drain & Sewer is still the only featured card. The schema offer
+- Homepage (PR #19, live 2026-12-10): Water Heaters is a second highlight
+  card beside Drain & Sewer, in its own heat swatch (`--heat*`, `.btn-heat`);
+  Drain & Sewer keeps brand blue. `featured` in `SERVICES` is now
+  `{ badge, tagline, swatch }`. The schema offer
   catalog, sitemap and `llms.txt` pick the page up automatically; `llms.txt`
   also gets a water heater explainer built from the page data.
 - Financing section has `id="financing"` for the Ads sitelink
   `https://www.broncoplumbingdfw.com/#financing`.
 - Search Console, 2026-12-10: indexing requested for the new URL and the
-  homepage, sitemap resubmitted (now 3 pages). GA4 and the Ads tag load on the
+  homepage, sitemap resubmitted (now 3 pages), and the two bad "sitemap"
+  entries (homepage and sewer page URLs submitted Aug 28) removed. GA4 and the Ads tag load on the
   page in production.
 - Preview test lead "Test Lead WaterHeater" (test@example.com) was submitted
   2026-12-10 with a fake gclid; ignore it in Ops and Colton's inbox.
