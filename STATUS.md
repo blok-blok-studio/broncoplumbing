@@ -38,8 +38,15 @@ where the lead conversion fires. No new tracking code or labels were added.
   page in production.
 - Preview test lead "Test Lead WaterHeater" (test@example.com) was submitted
   2026-12-10 with a fake gclid; ignore it in Ops and Colton's inbox.
-- Still to do: switch the "Search - Water Heaters" ad final URL and the "Water
-  Heater Services" sitelink to the new page.
+- Google Ads, checked 2026-12-10: the "Search - Water Heaters" ad and the
+  "Water Heater Services" sitelink point to the new page; "Financing
+  Available" points to `/#financing`.
+- **GA4 fixed 2026-12-10 (PR #20).** The CSP in `next.config.ts` only allowed
+  `www.google-analytics.com`, so GA4 hits (sent to regional hosts and
+  `www.google.com/g/collect`) were blocked and the stream showed no data. The
+  CSP now uses Google's host list for GA4 + Ads. Verified on production:
+  `page_view` returns 204 and shows in GA4 Realtime. If GA4 goes quiet again,
+  check the browser for CSP violations first.
 
 ## Homepage facelift: LIVE since 2026-12-01 (PR #14)
 
