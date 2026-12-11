@@ -40,17 +40,20 @@ const securityHeaders = [
   // Stripe buy.stripe.com payment links, Vercel analytics, Next.js inline scripts.
   // 'unsafe-inline' on style is required by Tailwind/Next; 'unsafe-inline' on script
   // is needed for Next.js hydration payloads.
+  // Google tag hosts follow Google's CSP guide for GA4 + Ads. GA4 sends hits to
+  // regional hosts such as region1.google-analytics.com, so the wildcard matters:
+  // allowing only www.google-analytics.com silently dropped every GA4 hit.
   {
     key: "Content-Security-Policy",
     value: [
       "default-src 'self'",
-      "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://va.vercel-scripts.com https://www.googletagmanager.com",
+      "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://va.vercel-scripts.com https://*.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net",
       "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
       "font-src 'self' https://fonts.gstatic.com data:",
       "img-src 'self' data: blob: https:",
       "media-src 'self' https:",
-      "connect-src 'self' https://vitals.vercel-insights.com https://va.vercel-scripts.com https://maps.googleapis.com https://maps.gstatic.com https://www.google-analytics.com https://stats.g.doubleclick.net",
-      "frame-src 'self' https://calendar.google.com https://www.google.com https://maps.google.com https://buy.stripe.com https://js.stripe.com",
+      "connect-src 'self' https://vitals.vercel-insights.com https://va.vercel-scripts.com https://maps.googleapis.com https://maps.gstatic.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://www.google.com https://www.googleadservices.com",
+      "frame-src 'self' https://calendar.google.com https://www.google.com https://maps.google.com https://buy.stripe.com https://js.stripe.com https://td.doubleclick.net https://www.googletagmanager.com",
       "frame-ancestors 'self' https://blokblokstudio.com https://www.blokblokstudio.com https://*.vercel.app",
       "form-action 'self' https://buy.stripe.com",
       "base-uri 'self'",
