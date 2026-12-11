@@ -20,10 +20,9 @@ where the lead conversion fires. No new tracking code or labels were added.
   `diagnosisHeading`, `solutionsHeading`, `faqAccent`, `formPlaceholder`, and
   the solution pill is `badge?: string` (was `trenchless: boolean`). The sewer
   page's rendered HTML was diffed before and after and is unchanged.
-- **Two facts waiting on Colton, left out until he confirms:** whether Bronco
-  hauls away the old unit (not mentioned on the page), and whether Bronco does
-  gas-to-electric conversions (the fourth option is "Flush & maintenance"
-  instead). Add either one only when he says yes.
+- Copy stays general on purpose (Chase, 2026-12-10): no haul-away or
+  gas/electric conversion claims, and the fourth option is "Flush &
+  maintenance". Do not add those specifics.
 - Homepage (PR #19, live 2026-12-10): Water Heaters is a second highlight
   card beside Drain & Sewer, in its own heat swatch (`--heat*`, `.btn-heat`);
   Drain & Sewer keeps brand blue. `featured` in `SERVICES` is now
